@@ -1,0 +1,30 @@
+from __future__ import laylark_0_2
+
+load("@native/ihp_sg13g2.lyk", "IHP_SG13G2")
+load("@native/interfaces.lyk", "npn13G2", "npn13G2_5t", "npn13G2l", "npn13G2l_5t",
+     "npn13G2v", "npn13G2v_5t", "pnpMPA", "cap_cmim", "cap_rfcmim",
+     "sg13_hv_svaricap", "dantenna", "ddnwpsub", "diodevdd_2kv",
+     "diodevdd_4kv", "diodevss_2kv", "diodevss_4kv", "dpantenna", "dpwdnw",
+     "schottky_nbl1", "bondpad", "nmoscl_2", "nmoscl_4", "sg13_hv_nmos",
+     "sg13_hv_pmos", "sg13_lv_nmos", "sg13_lv_pmos", "ntap1", "ptap1",
+     "rhigh", "Rparasitic", "rppd", "rsil", "cparasitic", "isolbox_interface")
+
+
+@cell(tech=IHP_SG13G2, name="analog_interface_suite")
+def analog_interface_suite() -> Structure:
+    cells = [
+        npn13G2(), npn13G2_5t(), npn13G2l(), npn13G2l_5t(), npn13G2v(), npn13G2v_5t(),
+        pnpMPA(), cap_cmim(), cap_rfcmim(), sg13_hv_svaricap(), dantenna(), ddnwpsub(),
+        diodevdd_2kv(), diodevdd_4kv(), diodevss_2kv(), diodevss_4kv(), dpantenna(),
+        dpwdnw(), schottky_nbl1(), bondpad(), nmoscl_2(), nmoscl_4(), sg13_hv_nmos(),
+        sg13_hv_pmos(), sg13_lv_nmos(), sg13_lv_pmos(), ntap1(), ptap1(), rhigh(),
+        Rparasitic(), rppd(), rsil(), cparasitic(), isolbox_interface(),
+    ]
+    for index, item in enumerate(cells):
+        place(item, x=(index % 6) * 12, y=(index // 6) * 12)
+    assert_width(tech().l_m1, 0.16, name="analog_m1_width")
+
+
+@entry(tech=IHP_SG13G2, dbu=IHP_SG13G2.dbu, grid=IHP_SG13G2.grid)
+def main():
+    place(analog_interface_suite())

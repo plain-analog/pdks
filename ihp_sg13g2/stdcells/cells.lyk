@@ -1,0 +1,17 @@
+from __future__ import laylark_0_2
+load("data.lyk", "CELLS", "LAYERS")
+class LogicTech(BaseTech):
+    dbu = 1 * nm
+    grid = 1 * nm
+@cell(tech=LogicTech, name="{part}")
+def stdcell(part: str) -> Structure:
+    master, w, h, pads = CELLS[part]
+    if part == "DFF":
+        place(gds_file("gds/DFF_no_reset.gds", root="sg13g2_dff_reset_high", layers=LAYERS))
+    else:
+        place(gds_file("gds/" + part + ".gds", root=master, layers=LAYERS))
+    for key, ld, dt, x0, y0, x1, y1 in pads:
+        use = "power" if key == "VDD" else ("ground" if key == "VSS" else "signal")
+        place(pin(key, layer=layer(ld, dt), shape=box((x0, y0), (x1, y1)), use=use), render_pin=False)
+    set_bbox(box((0, 0), (w, h)))
+    assert_count(sel.self_pins(own_only=True), len(pads), name="accesses")

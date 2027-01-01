@@ -1,0 +1,119 @@
+cell,model,rnl_symbol,terminal_order,order_source,callback_key,laylark_method,join,family,source_file
+npn13G2,npn13G2,IHP_SG13G2_npn13G2,c b e bn,upstream_subckt_header,generic_bjt,upstream_bjt,external,bjt,sg13g2_hbt_mod.lib
+npn13G2_5t,npn13G2_5t,IHP_SG13G2_npn13G2_5t,c b e bn t,upstream_subckt_header,generic_bjt,upstream_bjt,external,bjt,sg13g2_hbt_mod.lib
+npn13G2l,npn13G2l,IHP_SG13G2_npn13G2l,c b e bn,upstream_subckt_header,generic_bjt,upstream_bjt,external,bjt,sg13g2_hbt_mod.lib
+npn13G2l_5t,npn13G2l_5t,IHP_SG13G2_npn13G2l_5t,c b e bn t,upstream_subckt_header,generic_bjt,upstream_bjt,external,bjt,sg13g2_hbt_mod.lib
+npn13G2v,npn13G2v,IHP_SG13G2_npn13G2v,c b e bn,upstream_subckt_header,generic_bjt,upstream_bjt,external,bjt,sg13g2_hbt_mod.lib
+npn13G2v_5t,npn13G2v_5t,IHP_SG13G2_npn13G2v_5t,c b e bn t,upstream_subckt_header,generic_bjt,upstream_bjt,external,bjt,sg13g2_hbt_mod.lib
+pnpMPA,pnpMPA,IHP_SG13G2_pnpMPA,c b e,upstream_subckt_header,generic_bjt,upstream_bjt,external,bjt,sg13g2_hbt_mod.lib
+cap_cmim,cap_cmim,IHP_SG13G2_cap_cmim,PLUS MINUS,upstream_subckt_header,generic_capacitor,native_generic_mim_cap,interface,capacitor,capacitors_mod.lib
+cap_rfcmim,cap_rfcmim,IHP_SG13G2_cap_rfcmim,PLUS MINUS bn,upstream_subckt_header,generic_capacitor,native_generic_mim_cap,interface,capacitor,capacitors_mod.lib
+sg13_hv_svaricap,sg13_hv_svaricap,IHP_SG13G2_sg13_hv_svaricap,G1 W G2 bn,upstream_subckt_header,generic_capacitor,native_generic_mim_cap,interface,capacitor,sg13g2_svaricaphv_mod.lib
+dantenna,dantenna,IHP_SG13G2_dantenna,1 2,upstream_subckt_header,generic_diode,native_generic_diode,interface,diode,diodes.lib
+ddnwpsub,ddnwpsub,IHP_SG13G2_ddnwpsub,NWell bn,upstream_subckt_header,generic_diode,native_generic_diode,interface,diode,diodes.lib
+diodevdd_2kv,diodevdd_2kv,IHP_SG13G2_diodevdd_2kv,VDD PAD VSS,upstream_subckt_header,generic_diode,upstream_diode,external,diode,sg13g2_esd.lib
+diodevdd_4kv,diodevdd_4kv,IHP_SG13G2_diodevdd_4kv,VDD PAD VSS,upstream_subckt_header,generic_diode,upstream_diode,external,diode,sg13g2_esd.lib
+diodevss_2kv,diodevss_2kv,IHP_SG13G2_diodevss_2kv,VDD PAD VSS,upstream_subckt_header,generic_diode,upstream_diode,external,diode,sg13g2_esd.lib
+diodevss_4kv,diodevss_4kv,IHP_SG13G2_diodevss_4kv,VDD PAD VSS,upstream_subckt_header,generic_diode,upstream_diode,external,diode,sg13g2_esd.lib
+dpantenna,dpantenna,IHP_SG13G2_dpantenna,1 2,upstream_subckt_header,generic_diode,native_generic_diode,interface,diode,diodes.lib
+dpwdnw,dpwdnw,IHP_SG13G2_dpwdnw,isosub NWell,upstream_subckt_header,generic_diode,native_generic_diode,interface,diode,diodes.lib
+schottky_nbl1,schottky_nbl1,IHP_SG13G2_schottky_nbl1,A C S,upstream_subckt_header,generic_diode,native_generic_diode,interface,diode,sg13g2_dschottky_nbl1_mod.lib
+bondpad,bondpad,IHP_SG13G2_bondpad,PAD,upstream_subckt_header,generic_io,upstream_io,external,io,sg13g2_bondpad.lib
+nmoscl_2,nmoscl_2,IHP_SG13G2_nmoscl_2,VDD VSS,upstream_subckt_header,generic_mos_hv,upstream_mos_hv,external,mos_hv,sg13g2_moslv_mod.lib
+nmoscl_4,nmoscl_4,IHP_SG13G2_nmoscl_4,VDD VSS,upstream_subckt_header,generic_mos_hv,upstream_mos_hv,external,mos_hv,sg13g2_moslv_mod.lib
+sg13_hv_nmos,sg13_hv_nmos,IHP_SG13G2_sg13_hv_nmos,d g s b,upstream_subckt_header,generic_mos_hv,upstream_mos_hv,external,mos_hv,sg13g2_moshv_mod.lib
+sg13_hv_pmos,sg13_hv_pmos,IHP_SG13G2_sg13_hv_pmos,d g s b,upstream_subckt_header,generic_mos_hv,upstream_mos_hv,external,mos_hv,sg13g2_moshv_mod.lib
+sg13_lv_nmos,sg13_lv_nmos,IHP_SG13G2_sg13_lv_nmos,d g s b,upstream_subckt_header,generic_mos_lv,nmos,native,mos_lv,sg13g2_moslv_mod.lib
+sg13_lv_pmos,sg13_lv_pmos,IHP_SG13G2_sg13_lv_pmos,d g s b,upstream_subckt_header,generic_mos_lv,pmos,native,mos_lv,sg13g2_moslv_mod.lib
+ntap1,ntap1,IHP_SG13G2_ntap1,1 2,upstream_subckt_header,generic_resistor,upstream_resistor,external,resistor,resistors_mod.lib
+ptap1,ptap1,IHP_SG13G2_ptap1,1 2,upstream_subckt_header,generic_resistor,upstream_resistor,external,resistor,resistors_mod.lib
+rhigh,rhigh,IHP_SG13G2_rhigh,1 2 bn,upstream_subckt_header,generic_resistor,native_generic_rpoly,interface,resistor,resistors_mod.lib
+Rparasitic,Rparasitic,IHP_SG13G2_Rparasitic,1 2,upstream_subckt_header,generic_resistor,upstream_resistor,external,resistor,resistors_mod.lib
+rppd,rppd,IHP_SG13G2_rppd,1 2 bn,upstream_subckt_header,generic_resistor,native_generic_rpoly,interface,resistor,resistors_mod.lib
+rsil,rsil,IHP_SG13G2_rsil,1 2 bn,upstream_subckt_header,generic_resistor,native_generic_rpoly,interface,resistor,resistors_mod.lib
+cparasitic,cparasitic,IHP_SG13G2_cparasitic,PLUS MINUS,upstream_subckt_header,generic_utility,upstream_utility,external,utility,capacitors_mod.lib
+isolbox,isolbox,IHP_SG13G2_isolbox,isosub NWell bn,upstream_subckt_header,generic_utility,native_generic_diode,interface,utility,diodes.lib
+sg13g2_a21o_1,sg13g2_a21o_1,IHP_SG13G2_sg13g2_a21o_1,X A1 A2 B1 VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_a21o_2,sg13g2_a21o_2,IHP_SG13G2_sg13g2_a21o_2,X A1 A2 B1 VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_a21oi_1,sg13g2_a21oi_1,IHP_SG13G2_sg13g2_a21oi_1,Y A1 A2 B1 VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_a21oi_2,sg13g2_a21oi_2,IHP_SG13G2_sg13g2_a21oi_2,Y A1 A2 B1 VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_a22oi_1,sg13g2_a22oi_1,IHP_SG13G2_sg13g2_a22oi_1,Y A1 A2 B1 B2 VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_a221oi_1,sg13g2_a221oi_1,IHP_SG13G2_sg13g2_a221oi_1,Y A1 A2 B1 B2 C1 VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_and2_1,sg13g2_and2_1,IHP_SG13G2_sg13g2_and2_1,X A B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_and2_2,sg13g2_and2_2,IHP_SG13G2_sg13g2_and2_2,X A B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_and3_1,sg13g2_and3_1,IHP_SG13G2_sg13g2_and3_1,X A B C VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_and3_2,sg13g2_and3_2,IHP_SG13G2_sg13g2_and3_2,X A B C VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_and4_1,sg13g2_and4_1,IHP_SG13G2_sg13g2_and4_1,X A B C D VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_and4_2,sg13g2_and4_2,IHP_SG13G2_sg13g2_and4_2,X A B C D VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_antennanp,sg13g2_antennanp,IHP_SG13G2_sg13g2_antennanp,A VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_buf_1,sg13g2_buf_1,IHP_SG13G2_sg13g2_buf_1,X A VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_buf_16,sg13g2_buf_16,IHP_SG13G2_sg13g2_buf_16,X A VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_buf_2,sg13g2_buf_2,IHP_SG13G2_sg13g2_buf_2,X A VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_buf_4,sg13g2_buf_4,IHP_SG13G2_sg13g2_buf_4,X A VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_buf_8,sg13g2_buf_8,IHP_SG13G2_sg13g2_buf_8,X A VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_decap_4,sg13g2_decap_4,IHP_SG13G2_sg13g2_decap_4,VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_decap_8,sg13g2_decap_8,IHP_SG13G2_sg13g2_decap_8,VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_dfrbp_1,sg13g2_dfrbp_1,IHP_SG13G2_sg13g2_dfrbp_1,Q Q_N CLK D RESET_B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_dfrbp_2,sg13g2_dfrbp_2,IHP_SG13G2_sg13g2_dfrbp_2,Q Q_N CLK D RESET_B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_dlhq_1,sg13g2_dlhq_1,IHP_SG13G2_sg13g2_dlhq_1,Q D GATE VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_dlhr_1,sg13g2_dlhr_1,IHP_SG13G2_sg13g2_dlhr_1,Q Q_N D GATE RESET_B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_dlhrq_1,sg13g2_dlhrq_1,IHP_SG13G2_sg13g2_dlhrq_1,Q D GATE RESET_B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_dllr_1,sg13g2_dllr_1,IHP_SG13G2_sg13g2_dllr_1,Q Q_N D GATE_N RESET_B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_dllrq_1,sg13g2_dllrq_1,IHP_SG13G2_sg13g2_dllrq_1,Q D GATE_N RESET_B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_dlygate4sd1_1,sg13g2_dlygate4sd1_1,IHP_SG13G2_sg13g2_dlygate4sd1_1,X A VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_dlygate4sd2_1,sg13g2_dlygate4sd2_1,IHP_SG13G2_sg13g2_dlygate4sd2_1,X A VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_dlygate4sd3_1,sg13g2_dlygate4sd3_1,IHP_SG13G2_sg13g2_dlygate4sd3_1,X A VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_ebufn_2,sg13g2_ebufn_2,IHP_SG13G2_sg13g2_ebufn_2,Z A TE_B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_ebufn_4,sg13g2_ebufn_4,IHP_SG13G2_sg13g2_ebufn_4,Z A TE_B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_ebufn_8,sg13g2_ebufn_8,IHP_SG13G2_sg13g2_ebufn_8,Z A TE_B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_einvn_2,sg13g2_einvn_2,IHP_SG13G2_sg13g2_einvn_2,Z A TE_B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_einvn_4,sg13g2_einvn_4,IHP_SG13G2_sg13g2_einvn_4,Z A TE_B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_einvn_8,sg13g2_einvn_8,IHP_SG13G2_sg13g2_einvn_8,Z A TE_B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_fill_1,sg13g2_fill_1,IHP_SG13G2_sg13g2_fill_1,VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_fill_2,sg13g2_fill_2,IHP_SG13G2_sg13g2_fill_2,VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_fill_4,sg13g2_fill_4,IHP_SG13G2_sg13g2_fill_4,VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_fill_8,sg13g2_fill_8,IHP_SG13G2_sg13g2_fill_8,VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_inv_1,sg13g2_inv_1,IHP_SG13G2_sg13g2_inv_1,Y A VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_inv_16,sg13g2_inv_16,IHP_SG13G2_sg13g2_inv_16,Y A VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_inv_2,sg13g2_inv_2,IHP_SG13G2_sg13g2_inv_2,Y A VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_inv_4,sg13g2_inv_4,IHP_SG13G2_sg13g2_inv_4,Y A VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_inv_8,sg13g2_inv_8,IHP_SG13G2_sg13g2_inv_8,Y A VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_lgcp_1,sg13g2_lgcp_1,IHP_SG13G2_sg13g2_lgcp_1,GCLK CLK GATE VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_mux2_1,sg13g2_mux2_1,IHP_SG13G2_sg13g2_mux2_1,X A0 A1 S VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_mux2_2,sg13g2_mux2_2,IHP_SG13G2_sg13g2_mux2_2,X A0 A1 S VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_mux4_1,sg13g2_mux4_1,IHP_SG13G2_sg13g2_mux4_1,X A0 A1 A2 A3 S0 S1 VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_nand2_1,sg13g2_nand2_1,IHP_SG13G2_sg13g2_nand2_1,Y A B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_nand2_2,sg13g2_nand2_2,IHP_SG13G2_sg13g2_nand2_2,Y A B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_nand2b_1,sg13g2_nand2b_1,IHP_SG13G2_sg13g2_nand2b_1,Y A_N B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_nand2b_2,sg13g2_nand2b_2,IHP_SG13G2_sg13g2_nand2b_2,Y A_N B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_nand3_1,sg13g2_nand3_1,IHP_SG13G2_sg13g2_nand3_1,Y A B C VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_nand3b_1,sg13g2_nand3b_1,IHP_SG13G2_sg13g2_nand3b_1,Y A_N B C VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_nand4_1,sg13g2_nand4_1,IHP_SG13G2_sg13g2_nand4_1,Y A B C D VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_nor2_1,sg13g2_nor2_1,IHP_SG13G2_sg13g2_nor2_1,Y A B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_nor2_2,sg13g2_nor2_2,IHP_SG13G2_sg13g2_nor2_2,Y A B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_nor2b_1,sg13g2_nor2b_1,IHP_SG13G2_sg13g2_nor2b_1,Y A B_N VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_nor2b_2,sg13g2_nor2b_2,IHP_SG13G2_sg13g2_nor2b_2,Y A B_N VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_nor3_1,sg13g2_nor3_1,IHP_SG13G2_sg13g2_nor3_1,Y A B C VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_nor3_2,sg13g2_nor3_2,IHP_SG13G2_sg13g2_nor3_2,Y A B C VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_nor4_1,sg13g2_nor4_1,IHP_SG13G2_sg13g2_nor4_1,Y A B C D VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_nor4_2,sg13g2_nor4_2,IHP_SG13G2_sg13g2_nor4_2,Y A B C D VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_o21ai_1,sg13g2_o21ai_1,IHP_SG13G2_sg13g2_o21ai_1,Y A1 A2 B1 VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_or2_1,sg13g2_or2_1,IHP_SG13G2_sg13g2_or2_1,X A B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_or2_2,sg13g2_or2_2,IHP_SG13G2_sg13g2_or2_2,X A B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_or3_1,sg13g2_or3_1,IHP_SG13G2_sg13g2_or3_1,X A B C VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_or3_2,sg13g2_or3_2,IHP_SG13G2_sg13g2_or3_2,X A B C VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_or4_1,sg13g2_or4_1,IHP_SG13G2_sg13g2_or4_1,X A B C D VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_or4_2,sg13g2_or4_2,IHP_SG13G2_sg13g2_or4_2,X A B C D VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_sdfbbp_1,sg13g2_sdfbbp_1,IHP_SG13G2_sg13g2_sdfbbp_1,Q Q_N CLK D RESET_B SCD SCE SET_B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_sighold,sg13g2_sighold,IHP_SG13G2_sg13g2_sighold,SH VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_slgcp_1,sg13g2_slgcp_1,IHP_SG13G2_sg13g2_slgcp_1,GCLK CLK GATE SCE VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_tiehi,sg13g2_tiehi,IHP_SG13G2_sg13g2_tiehi,L_HI VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_tielo,sg13g2_tielo,IHP_SG13G2_sg13g2_tielo,L_LO VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_xnor2_1,sg13g2_xnor2_1,IHP_SG13G2_sg13g2_xnor2_1,Y A B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_xor2_1,sg13g2_xor2_1,IHP_SG13G2_sg13g2_xor2_1,X A B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_dfrbpq_1,sg13g2_dfrbpq_1,IHP_SG13G2_sg13g2_dfrbpq_1,Q CLK D RESET_B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_dfrbpq_2,sg13g2_dfrbpq_2,IHP_SG13G2_sg13g2_dfrbpq_2,Q CLK D RESET_B VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_sdfrbp_1,sg13g2_sdfrbp_1,IHP_SG13G2_sg13g2_sdfrbp_1,Q Q_N CLK D RESET_B SCD SCE VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_sdfrbp_2,sg13g2_sdfrbp_2,IHP_SG13G2_sg13g2_sdfrbp_2,Q Q_N CLK D RESET_B SCD SCE VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_sdfrbpq_1,sg13g2_sdfrbpq_1,IHP_SG13G2_sg13g2_sdfrbpq_1,Q CLK D RESET_B SCD SCE VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell
+sg13g2_sdfrbpq_2,sg13g2_sdfrbpq_2,IHP_SG13G2_sg13g2_sdfrbpq_2,Q CLK D RESET_B SCD SCE VDD VSS,upstream_subckt_header,none,stdcell,external,stdcell,libs.ref/sg13g2_stdcell

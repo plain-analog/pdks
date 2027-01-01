@@ -1,0 +1,11 @@
+* Contacted LV inverter, 4 finger(s)
+.subckt sg13_inv_x4 A VDD VSS Y
+Mn0 Y A VSS VSS sg13_lv_nmos w=600n l=130n ng=1 m=1
+Mn1 Y A VSS VSS sg13_lv_nmos w=600n l=130n ng=1 m=1
+Mn2 Y A VSS VSS sg13_lv_nmos w=600n l=130n ng=1 m=1
+Mn3 Y A VSS VSS sg13_lv_nmos w=600n l=130n ng=1 m=1
+Mp0 Y A VDD VDD sg13_lv_pmos w=600n l=130n ng=1 m=1
+Mp1 Y A VDD VDD sg13_lv_pmos w=600n l=130n ng=1 m=1
+Mp2 Y A VDD VDD sg13_lv_pmos w=600n l=130n ng=1 m=1
+Mp3 Y A VDD VDD sg13_lv_pmos w=600n l=130n ng=1 m=1
+.ends sg13_inv_x4

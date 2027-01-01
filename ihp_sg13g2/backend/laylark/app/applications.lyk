@@ -1,0 +1,52 @@
+from __future__ import laylark_0_2
+load("@native/ihp_sg13g2.lyk", "IHP_SG13G2")
+
+@cell(tech=IHP_SG13G2, name="io_suite")
+def io_suite() -> Structure:
+    t = tech()
+    place(t.pring(8, 8))
+    place(t.nring(8, 8), x=12)
+    place(t.ptap_hv(2.0), x=0, y=10)
+    place(t.ntap_hv(2.0), x=4, y=10)
+    place(t.via_m4_m5(), x=8, y=10)
+    assert_width(t.l_m1, 0.16, name="io_m1_width")
+    assert_space(t.l_m1, 0.18, name="io_m1_space")
+
+@cell(tech=IHP_SG13G2, name="access_suite")
+def access_suite() -> Structure:
+    t = tech()
+    place(t.ptap(2.0), x=0, y=-2)
+    place(t.inverter(1))
+    place(t.inverter(2), x=5)
+    place(t.inverter_hv(1), x=12)
+    place(t.via_m1_m2(), x=0, y=8)
+    place(t.via_m2_m3(), x=3, y=8)
+    place(t.via_m3_m4(), x=6, y=8)
+    place(t.via_m4_m5(), x=9, y=8)
+    assert_width(t.l_m1, 0.16, name="access_m1_width")
+    assert_space(t.l_m1, 0.18, name="access_m1_space")
+
+@cell(tech=IHP_SG13G2, name="rows_suite")
+def rows_suite() -> Structure:
+    t = tech()
+    for index in range(4):
+        place(t.inverter(1), x=index * 4.0)
+    for index in range(2):
+        place(t.inverter_hv(1), x=index * 7.0, y=8)
+    place(t.ptap(2.0), x=0, y=-2)
+    place(t.ntap(2.0), x=6, y=-2)
+    assert_width(t.l_m1, 0.16, name="rows_m1_width")
+    assert_space(t.l_m1, 0.18, name="rows_m1_space")
+
+@cell(tech=IHP_SG13G2, name="ota_suite")
+def ota_suite() -> Structure:
+    t = tech()
+    place(t.nmos(0.6, 0.13, 1))
+    place(t.nmos(0.6, 0.13, 1), x=4)
+    place(t.pmos(0.6, 0.13, 1), x=8)
+    place(t.pmos(0.6, 0.13, 1), x=12)
+    place(t.rpoly(4.0, 0.6), y=5)
+    place(t.mim_cap(2.0, 2.0), x=8, y=5)
+    place(t.ptap(2.0), x=16, y=-2)
+    assert_width(t.l_m1, 0.16, name="ota_m1_width")
+    assert_space(t.l_m1, 0.18, name="ota_m1_space")

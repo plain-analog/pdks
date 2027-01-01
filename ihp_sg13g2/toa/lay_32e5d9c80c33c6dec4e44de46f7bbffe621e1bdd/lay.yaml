@@ -1,0 +1,6 @@
+kind: laylark
+language: laylark_0_2
+classes:
+  native/ihp_sg13g2.lyk:IHP_SG13G2: {tech: IHP_SG13G2}
+techmap:
+  IHP_SG13G2: {abstract: false, source: {self: native/ihp_sg13g2.lyk}, bases: [BaseTech]}

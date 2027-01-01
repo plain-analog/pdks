@@ -1,0 +1,110 @@
+########################################################################
+#
+# Copyright 2025 IHP PDK Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#    https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+########################################################################
+
+VERSION 5.7 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+
+PROPERTYDEFINITIONS
+  MACRO CatenaDesignType STRING ;
+END PROPERTYDEFINITIONS
+
+SITE  CoreSite
+    CLASS       CORE ;
+    SYMMETRY    Y ;
+    SIZE        0.48 BY 3.78 ;
+END  CoreSite
+
+MACRO sg13g2_nor3_1
+  CLASS CORE ;
+  ORIGIN 0 0 ;
+  FOREIGN sg13g2_nor3_1 0 0 ;
+  SIZE 2.4 BY 3.78 ;
+  SYMMETRY X Y ;
+  SITE CoreSite ;
+  PIN A
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAMODEL OXIDE1 ;
+      ANTENNAGATEAREA 0.2457 LAYER Metal1 ;
+    PORT
+      LAYER Metal1 ;
+        RECT 0.34 1.515 0.62 1.85 ;
+    END
+  END A
+  PIN B
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAMODEL OXIDE1 ;
+      ANTENNAGATEAREA 0.2457 LAYER Metal1 ;
+    PORT
+      LAYER Metal1 ;
+        RECT 1.3 1.515 1.58 1.85 ;
+    END
+  END B
+  PIN C
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAMODEL OXIDE1 ;
+      ANTENNAGATEAREA 0.2457 LAYER Metal1 ;
+    PORT
+      LAYER Metal1 ;
+        RECT 1.78 1.515 2.06 1.85 ;
+    END
+  END C
+  PIN Y
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.9814 LAYER Metal1 ;
+    PORT
+      LAYER Metal1 ;
+        RECT 1.965 2.22 2.225 3.13 ;
+        RECT 0.945 1.06 2.225 1.22 ;
+        RECT 1.965 0.62 2.225 1.22 ;
+        RECT 0.945 2.38 2.225 2.665 ;
+        RECT 0.945 0.62 1.205 1.22 ;
+        RECT 0.945 0.62 1.12 2.665 ;
+    END
+  END Y
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    SHAPE ABUTMENT ;
+    NETEXPR "VDD VDD!" ;
+    PORT
+      LAYER Metal1 ;
+        RECT 0 3.56 2.4 4 ;
+        RECT 0.375 2.205 0.635 4 ;
+    END
+  END VDD
+  PIN VSS
+    DIRECTION INOUT ;
+    USE GROUND ;
+    SHAPE ABUTMENT ;
+    NETEXPR "VSS VSS!" ;
+    PORT
+      LAYER Metal1 ;
+        RECT 0 -0.22 2.4 0.22 ;
+        RECT 1.455 -0.22 1.715 0.88 ;
+        RECT 0.375 -0.22 0.635 1.22 ;
+    END
+  END VSS
+  PROPERTY CatenaDesignType "deviceLevel" ;
+END sg13g2_nor3_1
+
+END LIBRARY

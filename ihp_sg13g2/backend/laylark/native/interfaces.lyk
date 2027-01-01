@@ -1,0 +1,231 @@
+# SPDX-License-Identifier: Apache-2.0
+from __future__ import laylark_0_2
+
+load("ihp_sg13g2.lyk", "IHP_SG13G2")
+load("complex.lyk", "bjt_npn13g2", "bjt_pnp_mpa", "diode_dantenna",
+     "diode_dpantenna", "diode_schottky", "diode_esd", "capacitor_cmim",
+     "capacitor_rfcmim", "capacitor_svaricap", "resistor_rhigh_native",
+     "resistor_rppd_native", "resistor_rsil_native", "bondpad_square",
+     "isolbox")
+
+# This file is the public Laylark interface layer.  Each function name and
+# emitted cell name is one row in devices.csv.  Geometry is deliberately
+# routed through the reviewed native primitives, while the pinned official
+# PyCells remain the mask-exact reference for the device-family verification
+# matrix.
+
+
+def _pin(t: IHP_SG13G2, name: str, x: num, y: num, w: num = 0.42, h: num = 0.42) -> None:
+    area = box((x, y), (x + w, y + h))
+    place(area, layer=t.l_m1)
+    place(pin(name, layer=t.l_m1, shape=area))
+
+
+def _bjt_5t(extra: str) -> None:
+    place(bjt_npn13g2())
+    _pin(tech(), extra, 2.70, 5.25)
+
+
+@cell(tech=IHP_SG13G2, name="npn13G2")
+def npn13G2() -> Structure:
+    place(bjt_npn13g2())
+
+
+@cell(tech=IHP_SG13G2, name="npn13G2_5t")
+def npn13G2_5t() -> Structure:
+    _bjt_5t("T")
+
+
+@cell(tech=IHP_SG13G2, name="npn13G2l")
+def npn13G2l() -> Structure:
+    place(bjt_npn13g2(le=1.20))
+
+
+@cell(tech=IHP_SG13G2, name="npn13G2l_5t")
+def npn13G2l_5t() -> Structure:
+    place(bjt_npn13g2(le=1.20))
+    _pin(tech(), "T", 2.70, 5.25)
+
+
+@cell(tech=IHP_SG13G2, name="npn13G2v")
+def npn13G2v() -> Structure:
+    place(bjt_npn13g2(we=0.10, le=0.90))
+
+
+@cell(tech=IHP_SG13G2, name="npn13G2v_5t")
+def npn13G2v_5t() -> Structure:
+    place(bjt_npn13g2(we=0.10, le=0.90))
+    _pin(tech(), "T", 2.70, 5.25)
+
+
+@cell(tech=IHP_SG13G2, name="pnpMPA")
+def pnpMPA() -> Structure:
+    place(bjt_pnp_mpa())
+
+
+@cell(tech=IHP_SG13G2, name="cap_cmim")
+def cap_cmim() -> Structure:
+    place(capacitor_cmim())
+
+
+@cell(tech=IHP_SG13G2, name="cap_rfcmim")
+def cap_rfcmim() -> Structure:
+    place(capacitor_rfcmim())
+    _pin(tech(), "BN", 2.15, 2.15)
+
+
+@cell(tech=IHP_SG13G2, name="sg13_hv_svaricap")
+def sg13_hv_svaricap() -> Structure:
+    place(capacitor_svaricap(w=1.5, l=1.5))
+    _pin(tech(), "G1", 0.20, 0.20)
+    _pin(tech(), "G2", 0.88, 0.88)
+    _pin(tech(), "BN", 0.55, -0.60)
+
+
+@cell(tech=IHP_SG13G2, name="dantenna")
+def dantenna() -> Structure:
+    place(diode_dantenna())
+
+
+@cell(tech=IHP_SG13G2, name="dpantenna")
+def dpantenna() -> Structure:
+    place(diode_dpantenna())
+
+
+@cell(tech=IHP_SG13G2, name="ddnwpsub")
+def ddnwpsub() -> Structure:
+    place(diode_dantenna())
+    place(box((-0.43, -0.43), (1.43, 1.43)), layer=tech().l_nwell)
+
+
+@cell(tech=IHP_SG13G2, name="dpwdnw")
+def dpwdnw() -> Structure:
+    place(diode_dpantenna())
+    place(box((-0.43, -0.43), (1.43, 1.43)), layer=tech().l_nwell)
+
+
+@cell(tech=IHP_SG13G2, name="schottky_nbl1")
+def schottky_nbl1() -> Structure:
+    place(diode_schottky())
+    _pin(tech(), "S", 0.40, -0.55)
+
+
+@cell(tech=IHP_SG13G2, name="diodevdd_2kv")
+def diodevdd_2kv() -> Structure:
+    place(diode_esd(w=3.0, l=3.0))
+    _pin(tech(), "VDD", 0.20, -0.60)
+    _pin(tech(), "PAD", 1.29, 1.29)
+    _pin(tech(), "VSS", 2.38, -0.60)
+
+
+@cell(tech=IHP_SG13G2, name="diodevdd_4kv")
+def diodevdd_4kv() -> Structure:
+    place(diode_esd(w=4.0, l=4.0))
+    _pin(tech(), "VDD", 0.20, -0.60)
+    _pin(tech(), "PAD", 1.79, 1.79)
+    _pin(tech(), "VSS", 3.38, -0.60)
+
+
+@cell(tech=IHP_SG13G2, name="diodevss_2kv")
+def diodevss_2kv() -> Structure:
+    place(diode_esd(w=3.0, l=3.0))
+    _pin(tech(), "VDD", 0.20, -0.60)
+    _pin(tech(), "PAD", 1.29, 1.29)
+    _pin(tech(), "VSS", 2.38, -0.60)
+
+
+@cell(tech=IHP_SG13G2, name="diodevss_4kv")
+def diodevss_4kv() -> Structure:
+    place(diode_esd(w=4.0, l=4.0))
+    _pin(tech(), "VDD", 0.20, -0.60)
+    _pin(tech(), "PAD", 1.79, 1.79)
+    _pin(tech(), "VSS", 3.38, -0.60)
+
+
+@cell(tech=IHP_SG13G2, name="bondpad")
+def bondpad() -> Structure:
+    place(bondpad_square())
+
+
+@cell(tech=IHP_SG13G2, name="sg13_hv_nmos")
+def sg13_hv_nmos() -> Structure:
+    place(tech().nmos_hv())
+
+
+@cell(tech=IHP_SG13G2, name="sg13_hv_pmos")
+def sg13_hv_pmos() -> Structure:
+    place(tech().pmos_hv())
+
+
+@cell(tech=IHP_SG13G2, name="sg13_lv_nmos")
+def sg13_lv_nmos() -> Structure:
+    place(tech().nmos())
+
+
+@cell(tech=IHP_SG13G2, name="sg13_lv_pmos")
+def sg13_lv_pmos() -> Structure:
+    place(tech().pmos())
+
+
+@cell(tech=IHP_SG13G2, name="nmoscl_2")
+def nmoscl_2() -> Structure:
+    place(tech().nmos_hv(w=1.0, l=0.5))
+    _pin(tech(), "VDD", 0.10, -0.80)
+    _pin(tech(), "VSS", 0.85, -0.80)
+
+
+@cell(tech=IHP_SG13G2, name="nmoscl_4")
+def nmoscl_4() -> Structure:
+    place(tech().nmos_hv(w=1.0, l=0.5, nf=2))
+    _pin(tech(), "VDD", 0.10, -0.80)
+    _pin(tech(), "VSS", 1.40, -0.80)
+
+
+@cell(tech=IHP_SG13G2, name="ntap1")
+def ntap1() -> Structure:
+    place(tech().ntap())
+    _pin(tech(), "1", 0.10, 0.90)
+    _pin(tech(), "2", 0.90, 0.90)
+
+
+@cell(tech=IHP_SG13G2, name="ptap1")
+def ptap1() -> Structure:
+    place(tech().ptap())
+    _pin(tech(), "1", 0.10, 0.90)
+    _pin(tech(), "2", 0.90, 0.90)
+
+
+@cell(tech=IHP_SG13G2, name="rhigh")
+def rhigh() -> Structure:
+    place(resistor_rhigh_native())
+    _pin(tech(), "BN", 0.20, 1.00)
+
+
+@cell(tech=IHP_SG13G2, name="rppd")
+def rppd() -> Structure:
+    place(resistor_rppd_native())
+    _pin(tech(), "BN", 0.70, 1.00)
+
+
+@cell(tech=IHP_SG13G2, name="rsil")
+def rsil() -> Structure:
+    place(resistor_rsil_native())
+    _pin(tech(), "BN", 0.70, 1.00)
+
+
+@cell(tech=IHP_SG13G2, name="Rparasitic")
+def Rparasitic() -> Structure:
+    place(tech().rpoly(l=2.0, w=0.5))
+
+
+@cell(tech=IHP_SG13G2, name="cparasitic")
+def cparasitic() -> Structure:
+    place(capacitor_cmim(w=1.2, l=1.2))
+
+
+@cell(tech=IHP_SG13G2, name="isolbox")
+def isolbox_interface() -> Structure:
+    place(isolbox())
+    _pin(tech(), "isosub", 0.20, 0.20)
+    _pin(tech(), "NWell", 7.40, 7.40)
+    _pin(tech(), "bn", 3.80, -0.60)

@@ -1,0 +1,1741 @@
+{
+  "schema": "plain-analog-symbol-catalog/1",
+  "package": "pdk-ihp-sg13g2",
+  "version": "0.2",
+  "cells": [
+    {
+      "name": "npn13G2",
+      "model": "npn13G2",
+      "symbol": "IHP_SG13G2_npn13G2",
+      "family": "bjt",
+      "pins": [
+        "c",
+        "b",
+        "e",
+        "bn"
+      ],
+      "source": "sg13g2_hbt_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "npn13G2_5t",
+      "model": "npn13G2_5t",
+      "symbol": "IHP_SG13G2_npn13G2_5t",
+      "family": "bjt",
+      "pins": [
+        "c",
+        "b",
+        "e",
+        "bn",
+        "t"
+      ],
+      "source": "sg13g2_hbt_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "npn13G2l",
+      "model": "npn13G2l",
+      "symbol": "IHP_SG13G2_npn13G2l",
+      "family": "bjt",
+      "pins": [
+        "c",
+        "b",
+        "e",
+        "bn"
+      ],
+      "source": "sg13g2_hbt_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "npn13G2l_5t",
+      "model": "npn13G2l_5t",
+      "symbol": "IHP_SG13G2_npn13G2l_5t",
+      "family": "bjt",
+      "pins": [
+        "c",
+        "b",
+        "e",
+        "bn",
+        "t"
+      ],
+      "source": "sg13g2_hbt_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "npn13G2v",
+      "model": "npn13G2v",
+      "symbol": "IHP_SG13G2_npn13G2v",
+      "family": "bjt",
+      "pins": [
+        "c",
+        "b",
+        "e",
+        "bn"
+      ],
+      "source": "sg13g2_hbt_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "npn13G2v_5t",
+      "model": "npn13G2v_5t",
+      "symbol": "IHP_SG13G2_npn13G2v_5t",
+      "family": "bjt",
+      "pins": [
+        "c",
+        "b",
+        "e",
+        "bn",
+        "t"
+      ],
+      "source": "sg13g2_hbt_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "pnpMPA",
+      "model": "pnpMPA",
+      "symbol": "IHP_SG13G2_pnpMPA",
+      "family": "bjt",
+      "pins": [
+        "c",
+        "b",
+        "e"
+      ],
+      "source": "sg13g2_hbt_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "cap_cmim",
+      "model": "cap_cmim",
+      "symbol": "IHP_SG13G2_cap_cmim",
+      "family": "capacitor",
+      "pins": [
+        "PLUS",
+        "MINUS"
+      ],
+      "source": "capacitors_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "cap_rfcmim",
+      "model": "cap_rfcmim",
+      "symbol": "IHP_SG13G2_cap_rfcmim",
+      "family": "capacitor",
+      "pins": [
+        "PLUS",
+        "MINUS",
+        "bn"
+      ],
+      "source": "capacitors_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "sg13_hv_svaricap",
+      "model": "sg13_hv_svaricap",
+      "symbol": "IHP_SG13G2_sg13_hv_svaricap",
+      "family": "capacitor",
+      "pins": [
+        "G1",
+        "W",
+        "G2",
+        "bn"
+      ],
+      "source": "sg13g2_svaricaphv_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "dantenna",
+      "model": "dantenna",
+      "symbol": "IHP_SG13G2_dantenna",
+      "family": "diode",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "source": "diodes.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "ddnwpsub",
+      "model": "ddnwpsub",
+      "symbol": "IHP_SG13G2_ddnwpsub",
+      "family": "diode",
+      "pins": [
+        "NWell",
+        "bn"
+      ],
+      "source": "diodes.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "diodevdd_2kv",
+      "model": "diodevdd_2kv",
+      "symbol": "IHP_SG13G2_diodevdd_2kv",
+      "family": "diode",
+      "pins": [
+        "VDD",
+        "PAD",
+        "VSS"
+      ],
+      "source": "sg13g2_esd.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "diodevdd_4kv",
+      "model": "diodevdd_4kv",
+      "symbol": "IHP_SG13G2_diodevdd_4kv",
+      "family": "diode",
+      "pins": [
+        "VDD",
+        "PAD",
+        "VSS"
+      ],
+      "source": "sg13g2_esd.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "diodevss_2kv",
+      "model": "diodevss_2kv",
+      "symbol": "IHP_SG13G2_diodevss_2kv",
+      "family": "diode",
+      "pins": [
+        "VDD",
+        "PAD",
+        "VSS"
+      ],
+      "source": "sg13g2_esd.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "diodevss_4kv",
+      "model": "diodevss_4kv",
+      "symbol": "IHP_SG13G2_diodevss_4kv",
+      "family": "diode",
+      "pins": [
+        "VDD",
+        "PAD",
+        "VSS"
+      ],
+      "source": "sg13g2_esd.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "dpantenna",
+      "model": "dpantenna",
+      "symbol": "IHP_SG13G2_dpantenna",
+      "family": "diode",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "source": "diodes.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "dpwdnw",
+      "model": "dpwdnw",
+      "symbol": "IHP_SG13G2_dpwdnw",
+      "family": "diode",
+      "pins": [
+        "isosub",
+        "NWell"
+      ],
+      "source": "diodes.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "schottky_nbl1",
+      "model": "schottky_nbl1",
+      "symbol": "IHP_SG13G2_schottky_nbl1",
+      "family": "diode",
+      "pins": [
+        "A",
+        "C",
+        "S"
+      ],
+      "source": "sg13g2_dschottky_nbl1_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "bondpad",
+      "model": "bondpad",
+      "symbol": "IHP_SG13G2_bondpad",
+      "family": "io",
+      "pins": [
+        "PAD"
+      ],
+      "source": "sg13g2_bondpad.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "nmoscl_2",
+      "model": "nmoscl_2",
+      "symbol": "IHP_SG13G2_nmoscl_2",
+      "family": "mos_hv",
+      "pins": [
+        "VDD",
+        "VSS"
+      ],
+      "source": "sg13g2_moslv_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "nmoscl_4",
+      "model": "nmoscl_4",
+      "symbol": "IHP_SG13G2_nmoscl_4",
+      "family": "mos_hv",
+      "pins": [
+        "VDD",
+        "VSS"
+      ],
+      "source": "sg13g2_moslv_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "sg13_hv_nmos",
+      "model": "sg13_hv_nmos",
+      "symbol": "IHP_SG13G2_sg13_hv_nmos",
+      "family": "mos_hv",
+      "pins": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "source": "sg13g2_moshv_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "sg13_hv_pmos",
+      "model": "sg13_hv_pmos",
+      "symbol": "IHP_SG13G2_sg13_hv_pmos",
+      "family": "mos_hv",
+      "pins": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "source": "sg13g2_moshv_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "sg13_lv_nmos",
+      "model": "sg13_lv_nmos",
+      "symbol": "IHP_SG13G2_sg13_lv_nmos",
+      "family": "mos_lv",
+      "pins": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "source": "sg13g2_moslv_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "sg13_lv_pmos",
+      "model": "sg13_lv_pmos",
+      "symbol": "IHP_SG13G2_sg13_lv_pmos",
+      "family": "mos_lv",
+      "pins": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "source": "sg13g2_moslv_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "ntap1",
+      "model": "ntap1",
+      "symbol": "IHP_SG13G2_ntap1",
+      "family": "resistor",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "source": "resistors_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "ptap1",
+      "model": "ptap1",
+      "symbol": "IHP_SG13G2_ptap1",
+      "family": "resistor",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "source": "resistors_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "rhigh",
+      "model": "rhigh",
+      "symbol": "IHP_SG13G2_rhigh",
+      "family": "resistor",
+      "pins": [
+        "1",
+        "2",
+        "bn"
+      ],
+      "source": "resistors_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "Rparasitic",
+      "model": "Rparasitic",
+      "symbol": "IHP_SG13G2_Rparasitic",
+      "family": "resistor",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "source": "resistors_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "rppd",
+      "model": "rppd",
+      "symbol": "IHP_SG13G2_rppd",
+      "family": "resistor",
+      "pins": [
+        "1",
+        "2",
+        "bn"
+      ],
+      "source": "resistors_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "rsil",
+      "model": "rsil",
+      "symbol": "IHP_SG13G2_rsil",
+      "family": "resistor",
+      "pins": [
+        "1",
+        "2",
+        "bn"
+      ],
+      "source": "resistors_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "cparasitic",
+      "model": "cparasitic",
+      "symbol": "IHP_SG13G2_cparasitic",
+      "family": "utility",
+      "pins": [
+        "PLUS",
+        "MINUS"
+      ],
+      "source": "capacitors_mod.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "isolbox",
+      "model": "isolbox",
+      "symbol": "IHP_SG13G2_isolbox",
+      "family": "utility",
+      "pins": [
+        "isosub",
+        "NWell",
+        "bn"
+      ],
+      "source": "diodes.lib",
+      "status": "model+symbol"
+    },
+    {
+      "name": "sg13g2_a21o_1",
+      "model": "sg13g2_a21o_1",
+      "symbol": "IHP_SG13G2_sg13g2_a21o_1",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A1",
+        "A2",
+        "B1",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_a21o_2",
+      "model": "sg13g2_a21o_2",
+      "symbol": "IHP_SG13G2_sg13g2_a21o_2",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A1",
+        "A2",
+        "B1",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_a21oi_1",
+      "model": "sg13g2_a21oi_1",
+      "symbol": "IHP_SG13G2_sg13g2_a21oi_1",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A1",
+        "A2",
+        "B1",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_a21oi_2",
+      "model": "sg13g2_a21oi_2",
+      "symbol": "IHP_SG13G2_sg13g2_a21oi_2",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A1",
+        "A2",
+        "B1",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_a22oi_1",
+      "model": "sg13g2_a22oi_1",
+      "symbol": "IHP_SG13G2_sg13g2_a22oi_1",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_a221oi_1",
+      "model": "sg13g2_a221oi_1",
+      "symbol": "IHP_SG13G2_sg13g2_a221oi_1",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C1",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_and2_1",
+      "model": "sg13g2_and2_1",
+      "symbol": "IHP_SG13G2_sg13g2_and2_1",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_and2_2",
+      "model": "sg13g2_and2_2",
+      "symbol": "IHP_SG13G2_sg13g2_and2_2",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_and3_1",
+      "model": "sg13g2_and3_1",
+      "symbol": "IHP_SG13G2_sg13g2_and3_1",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_and3_2",
+      "model": "sg13g2_and3_2",
+      "symbol": "IHP_SG13G2_sg13g2_and3_2",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_and4_1",
+      "model": "sg13g2_and4_1",
+      "symbol": "IHP_SG13G2_sg13g2_and4_1",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A",
+        "B",
+        "C",
+        "D",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_and4_2",
+      "model": "sg13g2_and4_2",
+      "symbol": "IHP_SG13G2_sg13g2_and4_2",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A",
+        "B",
+        "C",
+        "D",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_antennanp",
+      "model": "sg13g2_antennanp",
+      "symbol": "IHP_SG13G2_sg13g2_antennanp",
+      "family": "stdcell",
+      "pins": [
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_buf_1",
+      "model": "sg13g2_buf_1",
+      "symbol": "IHP_SG13G2_sg13g2_buf_1",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_buf_16",
+      "model": "sg13g2_buf_16",
+      "symbol": "IHP_SG13G2_sg13g2_buf_16",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_buf_2",
+      "model": "sg13g2_buf_2",
+      "symbol": "IHP_SG13G2_sg13g2_buf_2",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_buf_4",
+      "model": "sg13g2_buf_4",
+      "symbol": "IHP_SG13G2_sg13g2_buf_4",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_buf_8",
+      "model": "sg13g2_buf_8",
+      "symbol": "IHP_SG13G2_sg13g2_buf_8",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_decap_4",
+      "model": "sg13g2_decap_4",
+      "symbol": "IHP_SG13G2_sg13g2_decap_4",
+      "family": "stdcell",
+      "pins": [
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_decap_8",
+      "model": "sg13g2_decap_8",
+      "symbol": "IHP_SG13G2_sg13g2_decap_8",
+      "family": "stdcell",
+      "pins": [
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_dfrbp_1",
+      "model": "sg13g2_dfrbp_1",
+      "symbol": "IHP_SG13G2_sg13g2_dfrbp_1",
+      "family": "stdcell",
+      "pins": [
+        "Q",
+        "Q_N",
+        "CLK",
+        "D",
+        "RESET_B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_dfrbp_2",
+      "model": "sg13g2_dfrbp_2",
+      "symbol": "IHP_SG13G2_sg13g2_dfrbp_2",
+      "family": "stdcell",
+      "pins": [
+        "Q",
+        "Q_N",
+        "CLK",
+        "D",
+        "RESET_B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_dlhq_1",
+      "model": "sg13g2_dlhq_1",
+      "symbol": "IHP_SG13G2_sg13g2_dlhq_1",
+      "family": "stdcell",
+      "pins": [
+        "Q",
+        "D",
+        "GATE",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_dlhr_1",
+      "model": "sg13g2_dlhr_1",
+      "symbol": "IHP_SG13G2_sg13g2_dlhr_1",
+      "family": "stdcell",
+      "pins": [
+        "Q",
+        "Q_N",
+        "D",
+        "GATE",
+        "RESET_B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_dlhrq_1",
+      "model": "sg13g2_dlhrq_1",
+      "symbol": "IHP_SG13G2_sg13g2_dlhrq_1",
+      "family": "stdcell",
+      "pins": [
+        "Q",
+        "D",
+        "GATE",
+        "RESET_B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_dllr_1",
+      "model": "sg13g2_dllr_1",
+      "symbol": "IHP_SG13G2_sg13g2_dllr_1",
+      "family": "stdcell",
+      "pins": [
+        "Q",
+        "Q_N",
+        "D",
+        "GATE_N",
+        "RESET_B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_dllrq_1",
+      "model": "sg13g2_dllrq_1",
+      "symbol": "IHP_SG13G2_sg13g2_dllrq_1",
+      "family": "stdcell",
+      "pins": [
+        "Q",
+        "D",
+        "GATE_N",
+        "RESET_B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_dlygate4sd1_1",
+      "model": "sg13g2_dlygate4sd1_1",
+      "symbol": "IHP_SG13G2_sg13g2_dlygate4sd1_1",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_dlygate4sd2_1",
+      "model": "sg13g2_dlygate4sd2_1",
+      "symbol": "IHP_SG13G2_sg13g2_dlygate4sd2_1",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_dlygate4sd3_1",
+      "model": "sg13g2_dlygate4sd3_1",
+      "symbol": "IHP_SG13G2_sg13g2_dlygate4sd3_1",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_ebufn_2",
+      "model": "sg13g2_ebufn_2",
+      "symbol": "IHP_SG13G2_sg13g2_ebufn_2",
+      "family": "stdcell",
+      "pins": [
+        "Z",
+        "A",
+        "TE_B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_ebufn_4",
+      "model": "sg13g2_ebufn_4",
+      "symbol": "IHP_SG13G2_sg13g2_ebufn_4",
+      "family": "stdcell",
+      "pins": [
+        "Z",
+        "A",
+        "TE_B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_ebufn_8",
+      "model": "sg13g2_ebufn_8",
+      "symbol": "IHP_SG13G2_sg13g2_ebufn_8",
+      "family": "stdcell",
+      "pins": [
+        "Z",
+        "A",
+        "TE_B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_einvn_2",
+      "model": "sg13g2_einvn_2",
+      "symbol": "IHP_SG13G2_sg13g2_einvn_2",
+      "family": "stdcell",
+      "pins": [
+        "Z",
+        "A",
+        "TE_B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_einvn_4",
+      "model": "sg13g2_einvn_4",
+      "symbol": "IHP_SG13G2_sg13g2_einvn_4",
+      "family": "stdcell",
+      "pins": [
+        "Z",
+        "A",
+        "TE_B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_einvn_8",
+      "model": "sg13g2_einvn_8",
+      "symbol": "IHP_SG13G2_sg13g2_einvn_8",
+      "family": "stdcell",
+      "pins": [
+        "Z",
+        "A",
+        "TE_B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_fill_1",
+      "model": "sg13g2_fill_1",
+      "symbol": "IHP_SG13G2_sg13g2_fill_1",
+      "family": "stdcell",
+      "pins": [
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_fill_2",
+      "model": "sg13g2_fill_2",
+      "symbol": "IHP_SG13G2_sg13g2_fill_2",
+      "family": "stdcell",
+      "pins": [
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_fill_4",
+      "model": "sg13g2_fill_4",
+      "symbol": "IHP_SG13G2_sg13g2_fill_4",
+      "family": "stdcell",
+      "pins": [
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_fill_8",
+      "model": "sg13g2_fill_8",
+      "symbol": "IHP_SG13G2_sg13g2_fill_8",
+      "family": "stdcell",
+      "pins": [
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_inv_1",
+      "model": "sg13g2_inv_1",
+      "symbol": "IHP_SG13G2_sg13g2_inv_1",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_inv_16",
+      "model": "sg13g2_inv_16",
+      "symbol": "IHP_SG13G2_sg13g2_inv_16",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_inv_2",
+      "model": "sg13g2_inv_2",
+      "symbol": "IHP_SG13G2_sg13g2_inv_2",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_inv_4",
+      "model": "sg13g2_inv_4",
+      "symbol": "IHP_SG13G2_sg13g2_inv_4",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_inv_8",
+      "model": "sg13g2_inv_8",
+      "symbol": "IHP_SG13G2_sg13g2_inv_8",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_lgcp_1",
+      "model": "sg13g2_lgcp_1",
+      "symbol": "IHP_SG13G2_sg13g2_lgcp_1",
+      "family": "stdcell",
+      "pins": [
+        "GCLK",
+        "CLK",
+        "GATE",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_mux2_1",
+      "model": "sg13g2_mux2_1",
+      "symbol": "IHP_SG13G2_sg13g2_mux2_1",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A0",
+        "A1",
+        "S",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_mux2_2",
+      "model": "sg13g2_mux2_2",
+      "symbol": "IHP_SG13G2_sg13g2_mux2_2",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A0",
+        "A1",
+        "S",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_mux4_1",
+      "model": "sg13g2_mux4_1",
+      "symbol": "IHP_SG13G2_sg13g2_mux4_1",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "S0",
+        "S1",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_nand2_1",
+      "model": "sg13g2_nand2_1",
+      "symbol": "IHP_SG13G2_sg13g2_nand2_1",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_nand2_2",
+      "model": "sg13g2_nand2_2",
+      "symbol": "IHP_SG13G2_sg13g2_nand2_2",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_nand2b_1",
+      "model": "sg13g2_nand2b_1",
+      "symbol": "IHP_SG13G2_sg13g2_nand2b_1",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A_N",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_nand2b_2",
+      "model": "sg13g2_nand2b_2",
+      "symbol": "IHP_SG13G2_sg13g2_nand2b_2",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A_N",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_nand3_1",
+      "model": "sg13g2_nand3_1",
+      "symbol": "IHP_SG13G2_sg13g2_nand3_1",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_nand3b_1",
+      "model": "sg13g2_nand3b_1",
+      "symbol": "IHP_SG13G2_sg13g2_nand3b_1",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A_N",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_nand4_1",
+      "model": "sg13g2_nand4_1",
+      "symbol": "IHP_SG13G2_sg13g2_nand4_1",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A",
+        "B",
+        "C",
+        "D",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_nor2_1",
+      "model": "sg13g2_nor2_1",
+      "symbol": "IHP_SG13G2_sg13g2_nor2_1",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_nor2_2",
+      "model": "sg13g2_nor2_2",
+      "symbol": "IHP_SG13G2_sg13g2_nor2_2",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_nor2b_1",
+      "model": "sg13g2_nor2b_1",
+      "symbol": "IHP_SG13G2_sg13g2_nor2b_1",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A",
+        "B_N",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_nor2b_2",
+      "model": "sg13g2_nor2b_2",
+      "symbol": "IHP_SG13G2_sg13g2_nor2b_2",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A",
+        "B_N",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_nor3_1",
+      "model": "sg13g2_nor3_1",
+      "symbol": "IHP_SG13G2_sg13g2_nor3_1",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_nor3_2",
+      "model": "sg13g2_nor3_2",
+      "symbol": "IHP_SG13G2_sg13g2_nor3_2",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_nor4_1",
+      "model": "sg13g2_nor4_1",
+      "symbol": "IHP_SG13G2_sg13g2_nor4_1",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A",
+        "B",
+        "C",
+        "D",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_nor4_2",
+      "model": "sg13g2_nor4_2",
+      "symbol": "IHP_SG13G2_sg13g2_nor4_2",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A",
+        "B",
+        "C",
+        "D",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_o21ai_1",
+      "model": "sg13g2_o21ai_1",
+      "symbol": "IHP_SG13G2_sg13g2_o21ai_1",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A1",
+        "A2",
+        "B1",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_or2_1",
+      "model": "sg13g2_or2_1",
+      "symbol": "IHP_SG13G2_sg13g2_or2_1",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_or2_2",
+      "model": "sg13g2_or2_2",
+      "symbol": "IHP_SG13G2_sg13g2_or2_2",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_or3_1",
+      "model": "sg13g2_or3_1",
+      "symbol": "IHP_SG13G2_sg13g2_or3_1",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_or3_2",
+      "model": "sg13g2_or3_2",
+      "symbol": "IHP_SG13G2_sg13g2_or3_2",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_or4_1",
+      "model": "sg13g2_or4_1",
+      "symbol": "IHP_SG13G2_sg13g2_or4_1",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A",
+        "B",
+        "C",
+        "D",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_or4_2",
+      "model": "sg13g2_or4_2",
+      "symbol": "IHP_SG13G2_sg13g2_or4_2",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A",
+        "B",
+        "C",
+        "D",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_sdfbbp_1",
+      "model": "sg13g2_sdfbbp_1",
+      "symbol": "IHP_SG13G2_sg13g2_sdfbbp_1",
+      "family": "stdcell",
+      "pins": [
+        "Q",
+        "Q_N",
+        "CLK",
+        "D",
+        "RESET_B",
+        "SCD",
+        "SCE",
+        "SET_B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_sighold",
+      "model": "sg13g2_sighold",
+      "symbol": "IHP_SG13G2_sg13g2_sighold",
+      "family": "stdcell",
+      "pins": [
+        "SH",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_slgcp_1",
+      "model": "sg13g2_slgcp_1",
+      "symbol": "IHP_SG13G2_sg13g2_slgcp_1",
+      "family": "stdcell",
+      "pins": [
+        "GCLK",
+        "CLK",
+        "GATE",
+        "SCE",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_tiehi",
+      "model": "sg13g2_tiehi",
+      "symbol": "IHP_SG13G2_sg13g2_tiehi",
+      "family": "stdcell",
+      "pins": [
+        "L_HI",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_tielo",
+      "model": "sg13g2_tielo",
+      "symbol": "IHP_SG13G2_sg13g2_tielo",
+      "family": "stdcell",
+      "pins": [
+        "L_LO",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_xnor2_1",
+      "model": "sg13g2_xnor2_1",
+      "symbol": "IHP_SG13G2_sg13g2_xnor2_1",
+      "family": "stdcell",
+      "pins": [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_xor2_1",
+      "model": "sg13g2_xor2_1",
+      "symbol": "IHP_SG13G2_sg13g2_xor2_1",
+      "family": "stdcell",
+      "pins": [
+        "X",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_dfrbpq_1",
+      "model": "sg13g2_dfrbpq_1",
+      "symbol": "IHP_SG13G2_sg13g2_dfrbpq_1",
+      "family": "stdcell",
+      "pins": [
+        "Q",
+        "CLK",
+        "D",
+        "RESET_B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_dfrbpq_2",
+      "model": "sg13g2_dfrbpq_2",
+      "symbol": "IHP_SG13G2_sg13g2_dfrbpq_2",
+      "family": "stdcell",
+      "pins": [
+        "Q",
+        "CLK",
+        "D",
+        "RESET_B",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_sdfrbp_1",
+      "model": "sg13g2_sdfrbp_1",
+      "symbol": "IHP_SG13G2_sg13g2_sdfrbp_1",
+      "family": "stdcell",
+      "pins": [
+        "Q",
+        "Q_N",
+        "CLK",
+        "D",
+        "RESET_B",
+        "SCD",
+        "SCE",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_sdfrbp_2",
+      "model": "sg13g2_sdfrbp_2",
+      "symbol": "IHP_SG13G2_sg13g2_sdfrbp_2",
+      "family": "stdcell",
+      "pins": [
+        "Q",
+        "Q_N",
+        "CLK",
+        "D",
+        "RESET_B",
+        "SCD",
+        "SCE",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_sdfrbpq_1",
+      "model": "sg13g2_sdfrbpq_1",
+      "symbol": "IHP_SG13G2_sg13g2_sdfrbpq_1",
+      "family": "stdcell",
+      "pins": [
+        "Q",
+        "CLK",
+        "D",
+        "RESET_B",
+        "SCD",
+        "SCE",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    },
+    {
+      "name": "sg13g2_sdfrbpq_2",
+      "model": "sg13g2_sdfrbpq_2",
+      "symbol": "IHP_SG13G2_sg13g2_sdfrbpq_2",
+      "family": "stdcell",
+      "pins": [
+        "Q",
+        "CLK",
+        "D",
+        "RESET_B",
+        "SCD",
+        "SCE",
+        "VDD",
+        "VSS"
+      ],
+      "source": "libs.ref/sg13g2_stdcell",
+      "status": "upstream_official"
+    }
+  ]
+}

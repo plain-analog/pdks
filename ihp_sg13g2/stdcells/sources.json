@@ -1,0 +1,19 @@
+{
+  "schema": "plain-analog-stdcells-sources/1",
+  "repo": "https://github.com/IHP-GmbH/IHP-Open-PDK",
+  "revision": "84374023ee8b4b126bebbba67fcbada0a9c0ff0b",
+  "files": {
+    "gds/sg13g2_stdcell.gds": {
+      "path": "libs.ref/sg13g2_stdcell/gds/sg13g2_stdcell.gds",
+      "sha256": "ab9f2802c78935d4463093c24860f9d3f244057a839179fb19fc0243a18cf3f4"
+    },
+    "lef/sg13g2_stdcell.lef": {
+      "path": "libs.ref/sg13g2_stdcell/lef/sg13g2_stdcell.lef",
+      "sha256": "c9bbc02d0c2cba3b15cd89a208750d25de882f02a2927ae78ba6422109fb01d0"
+    },
+    "cells.sp": {
+      "path": "libs.ref/sg13g2_stdcell/cdl/sg13g2_stdcell.cdl",
+      "sha256": "6f629dc6b0d21df83fba7deb462a11217dd4b0737e99cd18a0a05ab876667c9a"
+    }
+  }
+}

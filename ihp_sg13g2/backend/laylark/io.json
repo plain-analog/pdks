@@ -1,0 +1,1 @@
+{"schema":"laylark.eval_config","schema_version":"0.2","entry_root":"app","entry_file":"io.lyk","entry_name":"main","roots":{"app":{"path":"app","mounts":{"native":"native"}},"native":{"path":"native"}}}

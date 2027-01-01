@@ -32,15 +32,21 @@ class CallbackTests(unittest.TestCase):
             layout = manifest["capabilities"]["layout"]
             self.assertTrue((path / layout["laylark_root"] / layout["laylark_entry"]).is_file())
             if manifest["pack_kind"] == "adapter":
-                sample = pdk.read_json(path / "frontend/callbacks/tested.json")["result"]
-                self.assertEqual(pdk.callback_summary(sample)["w_total_um"], 2.0)
-                cell = sample["cell"]
-                solved = self.invoke(node, "solve", "--cell", cell, "--set", "w=1", "--set", "nf=2")
-                self.assertEqual(solved["result"]["values"], sample["values"])
                 report = subprocess.check_output([sys.executable, "-B", "callback.py", "verify"],
                                                  cwd=path / "frontend/callbacks")
-                self.assertEqual(json.loads(report)["result"]["defaults"],
-                                 {"sky130A": 60, "gf180mcuD": 53}[node])
+                verified = json.loads(report)
+                self.assertEqual(verified["status"], "ok")
+                tested = pdk.read_json(path / "frontend/callbacks/tested.json")
+                sample = tested["result"]
+                self.assertEqual(pdk.callback_summary(sample)["w_total_um"], 2.0)
+                cell = sample["cell"]
+                edits = [arg for k, v in sample["changes"] for arg in ("--set", f"{k}={v}")]
+                solved = self.invoke(node, "solve", "--cell", cell, *edits)
+                self.assertEqual(solved["result"]["values"], sample["values"])
+                self.assertEqual(solved["summary"], pdk.callback_summary(sample))
+                vendor = path / "frontend/callbacks/vendor/checked-cells.json"
+                expected = len(pdk.read_json(vendor)["cells"]) if vendor.exists() else manifest["symbols"]["count"]
+                self.assertEqual(verified["result"]["defaults"], expected)
             else:
                 cell = "nch"
             self.assertEqual(self.invoke(node, "info", "--cell", cell)["status"], "ok")

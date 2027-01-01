@@ -1,0 +1,295 @@
+# SPDX-License-Identifier: Apache-2.0
+from __future__ import laylark_0_2
+
+# IHP SG13G2 public layer map. Dimensions are in micrometres and rounded to 5 nm.
+class IHP_SG13G2(BaseTech):
+    dbu = 1 * nm
+    grid = 5 * nm
+    l_activ = layer(1, 0)
+    l_nsd = layer(7, 0)
+    l_m1 = layer(8, 0)
+    l_m2 = layer(10, 0)
+    l_psd = layer(14, 0)
+    l_cont = layer(6, 0)
+    l_poly = layer(5, 0)
+    l_nwell = layer(31, 0)
+    l_v1 = layer(19, 0)
+    l_v2 = layer(29, 0)
+    l_v3 = layer(49, 0)
+    l_v4 = layer(66, 0)
+    l_m3 = layer(30, 0)
+    l_m4 = layer(50, 0)
+    l_m5 = layer(67, 0)
+    l_tm1 = layer(126, 0)
+    l_tm2 = layer(134, 0)
+    l_vmim = layer(129, 0)
+
+    # The gate stripes split active. Only the contacted source and drain
+    # regions, not the channels, conduct in this design-intent model.
+    l_tv1 = layer(125, 0)
+    l_tv2 = layer(133, 0)
+    l_m1_text = layer(8, 25)
+    connectivity = connectivity(
+        conductors=[l_activ, l_poly, l_m1, l_m2, l_m3, l_m4, l_m5, l_tm1, l_tm2],
+        stop={l_activ: l_poly},
+        connect=[
+            connect(l_cont, [l_activ, l_poly], l_m1),
+            connect(l_v1, l_m1, l_m2),
+            connect(l_v2, l_m2, l_m3),
+            connect(l_v3, l_m3, l_m4),
+            connect(l_v4, l_m4, l_m5),
+            connect(l_tv1, l_m5, l_tm1),
+            connect(l_tv2, l_tm1, l_tm2),
+        ],
+    )
+
+    def _terminal(self, x: num, y: num, name: str):
+        place(box((x - 0.08, y - 0.08), (x + 0.08, y + 0.08)), layer=self.l_cont)
+        pad = box((x - 0.15, y - 0.15), (x + 0.15, y + 0.15))
+        place(pin(name, layer=self.l_m1, shape=pad))
+
+    def _mos(self, w: num, l: num, nf: int, p: bool):
+        if nf < 1 or nf > 100 or w > 10 or l < 0.13 or l > 10:
+            fail("unsupported total width, length or finger count")
+        finger = w / nf
+        if finger < 0.30 or round(finger, self.grid) != finger or round(l, self.grid) != l:
+            fail("require at least 0.30 um per contacted finger and 5 nm grid")
+        pitch = l + 0.60
+        span = 0.48 + nf * pitch
+        mid = round(finger / 2, self.grid)
+        active = box((0, 0), (span, finger))
+        tap = box((-1.14, mid - 0.30), (-0.54, mid + 0.30))
+        place(active, layer=self.l_activ)
+        place(tap, layer=self.l_activ)
+        # N active is implicit. The deck excludes explicit nSD from MOS and taps.
+        implant = active if p else tap
+        place(implant.grow(0.16), layer=self.l_psd)
+        if p:
+            place(box((tap.x0, min(tap.y0, 0)), (span, max(tap.y1, finger))).grow(0.43), layer=self.l_nwell)
+        self._terminal(-0.84, mid, "B")
+        # One bar joins every gate to a landing clear of the active area.
+        for i in range(nf):
+            x = 0.54 + i * pitch
+            place(box((x, -0.22), (x + l, finger + 0.60)), layer=self.l_poly)
+        place(box((0.54, finger + 0.40), (span + 0.60, finger + 0.80)), layer=self.l_poly)
+        self._terminal(span + 0.40, finger + 0.60, "G")
+        for i in range(nf + 1):
+            self._terminal(0.24 + i * pitch, mid, "S" if i % 2 == 0 else "D")
+
+    @cell(name="sg13_lv_nmos_w{name_num(w)}_l{name_num(l)}_nf{nf}")
+    def nmos(self, w: num = 0.6, l: num = 0.13, nf: int = 1) -> Structure:
+        self._mos(w, l, nf, False)
+
+    @cell(name="sg13_lv_pmos_w{name_num(w)}_l{name_num(l)}_nf{nf}")
+    def pmos(self, w: num = 0.6, l: num = 0.13, nf: int = 1) -> Structure:
+        self._mos(w, l, nf, True)
+
+    # PlainAnalog TOA consumers use the same portable technology contract as
+    # the GF180 and SKY130 packs. Keep the reviewed lowercase IHP generators
+    # and expose the contract's uppercase aliases on the sealed technology.
+    @cell(name="sg13_toa_nmos_w{name_num(w)}_l{name_num(l)}_nf{nf}")
+    def NMOS(self, w: num = 0.6, l: num = 0.13, nf: int = 1) -> Structure:
+        place(self.nmos(w, l, nf))
+
+    @cell(name="sg13_toa_pmos_w{name_num(w)}_l{name_num(l)}_nf{nf}")
+    def PMOS(self, w: num = 0.6, l: num = 0.13, nf: int = 1) -> Structure:
+        place(self.pmos(w, l, nf))
+
+    @cell(name="sg13_via_m1_m2")
+    def via_m1_m2(self) -> Structure:
+        place(box((-0.16, -0.16), (0.16, 0.16)), layer=self.l_m1)
+        place(box((-0.095, -0.095), (0.095, 0.095)), layer=self.l_v1)
+        place(box((-0.16, -0.16), (0.16, 0.16)), layer=self.l_m2)
+
+
+    @cell(name="sg13_rpoly")
+    def rpoly(self, l: num = 2.0, w: num = 0.5) -> Structure:
+        if l < 0.5 or w < 0.5:
+            fail("SG13G2 PolyRes geometry is below the public minimum")
+        place(box((0, 0), (l, w)), layer=layer(128, 0))
+        place(box((-0.16, 0.12), (0.16, w - 0.12)), layer=self.l_m1)
+        place(box((l - 0.16, 0.12), (l + 0.16, w - 0.12)), layer=self.l_m1)
+        place(pin("1", layer=self.l_m1, shape=box((-0.16, 0.12), (0.16, w - 0.12))))
+        place(pin("2", layer=self.l_m1, shape=box((l - 0.16, 0.12), (l + 0.16, w - 0.12))))
+
+    @cell(name="sg13_mim_cap_w{name_num(w)}_l{name_num(l)}")
+    def mim_cap(self, w: num = 2.0, l: num = 2.0) -> Structure:
+        if w < 1.0 or l < 1.0:
+            fail("SG13G2 MIM geometry is below the public minimum")
+        if w < 1.14 or l < 1.14:
+            fail("SG13G2 MIM geometry is below Mim_a")
+        plate = box((0, 0), (w, l))
+        place(plate, layer=layer(36, 0))
+        bottom = plate.grow(0.60)
+        top = plate.grow(0.60)
+        place(bottom, layer=self.l_m5)
+        place(top, layer=self.l_tm1)
+        via = box((0.36, 0.36), (w - 0.36, l - 0.36))
+        place(via, layer=self.l_vmim)
+        place(pin("PLUS", layer=self.l_tm1, shape=top))
+        place(pin("MINUS", layer=self.l_m5, shape=bottom))
+
+    @cell(name="sg13_diode_w{name_num(w)}_l{name_num(l)}")
+    def diode(self, w: num = 1.0, l: num = 1.0) -> Structure:
+        if w < 0.5 or l < 0.5:
+            fail("SG13G2 diode geometry is below the public minimum")
+        active = box((0, 0), (w, l))
+        place(active, layer=self.l_activ)
+        place(active.grow(0.16), layer=self.l_nsd)
+        place(box((0.16, 0.16), (w - 0.16, l - 0.16)), layer=self.l_psd)
+        place(box((0.08, 0.08), (0.32, l - 0.08)), layer=self.l_m1)
+        place(box((w - 0.32, 0.08), (w - 0.08, l - 0.08)), layer=self.l_m1)
+        place(pin("A", layer=self.l_m1, shape=box((0.08, 0.08), (0.32, l - 0.08))))
+        place(pin("K", layer=self.l_m1, shape=box((w - 0.32, 0.08), (w - 0.08, l - 0.08))))
+
+    @cell(name="sg13_ptap_l{name_num(l)}")
+    def ptap(self, l: num = 1.5) -> Structure:
+        if l < 0.78:
+            fail("SG13G2 PTAP length is below the public minimum")
+        body = box((0, 0), (l, 0.78))
+        place(body, layer=self.l_activ)
+        place(body.grow(0.16), layer=self.l_psd)
+        place(box((0.18, 0.31), (0.34, 0.47)), layer=self.l_cont)
+        place(box((0.11, 0.24), (0.41, 0.54)), layer=self.l_m1)
+        place(pin("B", layer=self.l_m1, shape=box((0.11, 0.24), (0.41, 0.54))))
+
+    # The following entry points mirror the portable PCell interface used by
+    # the GF180 and Sky130 adapter packs.  They deliberately reuse the
+    # reviewed SG13G2 primitives above so every method has a real geometry
+    # implementation and a deterministic Laylark cell name.
+    @cell(name="sg13_hv_nmos_w{name_num(w)}_l{name_num(l)}_nf{nf}")
+    def nmos_hv(self, w: num = 1.0, l: num = 0.5, nf: int = 1) -> Structure:
+        if w < 0.86 or l < 0.5 or nf < 1:
+            fail("SG13G2 HV NMOS is below the public minimum")
+        place(self.nmos(w, l, nf))
+        span = 0.48 + nf * (l + 0.60)
+        place(box((-0.20, -0.36), (span + 0.20, w / nf + 0.36)), layer=layer(44, 0))
+
+    @cell(name="sg13_hv_pmos_w{name_num(w)}_l{name_num(l)}_nf{nf}")
+    def pmos_hv(self, w: num = 1.0, l: num = 0.5, nf: int = 1) -> Structure:
+        if w < 0.86 or l < 0.5 or nf < 1:
+            fail("SG13G2 HV PMOS is below the public minimum")
+        place(self.pmos(w, l, nf))
+        span = 0.48 + nf * (l + 0.60)
+        place(box((-0.20, -0.36), (span + 0.20, w / nf + 0.36)), layer=layer(44, 0))
+
+    @cell(name="sg13_nstrip_{arg_hash()}")
+    def nstrip(self, w: num = 0.6, l: num = 0.13, nf: int = 2) -> Structure:
+        if nf < 2:
+            fail("SG13G2 NMOS strip requires at least two fingers")
+        place(self.nmos(w, l, nf))
+
+    @cell(name="sg13_pstrip_{arg_hash()}")
+    def pstrip(self, w: num = 0.6, l: num = 0.13, nf: int = 2) -> Structure:
+        if nf < 2:
+            fail("SG13G2 PMOS strip requires at least two fingers")
+        place(self.pmos(w, l, nf))
+
+    @cell(name="sg13_ntap_l{name_num(l)}")
+    def ntap(self, l: num = 1.5) -> Structure:
+        if l < 0.78:
+            fail("SG13G2 NTAP length is below the public minimum")
+        body = box((0, 0), (l, 0.78))
+        place(body, layer=self.l_activ)
+        place(body.grow(0.43), layer=self.l_nwell)
+        place(box((0.18, 0.31), (0.34, 0.47)), layer=self.l_cont)
+        place(box((0.11, 0.24), (0.41, 0.54)), layer=self.l_m1)
+        place(pin("B", layer=self.l_m1, shape=box((0.11, 0.24), (0.41, 0.54))))
+
+    @cell(name="sg13_ptap_hv_l{name_num(l)}")
+    def ptap_hv(self, l: num = 1.5) -> Structure:
+        place(self.ptap(l))
+        place(box((0, 0), (l, 0.78)).grow(0.36), layer=layer(44, 0))
+
+    @cell(name="sg13_ntap_hv_l{name_num(l)}")
+    def ntap_hv(self, l: num = 1.5) -> Structure:
+        place(self.ntap(l))
+        place(box((0, 0), (l, 0.78)).grow(0.36), layer=layer(44, 0))
+
+    @cell(name="sg13_pring_{name_num(w)}x{name_num(h)}")
+    def pring(self, w: num = 8.0, h: num = 8.0) -> Structure:
+        if w < 3.0 or h < 3.0:
+            fail("SG13G2 p-ring is below the public minimum")
+        t = 0.78
+        for b in [box((0, 0), (w, t)), box((0, h - t), (w, h)), box((0, t), (t, h - t)), box((w - t, t), (w, h - t))]:
+            place(b, layer=self.l_activ)
+            place(b.grow(0.16), layer=self.l_psd)
+            place(box((b.x0 + 0.31, b.y0 + 0.31), (b.x0 + 0.47, b.y0 + 0.47)), layer=self.l_cont)
+            place(b.grow(0.20), layer=self.l_m1)
+        place(pin("B", layer=self.l_m1, shape=box((0, 0), (w, t)).grow(0.07)))
+
+    @cell(name="sg13_nring_{name_num(w)}x{name_num(h)}")
+    def nring(self, w: num = 8.0, h: num = 8.0) -> Structure:
+        if w < 3.0 or h < 3.0:
+            fail("SG13G2 n-ring is below the public minimum")
+        place(self.pring(w, h))
+        place(box((0, 0), (w, h)).grow(0.43), layer=self.l_nwell)
+
+    @cell(name="sg13_mim_{name_num(w)}x{name_num(h)}")
+    def mim(self, w: num = 2.0, h: num = 2.0) -> Structure:
+        place(self.mim_cap(w, h))
+
+    @cell(name="sg13_pres_w{name_num(w)}_l{name_num(l)}_n{n}")
+    def pres(self, w: num = 0.6, l: num = 4.0, n: int = 1) -> Structure:
+        if n < 1:
+            fail("SG13G2 poly resistor requires a positive segment count")
+        place(self.rpoly(l * n, w))
+
+    def _port(self, net: str, x: num, y: num):
+        pad = box((x - 0.10, y - 0.10), (x + 0.10, y + 0.10))
+        place(pin(net, layer=self.l_m1, shape=pad), render_pin=False)
+        place(text((x, y), net), layer=self.l_m1_text)
+
+    @cell(name="sg13_inv_x{nf}")
+    def inverter(self, nf: int = 1) -> Structure:
+        if nf < 1 or nf > 4:
+            fail("SG13G2 inverter supports one through four fingers")
+        n = place(self.nmos(0.60 * nf, 0.13, nf), netmap={"B": "VSS", "S": "VSS", "D": "Y", "G": "A"})
+        p = place(self.pmos(0.60 * nf, 0.13, nf), y=3.6, orient="MX", netmap={"B": "VDD", "S": "VDD", "D": "Y", "G": "A"})
+        for device, rail, supply in [(n, -0.65, "VSS"), (p, 4.25, "VDD")]:
+            for terminal in ["S", "B"]:
+                for access in device.pins[terminal]:
+                    x, y = access.shape.center
+                    place(box((x - 0.12, min(y, rail)), (x + 0.12, max(y, rail))), layer=self.l_m1)
+            last = device.pins["S"][-1].shape.center[0]
+            place(box((-0.99, rail - 0.15), (last + 0.15, rail + 0.15)), layer=self.l_m1)
+            self._port(supply, 0, rail)
+        for drain in n.pins["D"]:
+            x = drain.shape.center[0]
+            place(box((x - 0.12, 0.30), (x + 0.12, 3.30)), layer=self.l_m1)
+        start = n.pins["D"][0].shape.center[0]
+        end = n.pins["D"][-1].shape.center[0]
+        place(box((start - 0.12, 1.68), (end + 0.12, 1.92)), layer=self.l_m1)
+        gx = n.pins["G"][0].shape.center[0]
+        place(box((gx - 0.12, 1.20), (gx + 0.12, 2.40)), layer=self.l_m1)
+        self._port("Y", start, 1.80)
+        self._port("A", gx, 1.80)
+        for net in ["A", "Y", "VDD", "VSS"]:
+            assert_connected(net, expect=1, name="wired_" + net)
+        assert_isolated(expect=4, name="distinct_ports")
+
+    @cell(name="sg13_inv_x{nf}_hv")
+    def inverter_hv(self, nf: int = 1) -> Structure:
+        if nf < 1 or nf > 2:
+            fail("SG13G2 HV inverter supports one or two fingers")
+        place(self.nmos_hv(1.0, 0.5, nf))
+        place(self.pmos_hv(1.0, 0.5, nf), y=3.0)
+
+    @cell(name="sg13_via_m2_m3")
+    def via_m2_m3(self) -> Structure:
+        place(box((-0.16, -0.16), (0.16, 0.16)), layer=self.l_m2)
+        place(box((-0.095, -0.095), (0.095, 0.095)), layer=self.l_v2)
+        place(box((-0.16, -0.16), (0.16, 0.16)), layer=self.l_m3)
+
+    @cell(name="sg13_via_m3_m4")
+    def via_m3_m4(self) -> Structure:
+        place(box((-0.16, -0.16), (0.16, 0.16)), layer=self.l_m3)
+        place(box((-0.095, -0.095), (0.095, 0.095)), layer=self.l_v3)
+        place(box((-0.16, -0.16), (0.16, 0.16)), layer=self.l_m4)
+
+    @cell(name="sg13_via_m4_m5")
+    def via_m4_m5(self) -> Structure:
+        place(box((-0.16, -0.16), (0.16, 0.16)), layer=self.l_m4)
+        place(box((-0.095, -0.095), (0.095, 0.095)), layer=self.l_v4)
+        place(box((-0.16, -0.16), (0.16, 0.16)), layer=self.l_m5)
+tech_impl = IHP_SG13G2

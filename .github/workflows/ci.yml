@@ -7,12 +7,17 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -64,10 +69,28 @@ jobs:
           python -B pdk.py check --hashes --json
           python -B scripts/test_callbacks.py
           python -B scripts/test_overlays.py
+          python -B scripts/verify_logic.py ihp_sg13g2
+          python -B ihp_sg13g2/tests/interfaces.py
+
+      - name: Check SG13G2 connectivity, opens, LVS and RC annotation
+        run: |
+          runtime="$RUNNER_TEMP/pv"
+          mkdir -p "$runtime"
+          curl -fsSL --retry 3 -o "$runtime/engine.tar.gz" \
+            https://github.com/plain-analog/tools/releases/download/pv-engine-v0.30.14/pv-engine-v0.30.14-linux-x86_64.tar.gz
+          echo "b03d823cff4b96396aff4710c695228034d58d2563aa55c767ae309838b78e34  $runtime/engine.tar.gz" | sha256sum -c -
+          tar -xzf "$runtime/engine.tar.gz" --strip-components=1 -C "$runtime"
+          curl -fsSL --retry 3 -o "$runtime/pa-verify" \
+            https://raw.githubusercontent.com/plain-analog/tools/beec960eb67869d5c70aa67ae3d929da6cec582d/scripts/pa_verify_cli.py
+          echo "7d7ae8c99fcd87eaedf83e6a5a6d255d54328abc09cd1a8a06c96e2cc6ec1cf7  $runtime/pa-verify" | sha256sum -c -
+          chmod +x "$runtime/pa-verify"
+          export PATH="$runtime:$PATH"
+          python -B ihp_sg13g2/tests/physical.py --logic
+          echo "$runtime" >> "$GITHUB_PATH"
 
       - name: Check RNL symbols across all packs
         run: |
-          for pdk in mock180 mock130 mock90 mock65 mock40 mock28 sky130A gf180mcuD; do
+          for pdk in mock180 mock130 mock90 mock65 mock40 mock28 sky130A gf180mcuD ihp_sg13g2; do
             (cd "$pdk/stdcells" && rnl check symbols.rnl && rnl check example.sp)
             (cd "$pdk/frontend/symbols" && rnl check symbols.rnl && rnl check example.sp)
           done
@@ -82,8 +105,10 @@ jobs:
             python -B "$pdk/verification/run_klayout.py" --self-test
             python -B pdk.py pack "$pdk" --out dist
           done
-          for pdk in sky130A gf180mcuD; do
+          for pdk in sky130A gf180mcuD ihp_sg13g2; do
             python -B pdk.py pack "$pdk" --out dist
+            tar -xzf dist/"$pdk"-*-adapter.tar.gz -C dist
+            python -B pdk.py check "$PWD/dist/$pdk" --hashes --json
           done
           python -B pdk.py check --hashes --json
 
@@ -91,7 +116,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'Release v')
         run: |
           offline=$(mktemp -d)
-          for pdk in sky130A gf180mcuD; do
+          for pdk in sky130A gf180mcuD ihp_sg13g2; do
             python -B pdk.py pack "$pdk" --with-models --out dist
             tar -xzf dist/"$pdk"-*-complete.tar.gz -C "$offline"
           done
@@ -104,6 +129,10 @@ jobs:
                 python -B "$2/pdk.py" check "$1/$pdk" --tools --hashes --json
                 python -B "$2/scripts/test_adapter_logic.py" "$pdk" --unpacked "$1/$pdk"
               done
+              pdk="$1/ihp_sg13g2"
+              python -B "$2/pdk.py" check "$pdk" --tools --hashes --json
+              python -B "$pdk/tests/physical.py"
+              python -B "$pdk/tests/interfaces.py" --offline-models
             ' offline "$offline" "$PWD"
 
       - name: Check starter manifests

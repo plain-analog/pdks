@@ -1,0 +1,152 @@
+########################################################################
+#
+# Copyright 2025 IHP PDK Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#    https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+########################################################################
+
+VERSION 5.7 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+
+PROPERTYDEFINITIONS
+  MACRO CatenaDesignType STRING ;
+END PROPERTYDEFINITIONS
+
+SITE  CoreSite
+    CLASS       CORE ;
+    SYMMETRY    Y ;
+    SIZE        0.48 BY 3.78 ;
+END  CoreSite
+
+MACRO sg13g2_dlhq_1
+  CLASS CORE ;
+  ORIGIN 0 0 ;
+  FOREIGN sg13g2_dlhq_1 0 0 ;
+  SIZE 8.16 BY 3.78 ;
+  SYMMETRY X Y ;
+  SITE CoreSite ;
+  PIN D
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAMODEL OXIDE1 ;
+      ANTENNAGATEAREA 0.1807 LAYER Metal1 ;
+    PORT
+      LAYER Metal1 ;
+        RECT 0.315 1.4 0.785 2.07 ;
+    END
+  END D
+  PIN GATE
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAMODEL OXIDE1 ;
+      ANTENNAGATEAREA 0.2054 LAYER Metal1 ;
+    PORT
+      LAYER Metal1 ;
+        RECT 6.575 1.57 6.905 2 ;
+    END
+  END GATE
+  PIN Q
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.6324 LAYER Metal1 ;
+    PORT
+      LAYER Metal1 ;
+        RECT 7.45 2.075 7.785 3.155 ;
+        RECT 7.625 0.63 7.785 3.155 ;
+        RECT 7.435 0.63 7.785 1.355 ;
+    END
+  END Q
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    SHAPE ABUTMENT ;
+    NETEXPR "VDD VDD!" ;
+    PORT
+      LAYER Metal1 ;
+        RECT 0 3.56 8.16 4 ;
+        RECT 6.965 2.23 7.225 4 ;
+        RECT 5.03 3.115 5.305 4 ;
+        RECT 1.85 3.19 2.11 4 ;
+        RECT 0.275 2.4 0.535 4 ;
+    END
+  END VDD
+  PIN VSS
+    DIRECTION INOUT ;
+    USE GROUND ;
+    SHAPE ABUTMENT ;
+    NETEXPR "VSS VSS!" ;
+    PORT
+      LAYER Metal1 ;
+        RECT 0 -0.22 8.16 0.22 ;
+        RECT 6.88 -0.22 7.14 0.515 ;
+        RECT 5.27 -0.22 5.55 0.445 ;
+        RECT 1.925 -0.22 2.185 1.27 ;
+        RECT 0.335 -0.22 0.595 1.03 ;
+    END
+  END VSS
+  OBS
+    LAYER Metal1 ;
+      RECT 4.5 1.93 5.005 2.195 ;
+      RECT 4.77 0.475 5.005 2.195 ;
+      RECT 7.085 1.54 7.445 1.87 ;
+      RECT 7.085 0.7 7.255 1.87 ;
+      RECT 6.29 0.7 7.255 0.88 ;
+      RECT 4.77 0.625 6.5 0.785 ;
+      RECT 2.39 0.475 2.665 0.78 ;
+      RECT 2.39 0.475 5.005 0.635 ;
+      RECT 3.78 2.725 6.715 2.885 ;
+      RECT 6.035 2.205 6.715 2.885 ;
+      RECT 3.78 1.93 3.95 2.885 ;
+      RECT 6.035 1.57 6.395 2.885 ;
+      RECT 6.235 1.115 6.395 2.885 ;
+      RECT 3.39 1.93 3.95 2.095 ;
+      RECT 3.045 1.655 3.545 1.975 ;
+      RECT 6.235 1.115 6.6 1.39 ;
+      RECT 4.13 2.385 5.815 2.545 ;
+      RECT 5.565 1.005 5.815 2.545 ;
+      RECT 4.13 1.515 4.29 2.545 ;
+      RECT 3.735 1.515 4.29 1.75 ;
+      RECT 5.565 1.005 6.055 1.265 ;
+      RECT 3.05 2.275 3.6 2.435 ;
+      RECT 2.705 2.155 3.205 2.315 ;
+      RECT 2.705 1.315 2.865 2.315 ;
+      RECT 2.705 1.315 3.545 1.475 ;
+      RECT 4.255 0.995 4.585 1.325 ;
+      RECT 3.225 1.155 4.585 1.325 ;
+      RECT 3.33 3.065 4.175 3.235 ;
+      RECT 3.33 2.615 3.5 3.235 ;
+      RECT 2.71 2.615 3.5 2.785 ;
+      RECT 2.27 2.495 2.865 2.66 ;
+      RECT 2.27 2.225 2.52 2.66 ;
+      RECT 1.535 1.575 2.525 1.745 ;
+      RECT 2.365 0.965 2.525 1.745 ;
+      RECT 1.535 0.725 1.695 1.745 ;
+      RECT 2.365 0.965 3.02 1.13 ;
+      RECT 1.415 0.725 1.695 1.035 ;
+      RECT 2.85 0.815 4.02 0.975 ;
+      RECT 2.355 3.025 3.04 3.205 ;
+      RECT 1.335 2.215 1.57 3.165 ;
+      RECT 2.355 2.84 2.525 3.205 ;
+      RECT 1.335 2.84 2.525 3 ;
+      RECT 0.785 2.405 1.135 3.135 ;
+      RECT 0.965 1.32 1.135 3.135 ;
+      RECT 0.965 1.32 1.355 1.99 ;
+      RECT 0.965 0.79 1.125 3.135 ;
+      RECT 0.825 0.79 1.125 1.095 ;
+  END
+  PROPERTY CatenaDesignType "deviceLevel" ;
+END sg13g2_dlhq_1
+
+END LIBRARY

@@ -1,0 +1,77 @@
+{
+  "schema": "plain-analog-pdk-upstream/1",
+  "id": "ihp_sg13g2",
+  "provenance": {
+    "foundry": "IHP",
+    "pdk_repo": "https://github.com/IHP-GmbH/IHP-Open-PDK",
+    "pdk_commit": "84374023ee8b4b126bebbba67fcbada0a9c0ff0b",
+    "license": "Apache-2.0",
+    "maturity": "early access"
+  },
+  "archive": {
+    "variant": "ihp_sg13g2",
+    "format": "tar.gz",
+    "prefix": "IHP-Open-PDK-84374023ee8b4b126bebbba67fcbada0a9c0ff0b/ihp-sg13g2",
+    "assets": [
+      {
+        "url": "https://codeload.github.com/IHP-GmbH/IHP-Open-PDK/tar.gz/84374023ee8b4b126bebbba67fcbada0a9c0ff0b",
+        "sha256": "22bdfcb74f7a86763d0955006d3b7a3e02d51d1b8228feb11626a77a84aa943e"
+      }
+    ]
+  },
+  "overlays": [
+    {
+      "target_path": "frontend/models",
+      "upstream_subpaths": [
+        "libs.tech/ngspice/models",
+        "libs.ref/sg13g2_stdcell/spice"
+      ],
+      "include_files": [
+        "libs.ref/sg13g2_stdcell/spice/sg13g2_stdcell.spice",
+        "libs.tech/ngspice/models/capacitors_mod.lib",
+        "libs.tech/ngspice/models/capacitors_mod_mismatch.lib",
+        "libs.tech/ngspice/models/capacitors_stat.lib",
+        "libs.tech/ngspice/models/cornerCAP.lib",
+        "libs.tech/ngspice/models/cornerDIO.lib",
+        "libs.tech/ngspice/models/cornerHBT.lib",
+        "libs.tech/ngspice/models/cornerMOShv.lib",
+        "libs.tech/ngspice/models/cornerMOSlv.lib",
+        "libs.tech/ngspice/models/cornerRES.lib",
+        "libs.tech/ngspice/models/diodes.lib",
+        "libs.tech/ngspice/models/resistors_mod.lib",
+        "libs.tech/ngspice/models/resistors_mod_mismatch.lib",
+        "libs.tech/ngspice/models/resistors_stat.lib",
+        "libs.tech/ngspice/models/sg13g2_bondpad.lib",
+        "libs.tech/ngspice/models/sg13g2_dschottky_nbl1_mod.lib",
+        "libs.tech/ngspice/models/sg13g2_dschottky_nbl1_stat.lib",
+        "libs.tech/ngspice/models/sg13g2_esd.lib",
+        "libs.tech/ngspice/models/sg13g2_hbt_mod.lib",
+        "libs.tech/ngspice/models/sg13g2_hbt_mod_mismatch.lib",
+        "libs.tech/ngspice/models/sg13g2_hbt_stat.lib",
+        "libs.tech/ngspice/models/sg13g2_moshv_mismatch.lib",
+        "libs.tech/ngspice/models/sg13g2_moshv_mod.lib",
+        "libs.tech/ngspice/models/sg13g2_moshv_mod_mismatch.lib",
+        "libs.tech/ngspice/models/sg13g2_moshv_parm.lib",
+        "libs.tech/ngspice/models/sg13g2_moshv_stat.lib",
+        "libs.tech/ngspice/models/sg13g2_moslv_mismatch.lib",
+        "libs.tech/ngspice/models/sg13g2_moslv_mod.lib",
+        "libs.tech/ngspice/models/sg13g2_moslv_mod_mismatch.lib",
+        "libs.tech/ngspice/models/sg13g2_moslv_parm.lib",
+        "libs.tech/ngspice/models/sg13g2_moslv_stat.lib",
+        "libs.tech/ngspice/models/sg13g2_svaricaphv_mod.lib",
+        "libs.tech/ngspice/models/sg13g2_svaricaphv_mod_mismatch.lib"
+      ],
+      "tree_sha256": "a1ab09d4d523f843856225e17b11efa884867524fc0ce943ce3db4fec55bfd5a",
+      "entries": [
+        "frontend/models/libs.ref/sg13g2_stdcell/spice/sg13g2_stdcell.spice",
+        "frontend/models/libs.tech/ngspice/models/cornerCAP.lib",
+        "frontend/models/libs.tech/ngspice/models/cornerDIO.lib",
+        "frontend/models/libs.tech/ngspice/models/cornerHBT.lib",
+        "frontend/models/libs.tech/ngspice/models/cornerMOShv.lib",
+        "frontend/models/libs.tech/ngspice/models/cornerMOSlv.lib",
+        "frontend/models/libs.tech/ngspice/models/cornerRES.lib"
+      ],
+      "purpose": "Pinned SG13G2 ngspice library and 84 standard-cell masters"
+    }
+  ]
+}

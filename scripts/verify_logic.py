@@ -73,6 +73,7 @@ def verify(pack, options):
         for name, entry in table.items():
             if entry["ports"]!=ports(name) or {a["pin_name"] for a in generations[name]["pins"]}!=set(ports(name)):
                 raise ValueError(name+" terminal mismatch")
+            entry = entry.get("layout_variant", entry)
             raw = db.Layout()
             raw.read(str(folder/entry["gds"]))
             if raw.dbu!=ly.dbu:

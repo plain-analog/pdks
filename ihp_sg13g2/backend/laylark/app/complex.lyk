@@ -1,0 +1,29 @@
+from __future__ import laylark_0_2
+
+load("@native/ihp_sg13g2.lyk", "IHP_SG13G2")
+load("@native/complex.lyk", "bjt_npn13g2", "bjt_pnp_mpa", "diode_dantenna", "diode_dpantenna", "diode_schottky", "diode_esd", "esd_clamp", "capacitor_cmim", "capacitor_rfcmim", "capacitor_svaricap", "resistor_rhigh_native", "resistor_rppd_native", "resistor_rsil_native", "bondpad_square", "isolbox")
+
+@cell(tech=IHP_SG13G2, name="complex_suite")
+def complex_suite() -> Structure:
+    t = tech()
+    place(bjt_npn13g2(), x=0, y=0)
+    place(bjt_pnp_mpa(), x=10, y=0)
+    place(diode_dantenna(), x=20, y=0)
+    place(diode_dpantenna(), x=23, y=0)
+    place(diode_schottky(), x=26, y=0)
+    place(diode_esd(), x=30, y=0)
+    place(esd_clamp(), x=36, y=0)
+    place(capacitor_cmim(), x=46, y=0)
+    place(capacitor_rfcmim(), x=51, y=0)
+    place(capacitor_svaricap(), x=56, y=0)
+    place(resistor_rhigh_native(), x=0, y=12)
+    place(resistor_rppd_native(), x=5, y=12)
+    place(resistor_rsil_native(), x=9, y=12)
+    place(isolbox(), x=14, y=12)
+    place(bondpad_square(), x=28, y=38)
+    assert_width(t.l_m1, 0.16, name="complex_m1_width")
+
+
+@entry(tech=IHP_SG13G2, dbu=IHP_SG13G2.dbu, grid=IHP_SG13G2.grid)
+def main():
+    place(complex_suite())

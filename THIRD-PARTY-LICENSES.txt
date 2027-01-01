@@ -49,3 +49,8 @@ The Apache-2.0 model subsets in complete releases are obtained from
 https://github.com/chipfoundry/volare. See each adapter's upstream.json for
 the model archive digests. Model files remain outside the Git distribution
 and retain their original notices in release archives. All bundled process data is public.
+
+IHP SG13G2 Open PDK (ihp_sg13g2/)
+   Upstream https://github.com/IHP-GmbH/IHP-Open-PDK
+   Apache License 2.0. See ihp_sg13g2/LICENSE and ihp_sg13g2/ORIGIN.md
+   for the pinned source, OpenROAD technology LEF and adaptation details.

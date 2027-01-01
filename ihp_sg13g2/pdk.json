@@ -1,0 +1,216 @@
+{
+  "schema": "plain-analog-pdk/1",
+  "id": "ihp_sg13g2",
+  "version": "0.3.0",
+  "title": "IHP SG13G2 Open PDK PlainAnalog Pack",
+  "license": "Apache-2.0",
+  "license_files": [
+    "LICENSE"
+  ],
+  "pack_kind": "adapter",
+  "maturity": "release",
+  "description": "IHP SG13G2 open adapter with an optional pinned simulation overlay, contacted LV devices, 21 portable cells and bundled KLayout rules. Engineering validation only.",
+  "process": {
+    "stack": "SG13G2 5 thin metal + 2 thick metal + MIM",
+    "dbu_nm": 1,
+    "grid_nm": 5,
+    "nominal_vdd_v": 1.2,
+    "feature_size_nm": 130
+  },
+  "symbols": {
+    "package": "pdk-ihp-sg13g2",
+    "version": "0.2",
+    "count": 118,
+    "pins": 554,
+    "notes": "118 interfaces covering the public analog/device catalog plus all 84 official SG13G2 standard-cell masters."
+  },
+  "layouts": {
+    "main": 1,
+    "cmos": 8,
+    "hv": 8,
+    "well": 5,
+    "ring": 5,
+    "passives": 10,
+    "via": 13,
+    "io": 2,
+    "access": 12,
+    "rows": 22,
+    "ota": 2,
+    "complex": 1,
+    "analog": 1,
+    "release": 49,
+    "inv1": 5,
+    "inv2": 5,
+    "inv4": 5
+  },
+  "upstream": "upstream.json",
+  "capabilities": {
+    "models": {
+      "status": "external",
+      "tool": "ngspice 47 + PSP103, PSP103-NQS, R3-CMC and MOSVAR OSDI",
+      "entries": [
+        "upstream.json"
+      ],
+      "corners": [
+        "tt",
+        "ss",
+        "ff"
+      ],
+      "notes": "Use the complete package or fetch the pinned simulation overlay."
+    },
+    "simulation": {
+      "status": "external",
+      "tool": "ngspice 47",
+      "entries": [
+        "tests/analog_devices_smoke.py",
+        "tests/ngspice_smoke.py",
+        "stdcells/test_logic.py"
+      ],
+      "corners": [
+        "tt",
+        "ss",
+        "ff"
+      ],
+      "notes": "Requires the model overlay and the four OSDI modules.",
+      "requires_osdi": [
+        "psp103.osdi",
+        "psp103_nqs.osdi",
+        "r3_cmc.osdi",
+        "mosvar.osdi"
+      ]
+    },
+    "callbacks": {
+      "status": "ready",
+      "tool": "Python 3.9+",
+      "runner": "python",
+      "entries": [
+        "frontend/callbacks/callback.py",
+        "frontend/callbacks/tested.json",
+        "frontend/callbacks/README.md"
+      ],
+      "notes": "Model dimensions and contacted geometry limits are distinct. Read derived.layout_supported before generating MOS layouts."
+    },
+    "symbols": {
+      "status": "ready",
+      "tool": "RNL 0.4",
+      "entries": [
+        "frontend/symbols/catalog.json",
+        "frontend/symbols/symbols.rnl",
+        "frontend/symbols/example.sp",
+        "frontend/symbols/README.md"
+      ],
+      "notes": "RNL 0.4 symbols and catalog generated for every extracted public subcircuit interface, preserving upstream terminal order."
+    },
+    "layout": {
+      "status": "ready",
+      "tool": "Laylark 0.2",
+      "entries": [
+        "backend/laylark/native/ihp_sg13g2.lyk",
+        "backend/laylark/native/complex.lyk",
+        "backend/laylark/native/interfaces.lyk",
+        "backend/laylark/catalog.json",
+        "backend/laylark/main.json",
+        "backend/laylark/cmos.json",
+        "backend/laylark/hv.json",
+        "backend/laylark/well.json",
+        "backend/laylark/ring.json",
+        "backend/laylark/passives.json",
+        "backend/laylark/via.json",
+        "backend/laylark/io.json",
+        "backend/laylark/access.json",
+        "backend/laylark/rows.json",
+        "backend/laylark/ota.json",
+        "backend/laylark/complex.json",
+        "backend/laylark/analog.json",
+        "backend/laylark/release.json",
+        "backend/laylark/inv1.json",
+        "backend/laylark/inv2.json",
+        "backend/laylark/inv4.json",
+        "backend/samples/main.gds",
+        "backend/samples/release.gds",
+        "backend/samples/complex.gds",
+        "backend/samples/analog.gds",
+        "backend/samples/inv1.gds",
+        "backend/samples/inv2.gds",
+        "backend/samples/inv4.gds"
+      ],
+      "notes": "Contacted LV examples with explicit inverter net tests. Other interface fixtures are outside the electrical equivalence claim.",
+      "laylark_root": "backend/laylark",
+      "laylark_entry": "native/ihp_sg13g2.lyk"
+    },
+    "drc": {
+      "runner": "strmrun",
+      "tool": "pa-verify",
+      "deck": "verification/klayout/tech/drc/ihp-sg13g2.drc",
+      "vars": {
+        "input": "{input}",
+        "report": "{report}",
+        "topcell": "{top}",
+        "threads": "1"
+      },
+      "status": "ready",
+      "entries": [
+        "verification/klayout/tech/drc/ihp-sg13g2.drc"
+      ],
+      "notes": "Pinned public SG13G2 KLayout deck. Default settings target single-threaded cell checks."
+    },
+    "lvs": {
+      "runner": "strmrun",
+      "tool": "pa-verify",
+      "deck": "verification/klayout/tech/lvs/sg13g2.lvs",
+      "vars": {
+        "input": "{input}",
+        "report": "{report}",
+        "topcell": "{top}",
+        "threads": "1",
+        "schematic": "{schematic}",
+        "target_netlist": "{extracted}"
+      },
+      "status": "ready",
+      "entries": [
+        "verification/klayout/tech/lvs/sg13g2.lvs"
+      ],
+      "notes": "Pinned public SG13G2 KLayout deck. Default settings target single-threaded cell checks."
+    },
+    "pex": {
+      "status": "ready",
+      "tool": "pa-verify",
+      "runner": "pa-verify-pex",
+      "entries": [
+        "verification/pex/stack.json",
+        "verification/pex/README.md",
+        "verification/pex/source/sg13g2_tech.lef",
+        "tests/physical.py"
+      ],
+      "notes": "Nominal BEOL estimate with single-sided contact resistance. Uses metal text on datatype 25."
+    },
+    "stdcells": {
+      "status": "ready",
+      "tool": "Laylark 0.2 / RNL 0.4 / SPICE / Verilog",
+      "entries": [
+        "stdcells/catalog.json",
+        "stdcells/README.md",
+        "stdcells/cells.sp",
+        "stdcells/cells.v",
+        "stdcells/symbols.rnl",
+        "stdcells/example.sp",
+        "stdcells/cells.lyk",
+        "stdcells/data.lyk",
+        "stdcells/eval-config.json",
+        "stdcells/sources.json",
+        "stdcells/gds/sg13g2_stdcell.gds",
+        "stdcells/lef",
+        "stdcells/cdl",
+        "stdcells/test_logic.py"
+      ],
+      "cell_count": 21,
+      "notes": "21 portable wrappers including the reset-high DFF variant, two supply-only cells and 19 logic functions."
+    }
+  },
+  "toa": {
+    "laylark_tech": "lay_32e5d9c80c33c6dec4e44de46f7bbffe621e1bdd",
+    "object_path": "toa/lay_32e5d9c80c33c6dec4e44de46f7bbffe621e1bdd",
+    "library_root": "toa",
+    "label": "ihp_sg13g2-tech"
+  }
+}

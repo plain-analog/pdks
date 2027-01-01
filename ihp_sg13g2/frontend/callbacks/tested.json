@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "provider": "ihp_sg13g2",
+  "operation": "solve",
+  "status": "ok",
+  "result": {
+    "cell": "sg13_lv_nmos",
+    "family": "mos_lv",
+    "model": "sg13_lv_nmos",
+    "terminals": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "limits": {
+      "min_finger_um": 0.15,
+      "min_l_um": 0.13,
+      "max_total_um": 10,
+      "max_l_um": 10,
+      "max_nf": 100
+    },
+    "layout": {
+      "min_finger_um": 0.3,
+      "grid_um": 0.005,
+      "min_total_um": 0.3,
+      "min_l_um": 0.13
+    },
+    "derived": {
+      "w_finger_um": 1.0,
+      "w_total_um": 2.0,
+      "layout_supported": true,
+      "ng": 2
+    },
+    "changes": [
+      [
+        "w",
+        "2"
+      ],
+      [
+        "nf",
+        "2"
+      ]
+    ],
+    "values": {
+      "w": 2.0,
+      "l": 0.13,
+      "nf": 2
+    },
+    "warnings": []
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "laylark.eval_config",
+  "schema_version": "0.2",
+  "entry_root": "logic",
+  "entry_file": "main.lyk",
+  "entry_name": "main",
+  "roots": {
+    "logic": {
+      "path": "."
+    }
+  }
+}

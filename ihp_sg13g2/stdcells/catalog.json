@@ -1,0 +1,1610 @@
+{
+  "schema": "plain-analog-stdcells/1",
+  "pdk_id": "ihp_sg13g2",
+  "package": "logic-ihp-sg13g2",
+  "cells": {
+    "INV_X1": {
+      "master": "sg13g2_inv_1",
+      "ports": [
+        "A",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "native_ports": [
+        "Y",
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "actual": [
+        "Y",
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "width_um": 1.44,
+      "height_um": 3.78,
+      "gds": "gds/INV_X1.gds",
+      "lef": "lef/INV_X1.lef",
+      "cdl": "cdl/INV_X1.cdl",
+      "access": [
+        [
+          "Y",
+          8,
+          0,
+          0.855,
+          0.61,
+          1.085,
+          3.175
+        ],
+        [
+          "A",
+          8,
+          0,
+          0.31,
+          1.52,
+          0.625,
+          1.85
+        ],
+        [
+          "VDD",
+          8,
+          0,
+          0.0,
+          3.56,
+          1.44,
+          4.0
+        ],
+        [
+          "VSS",
+          8,
+          0,
+          0.0,
+          -0.22,
+          1.44,
+          0.22
+        ]
+      ]
+    },
+    "INV_X2": {
+      "master": "sg13g2_inv_2",
+      "ports": [
+        "A",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "native_ports": [
+        "Y",
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "actual": [
+        "Y",
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "width_um": 1.92,
+      "height_um": 3.78,
+      "gds": "gds/INV_X2.gds",
+      "lef": "lef/INV_X2.lef",
+      "cdl": "cdl/INV_X2.cdl",
+      "access": [
+        [
+          "Y",
+          8,
+          0,
+          0.87,
+          1.52,
+          1.59,
+          1.85
+        ],
+        [
+          "A",
+          8,
+          0,
+          0.255,
+          1.52,
+          0.635,
+          1.85
+        ],
+        [
+          "VDD",
+          8,
+          0,
+          0.0,
+          3.56,
+          1.92,
+          4.0
+        ],
+        [
+          "VSS",
+          8,
+          0,
+          0.0,
+          -0.22,
+          1.92,
+          0.22
+        ]
+      ]
+    },
+    "INV_X4": {
+      "master": "sg13g2_inv_4",
+      "ports": [
+        "A",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "native_ports": [
+        "Y",
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "actual": [
+        "Y",
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "width_um": 2.88,
+      "height_um": 3.78,
+      "gds": "gds/INV_X4.gds",
+      "lef": "lef/INV_X4.lef",
+      "cdl": "cdl/INV_X4.cdl",
+      "access": [
+        [
+          "Y",
+          8,
+          0,
+          0.775,
+          2.17,
+          2.54,
+          2.34
+        ],
+        [
+          "A",
+          8,
+          0,
+          0.48,
+          1.52,
+          2.0,
+          1.9
+        ],
+        [
+          "VDD",
+          8,
+          0,
+          0.0,
+          3.56,
+          2.88,
+          4.0
+        ],
+        [
+          "VSS",
+          8,
+          0,
+          0.0,
+          -0.22,
+          2.88,
+          0.22
+        ]
+      ]
+    },
+    "BUF_X1": {
+      "master": "sg13g2_buf_1",
+      "ports": [
+        "A",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "native_ports": [
+        "X",
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "actual": [
+        "Y",
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "width_um": 1.92,
+      "height_um": 3.78,
+      "gds": "gds/BUF_X1.gds",
+      "lef": "lef/BUF_X1.lef",
+      "cdl": "cdl/BUF_X1.cdl",
+      "access": [
+        [
+          "Y",
+          8,
+          0,
+          1.3,
+          2.02,
+          1.6,
+          3.18
+        ],
+        [
+          "A",
+          8,
+          0,
+          0.285,
+          1.93,
+          0.68,
+          2.26
+        ],
+        [
+          "VDD",
+          8,
+          0,
+          0.0,
+          3.56,
+          1.92,
+          4.0
+        ],
+        [
+          "VSS",
+          8,
+          0,
+          0.0,
+          -0.22,
+          1.92,
+          0.22
+        ]
+      ]
+    },
+    "BUF_X2": {
+      "master": "sg13g2_buf_2",
+      "ports": [
+        "A",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "native_ports": [
+        "X",
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "actual": [
+        "Y",
+        "A",
+        "VDD",
+        "VSS"
+      ],
+      "width_um": 2.4,
+      "height_um": 3.78,
+      "gds": "gds/BUF_X2.gds",
+      "lef": "lef/BUF_X2.lef",
+      "cdl": "cdl/BUF_X2.cdl",
+      "access": [
+        [
+          "Y",
+          8,
+          0,
+          0.975,
+          0.61,
+          1.235,
+          2.34
+        ],
+        [
+          "A",
+          8,
+          0,
+          1.755,
+          1.49,
+          2.14,
+          1.87
+        ],
+        [
+          "VDD",
+          8,
+          0,
+          0.0,
+          3.56,
+          2.4,
+          4.0
+        ],
+        [
+          "VSS",
+          8,
+          0,
+          0.0,
+          -0.22,
+          2.4,
+          0.22
+        ]
+      ]
+    },
+    "NAND2": {
+      "master": "sg13g2_nand2_1",
+      "ports": [
+        "A",
+        "B",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "native_ports": [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "actual": [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "width_um": 1.92,
+      "height_um": 3.78,
+      "gds": "gds/NAND2.gds",
+      "lef": "lef/NAND2.lef",
+      "cdl": "cdl/NAND2.cdl",
+      "access": [
+        [
+          "Y",
+          8,
+          0,
+          0.83,
+          1.06,
+          1.6,
+          1.245
+        ],
+        [
+          "A",
+          8,
+          0,
+          1.27,
+          1.47,
+          1.6,
+          1.9
+        ],
+        [
+          "B",
+          8,
+          0,
+          0.33,
+          1.47,
+          0.62,
+          1.9
+        ],
+        [
+          "VDD",
+          8,
+          0,
+          0.0,
+          3.56,
+          1.92,
+          4.0
+        ],
+        [
+          "VSS",
+          8,
+          0,
+          0.0,
+          -0.22,
+          1.92,
+          0.22
+        ]
+      ]
+    },
+    "NAND3": {
+      "master": "sg13g2_nand3_1",
+      "ports": [
+        "A",
+        "B",
+        "C",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A",
+        "B",
+        "C"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "native_ports": [
+        "Y",
+        "A",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ],
+      "actual": [
+        "Y",
+        "A",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ],
+      "width_um": 2.4,
+      "height_um": 3.78,
+      "gds": "gds/NAND3.gds",
+      "lef": "lef/NAND3.lef",
+      "cdl": "cdl/NAND3.cdl",
+      "access": [
+        [
+          "Y",
+          8,
+          0,
+          1.78,
+          2.29,
+          2.07,
+          3.23
+        ],
+        [
+          "A",
+          8,
+          0,
+          1.745,
+          1.505,
+          2.155,
+          1.89
+        ],
+        [
+          "B",
+          8,
+          0,
+          0.84,
+          1.505,
+          1.22,
+          1.89
+        ],
+        [
+          "C",
+          8,
+          0,
+          0.3,
+          1.505,
+          0.65,
+          1.89
+        ],
+        [
+          "VDD",
+          8,
+          0,
+          0.0,
+          3.56,
+          2.4,
+          4.0
+        ],
+        [
+          "VSS",
+          8,
+          0,
+          0.0,
+          -0.22,
+          2.4,
+          0.22
+        ]
+      ]
+    },
+    "NOR2": {
+      "master": "sg13g2_nor2_1",
+      "ports": [
+        "A",
+        "B",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "native_ports": [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "actual": [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "width_um": 1.92,
+      "height_um": 3.78,
+      "gds": "gds/NOR2.gds",
+      "lef": "lef/NOR2.lef",
+      "cdl": "cdl/NOR2.cdl",
+      "access": [
+        [
+          "Y",
+          8,
+          0,
+          1.25,
+          2.235,
+          1.57,
+          3.16
+        ],
+        [
+          "A",
+          8,
+          0,
+          0.35,
+          1.52,
+          0.68,
+          1.85
+        ],
+        [
+          "B",
+          8,
+          0,
+          1.245,
+          1.52,
+          1.58,
+          1.85
+        ],
+        [
+          "VDD",
+          8,
+          0,
+          0.0,
+          3.56,
+          1.92,
+          4.0
+        ],
+        [
+          "VSS",
+          8,
+          0,
+          0.0,
+          -0.22,
+          1.92,
+          0.22
+        ]
+      ]
+    },
+    "NOR3": {
+      "master": "sg13g2_nor3_1",
+      "ports": [
+        "A",
+        "B",
+        "C",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A",
+        "B",
+        "C"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "native_ports": [
+        "Y",
+        "A",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ],
+      "actual": [
+        "Y",
+        "A",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ],
+      "width_um": 2.4,
+      "height_um": 3.78,
+      "gds": "gds/NOR3.gds",
+      "lef": "lef/NOR3.lef",
+      "cdl": "cdl/NOR3.cdl",
+      "access": [
+        [
+          "Y",
+          8,
+          0,
+          1.965,
+          2.22,
+          2.225,
+          3.13
+        ],
+        [
+          "A",
+          8,
+          0,
+          0.34,
+          1.515,
+          0.62,
+          1.85
+        ],
+        [
+          "B",
+          8,
+          0,
+          1.3,
+          1.515,
+          1.58,
+          1.85
+        ],
+        [
+          "C",
+          8,
+          0,
+          1.78,
+          1.515,
+          2.06,
+          1.85
+        ],
+        [
+          "VDD",
+          8,
+          0,
+          0.0,
+          3.56,
+          2.4,
+          4.0
+        ],
+        [
+          "VSS",
+          8,
+          0,
+          0.0,
+          -0.22,
+          2.4,
+          0.22
+        ]
+      ]
+    },
+    "AND2": {
+      "master": "sg13g2_and2_1",
+      "ports": [
+        "A",
+        "B",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "native_ports": [
+        "X",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "actual": [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "width_um": 2.4,
+      "height_um": 3.78,
+      "gds": "gds/AND2.gds",
+      "lef": "lef/AND2.lef",
+      "cdl": "cdl/AND2.cdl",
+      "access": [
+        [
+          "Y",
+          8,
+          0,
+          1.775,
+          2.14,
+          2.275,
+          3.16
+        ],
+        [
+          "A",
+          8,
+          0,
+          0.105,
+          0.405,
+          0.78,
+          0.96
+        ],
+        [
+          "B",
+          8,
+          0,
+          0.78,
+          1.435,
+          1.17,
+          1.87
+        ],
+        [
+          "VDD",
+          8,
+          0,
+          0.0,
+          3.56,
+          2.4,
+          4.0
+        ],
+        [
+          "VSS",
+          8,
+          0,
+          0.0,
+          -0.22,
+          2.4,
+          0.22
+        ]
+      ]
+    },
+    "OR2": {
+      "master": "sg13g2_or2_1",
+      "ports": [
+        "A",
+        "B",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "native_ports": [
+        "X",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "actual": [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "width_um": 2.4,
+      "height_um": 3.78,
+      "gds": "gds/OR2.gds",
+      "lef": "lef/OR2.lef",
+      "cdl": "cdl/OR2.cdl",
+      "access": [
+        [
+          "Y",
+          8,
+          0,
+          1.8,
+          2.34,
+          2.15,
+          3.28
+        ],
+        [
+          "A",
+          8,
+          0,
+          0.84,
+          1.635,
+          1.255,
+          1.895
+        ],
+        [
+          "B",
+          8,
+          0,
+          0.84,
+          2.13,
+          1.08,
+          2.65
+        ],
+        [
+          "VDD",
+          8,
+          0,
+          0.0,
+          3.56,
+          2.4,
+          4.0
+        ],
+        [
+          "VSS",
+          8,
+          0,
+          0.0,
+          -0.22,
+          2.4,
+          0.22
+        ]
+      ]
+    },
+    "XOR2": {
+      "master": "sg13g2_xor2_1",
+      "ports": [
+        "A",
+        "B",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "native_ports": [
+        "X",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "actual": [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "width_um": 3.84,
+      "height_um": 3.78,
+      "gds": "gds/XOR2.gds",
+      "lef": "lef/XOR2.lef",
+      "cdl": "cdl/XOR2.cdl",
+      "access": [
+        [
+          "Y",
+          8,
+          0,
+          3.45,
+          2.155,
+          3.71,
+          3.16
+        ],
+        [
+          "A",
+          8,
+          0,
+          0.2,
+          1.55,
+          0.82,
+          1.83
+        ],
+        [
+          "B",
+          8,
+          0,
+          1.53,
+          1.55,
+          2.89,
+          1.83
+        ],
+        [
+          "VDD",
+          8,
+          0,
+          0.0,
+          3.56,
+          3.84,
+          4.0
+        ],
+        [
+          "VSS",
+          8,
+          0,
+          0.0,
+          -0.22,
+          3.84,
+          0.22
+        ]
+      ]
+    },
+    "XNOR2": {
+      "master": "sg13g2_xnor2_1",
+      "ports": [
+        "A",
+        "B",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "native_ports": [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "actual": [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ],
+      "width_um": 3.84,
+      "height_um": 3.78,
+      "gds": "gds/XNOR2.gds",
+      "lef": "lef/XNOR2.lef",
+      "cdl": "cdl/XNOR2.cdl",
+      "access": [
+        [
+          "Y",
+          8,
+          0,
+          2.67,
+          2.08,
+          3.57,
+          2.24
+        ],
+        [
+          "A",
+          8,
+          0,
+          1.76,
+          1.525,
+          2.075,
+          1.9
+        ],
+        [
+          "B",
+          8,
+          0,
+          2.32,
+          1.605,
+          2.635,
+          1.865
+        ],
+        [
+          "VDD",
+          8,
+          0,
+          0.0,
+          3.56,
+          3.84,
+          4.0
+        ],
+        [
+          "VSS",
+          8,
+          0,
+          0.0,
+          -0.22,
+          3.84,
+          0.22
+        ]
+      ]
+    },
+    "MUX2": {
+      "master": "sg13g2_mux2_1",
+      "ports": [
+        "A",
+        "B",
+        "S",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A",
+        "B",
+        "S"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "native_ports": [
+        "X",
+        "A0",
+        "A1",
+        "S",
+        "VDD",
+        "VSS"
+      ],
+      "actual": [
+        "Y",
+        "A",
+        "B",
+        "S",
+        "VDD",
+        "VSS"
+      ],
+      "width_um": 4.8,
+      "height_um": 3.78,
+      "gds": "gds/MUX2.gds",
+      "lef": "lef/MUX2.lef",
+      "cdl": "cdl/MUX2.cdl",
+      "access": [
+        [
+          "Y",
+          8,
+          0,
+          4.135,
+          2.04,
+          4.59,
+          3.2
+        ],
+        [
+          "A",
+          8,
+          0,
+          2.12,
+          1.4,
+          2.535,
+          1.92
+        ],
+        [
+          "B",
+          8,
+          0,
+          2.715,
+          1.03,
+          3.015,
+          1.92
+        ],
+        [
+          "S",
+          8,
+          0,
+          0.635,
+          1.5,
+          1.105,
+          1.87
+        ],
+        [
+          "VDD",
+          8,
+          0,
+          0.0,
+          3.56,
+          4.8,
+          4.0
+        ],
+        [
+          "VSS",
+          8,
+          0,
+          0.0,
+          -0.22,
+          4.8,
+          0.22
+        ]
+      ]
+    },
+    "DFF": {
+      "master": "sg13g2_dfrbp_1",
+      "ports": [
+        "D",
+        "CLK",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "D",
+        "CLK"
+      ],
+      "outputs": [
+        "Q"
+      ],
+      "native_ports": [
+        "Q",
+        "Q_N",
+        "CLK",
+        "D",
+        "RESET_B",
+        "VDD",
+        "VSS"
+      ],
+      "actual": [
+        "Q",
+        "unused_qn",
+        "CLK",
+        "D",
+        "VDD",
+        "VDD",
+        "VSS"
+      ],
+      "width_um": 13.92,
+      "height_um": 3.78,
+      "gds": "gds/DFF.gds",
+      "lef": "lef/DFF.lef",
+      "cdl": "cdl/DFF.cdl",
+      "access": [
+        [
+          "Q",
+          8,
+          0,
+          13.145,
+          2.095,
+          13.56,
+          3.155
+        ],
+        [
+          "CLK",
+          8,
+          0,
+          6.45,
+          1.52,
+          6.99,
+          1.84
+        ],
+        [
+          "D",
+          8,
+          0,
+          0.255,
+          1.07,
+          0.6,
+          1.89
+        ],
+        [
+          "VDD",
+          8,
+          0,
+          0.0,
+          3.56,
+          13.92,
+          4.0
+        ],
+        [
+          "VSS",
+          8,
+          0,
+          0.0,
+          -0.22,
+          13.92,
+          0.22
+        ]
+      ],
+      "layout_variant": {
+        "gds": "gds/DFF_no_reset.gds",
+        "master": "sg13g2_dff_reset_high",
+        "cdl": "cdl/DFF_no_reset.cdl"
+      }
+    },
+    "DFFR": {
+      "master": "sg13g2_dfrbpq_1",
+      "ports": [
+        "D",
+        "CLK",
+        "RESET_B",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "D",
+        "CLK",
+        "RESET_B"
+      ],
+      "outputs": [
+        "Q"
+      ],
+      "native_ports": [
+        "Q",
+        "CLK",
+        "D",
+        "RESET_B",
+        "VDD",
+        "VSS"
+      ],
+      "actual": [
+        "Q",
+        "CLK",
+        "D",
+        "RESET_B",
+        "VDD",
+        "VSS"
+      ],
+      "width_um": 12.96,
+      "height_um": 3.78,
+      "gds": "gds/DFFR.gds",
+      "lef": "lef/DFFR.lef",
+      "cdl": "cdl/DFFR.cdl",
+      "access": [
+        [
+          "Q",
+          8,
+          0,
+          12.295,
+          2.095,
+          12.71,
+          3.155
+        ],
+        [
+          "CLK",
+          8,
+          0,
+          6.45,
+          1.52,
+          6.99,
+          1.84
+        ],
+        [
+          "D",
+          8,
+          0,
+          0.255,
+          1.07,
+          0.6,
+          1.89
+        ],
+        [
+          "RESET_B",
+          8,
+          0,
+          2.145,
+          1.51,
+          2.75,
+          1.965
+        ],
+        [
+          "VDD",
+          8,
+          0,
+          0.0,
+          3.56,
+          12.96,
+          4.0
+        ],
+        [
+          "VSS",
+          8,
+          0,
+          0.0,
+          -0.22,
+          12.96,
+          0.22
+        ]
+      ]
+    },
+    "DLATCH": {
+      "master": "sg13g2_dlhq_1",
+      "ports": [
+        "D",
+        "GATE",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "D",
+        "GATE"
+      ],
+      "outputs": [
+        "Q"
+      ],
+      "native_ports": [
+        "Q",
+        "D",
+        "GATE",
+        "VDD",
+        "VSS"
+      ],
+      "actual": [
+        "Q",
+        "D",
+        "GATE",
+        "VDD",
+        "VSS"
+      ],
+      "width_um": 8.16,
+      "height_um": 3.78,
+      "gds": "gds/DLATCH.gds",
+      "lef": "lef/DLATCH.lef",
+      "cdl": "cdl/DLATCH.cdl",
+      "access": [
+        [
+          "Q",
+          8,
+          0,
+          7.45,
+          2.075,
+          7.785,
+          3.155
+        ],
+        [
+          "D",
+          8,
+          0,
+          0.315,
+          1.4,
+          0.785,
+          2.07
+        ],
+        [
+          "GATE",
+          8,
+          0,
+          6.575,
+          1.57,
+          6.905,
+          2.0
+        ],
+        [
+          "VDD",
+          8,
+          0,
+          0.0,
+          3.56,
+          8.16,
+          4.0
+        ],
+        [
+          "VSS",
+          8,
+          0,
+          0.0,
+          -0.22,
+          8.16,
+          0.22
+        ]
+      ]
+    },
+    "TIEHI": {
+      "master": "sg13g2_tiehi",
+      "ports": [
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [],
+      "outputs": [
+        "Y"
+      ],
+      "native_ports": [
+        "L_HI",
+        "VDD",
+        "VSS"
+      ],
+      "actual": [
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "width_um": 1.92,
+      "height_um": 3.78,
+      "gds": "gds/TIEHI.gds",
+      "lef": "lef/TIEHI.lef",
+      "cdl": "cdl/TIEHI.cdl",
+      "access": [
+        [
+          "Y",
+          8,
+          0,
+          1.3,
+          2.165,
+          1.585,
+          2.91
+        ],
+        [
+          "VDD",
+          8,
+          0,
+          0.0,
+          3.56,
+          1.92,
+          4.0
+        ],
+        [
+          "VSS",
+          8,
+          0,
+          0.0,
+          -0.22,
+          1.92,
+          0.22
+        ]
+      ]
+    },
+    "TIELO": {
+      "master": "sg13g2_tielo",
+      "ports": [
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [],
+      "outputs": [
+        "Y"
+      ],
+      "native_ports": [
+        "L_LO",
+        "VDD",
+        "VSS"
+      ],
+      "actual": [
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "width_um": 1.92,
+      "height_um": 3.78,
+      "gds": "gds/TIELO.gds",
+      "lef": "lef/TIELO.lef",
+      "cdl": "cdl/TIELO.cdl",
+      "access": [
+        [
+          "Y",
+          8,
+          0,
+          1.295,
+          0.485,
+          1.585,
+          1.23
+        ],
+        [
+          "VDD",
+          8,
+          0,
+          0.0,
+          3.56,
+          1.92,
+          4.0
+        ],
+        [
+          "VSS",
+          8,
+          0,
+          0.0,
+          -0.22,
+          1.92,
+          0.22
+        ]
+      ]
+    },
+    "TAP": {
+      "master": "sg13g2_fill_1",
+      "ports": [
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [],
+      "outputs": [],
+      "native_ports": [
+        "VDD",
+        "VSS"
+      ],
+      "actual": [
+        "VDD",
+        "VSS"
+      ],
+      "width_um": 0.48,
+      "height_um": 3.78,
+      "gds": "gds/TAP.gds",
+      "lef": "lef/TAP.lef",
+      "cdl": "cdl/TAP.cdl",
+      "access": [
+        [
+          "VDD",
+          8,
+          0,
+          0.0,
+          3.56,
+          0.48,
+          4.0
+        ],
+        [
+          "VSS",
+          8,
+          0,
+          0.0,
+          -0.22,
+          0.48,
+          0.22
+        ]
+      ]
+    },
+    "FILL": {
+      "master": "sg13g2_fill_2",
+      "ports": [
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [],
+      "outputs": [],
+      "native_ports": [
+        "VDD",
+        "VSS"
+      ],
+      "actual": [
+        "VDD",
+        "VSS"
+      ],
+      "width_um": 0.96,
+      "height_um": 3.78,
+      "gds": "gds/FILL.gds",
+      "lef": "lef/FILL.lef",
+      "cdl": "cdl/FILL.cdl",
+      "access": [
+        [
+          "VDD",
+          8,
+          0,
+          0.0,
+          3.56,
+          0.96,
+          4.0
+        ],
+        [
+          "VSS",
+          8,
+          0,
+          0.0,
+          -0.22,
+          0.96,
+          0.22
+        ]
+      ]
+    }
+  }
+}

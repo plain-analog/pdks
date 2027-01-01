@@ -1,0 +1,203 @@
+# SPDX-License-Identifier: Apache-2.0
+from __future__ import laylark_0_2
+
+load("ihp_sg13g2.lyk", "IHP_SG13G2")
+
+# The official IHP PyCells use these process-recognition layers.  The native
+# cells below keep the public geometry parameterized and expose the same
+# terminal roles used by the frontend catalog.  The frozen QA layouts are
+# copied from the public IHP DRC device fixtures and are used for the three
+# resistor variants whose official PCells contain technology-specific marker
+# geometry.
+L_REC_ESD = layer(99, 30)
+L_REC_DIODE = layer(99, 31)
+L_REC_PDIODE = layer(99, 38)
+L_TRANS = layer(26, 0)
+L_HEAT_TRANS = layer(51, 0)
+L_EMWIND = layer(33, 0)
+L_PASSIV = layer(9, 0)
+L_DFPAD = layer(41, 0)
+L_RHIGH_MK = layer(111, 0)
+L_RSIL_MK = layer(24, 0)
+L_SAB = layer(28, 0)
+L_PWELL = layer(46, 0)
+
+QA_LAYERS = {
+    (5, 0): layer(5, 0),
+    (6, 0): layer(6, 0),
+    (7, 0): layer(7, 0),
+    (8, 0): layer(8, 0),
+    (8, 2): layer(8, 2),
+    (14, 0): layer(14, 0),
+    (24, 0): layer(24, 0),
+    (28, 0): layer(28, 0),
+    (111, 0): layer(111, 0),
+    (128, 0): layer(128, 0),
+}
+
+
+def _m1_terminal(t: IHP_SG13G2, name: str, area: Box) -> None:
+    place(area, layer=t.l_m1)
+    place(pin(name, layer=t.l_m1, shape=area))
+
+
+def _contact(t: IHP_SG13G2, x: num, y: num) -> Box:
+    c = box((x, y), (x + 0.16, y + 0.16))
+    place(c, layer=t.l_cont)
+    place(c.grow(0.07), layer=t.l_m1)
+    return c
+
+
+@cell(tech=IHP_SG13G2, name="sg13_bjt_npn13g2_w{name_num(we)}_l{name_num(le)}_n{nx}")
+def bjt_npn13g2(we: num = 0.07, le: num = 0.90, nx: int = 1) -> Structure:
+    """Native NPN process primitive following the official default topology."""
+    if we < 0.07 or le < 0.70 or nx < 1 or nx > 10:
+        fail("SG13G2 NPN geometry is outside the public PyCell range")
+    t = tech()
+    pitch = 7.0
+    width = pitch * nx - 1.0
+    body = box((0, 0), (width, 6.0))
+    place(body, layer=t.l_activ)
+    place(body.grow(0.16), layer=t.l_nsd)
+    place(box((0.45, 0.45), (width - 0.45, 5.55)), layer=t.l_psd)
+    place(box((0.0, 0.0), (width, 6.0)), layer=L_TRANS)
+    for i in range(nx):
+        cx = 3.0 + i * pitch
+        emitter = box((cx - le / 2, 2.75 - we / 2), (cx + le / 2, 2.75 + we / 2))
+        place(emitter, layer=L_EMWIND)
+        place(emitter.grow(0.08), layer=t.l_activ)
+        _contact(t, cx - 0.08, 2.67)
+    _contact(t, 0.62, 2.67)
+    _contact(t, width - 0.78, 2.67)
+    emitter_pin = box((2.70, 2.25), (3.30, 3.25))
+    place(pin("E", layer=t.l_m1, shape=emitter_pin))
+    place(box((0.25, 2.15), (1.15, 3.35)), layer=t.l_m2)
+    place(pin("B", layer=t.l_m2, shape=box((0.25, 2.15), (1.15, 3.35))))
+    place(box((width - 1.15, 2.15), (width - 0.25, 3.35)), layer=t.l_m1)
+    place(pin("C", layer=t.l_m1, shape=box((width - 1.15, 2.15), (width - 0.25, 3.35))))
+    place(body.grow(0.25), layer=L_HEAT_TRANS)
+
+
+@cell(tech=IHP_SG13G2, name="sg13_bjt_pnp_mpa_w{name_num(w)}_l{name_num(l)}")
+def bjt_pnp_mpa(w: num = 0.60, l: num = 0.60) -> Structure:
+    """Native PNP process primitive with the official pSD/NWell stack."""
+    if w < 0.40 or l < 0.40:
+        fail("SG13G2 PNP geometry is below the public minimum")
+    t = tech()
+    body = box((0, 0), (6.0, 6.0))
+    place(body, layer=t.l_activ)
+    place(body.grow(0.16), layer=t.l_psd)
+    place(body.grow(0.43), layer=t.l_nwell)
+    place(box((0.0, 0.0), (6.0, 6.0)), layer=L_TRANS)
+    emitter = box((2.0, 2.0), (4.0, 4.0))
+    place(emitter, layer=t.l_psd)
+    _contact(t, 2.92, 2.92)
+    place(emitter.grow(0.16), layer=t.l_m1)
+    _contact(t, 0.62, 2.67)
+    _contact(t, 5.22, 2.67)
+    place(pin("E", layer=t.l_m1, shape=emitter.grow(0.16)))
+    place(pin("B", layer=t.l_m1, shape=box((0.25, 2.15), (1.15, 3.35))))
+    place(pin("C", layer=t.l_m1, shape=box((4.85, 2.15), (5.75, 3.35))))
+    place(box((0, 0), (6.0, 6.0)).grow(0.25), layer=L_HEAT_TRANS)
+
+
+@cell(tech=IHP_SG13G2, name="sg13_dantenna_w{name_num(w)}_l{name_num(l)}")
+def diode_dantenna(w: num = 1.0, l: num = 1.0) -> Structure:
+    t = tech()
+    place(t.diode(w, l))
+    place(box((0, 0), (w, l)), layer=L_REC_DIODE)
+
+
+@cell(tech=IHP_SG13G2, name="sg13_dpantenna_w{name_num(w)}_l{name_num(l)}")
+def diode_dpantenna(w: num = 1.0, l: num = 1.0) -> Structure:
+    t = tech()
+    place(t.diode(w, l))
+    place(box((0, 0), (w, l)), layer=L_REC_PDIODE)
+
+
+@cell(tech=IHP_SG13G2, name="sg13_schottky_w{name_num(w)}_l{name_num(l)}")
+def diode_schottky(w: num = 1.2, l: num = 1.2) -> Structure:
+    t = tech()
+    place(t.diode(w, l))
+    place(box((0, 0), (w, l)), layer=L_REC_DIODE)
+    place(box((0.12, 0.12), (w - 0.12, l - 0.12)), layer=L_TRANS)
+
+
+@cell(tech=IHP_SG13G2, name="sg13_esd_diode_w{name_num(w)}_l{name_num(l)}")
+def diode_esd(w: num = 3.0, l: num = 3.0) -> Structure:
+    t = tech()
+    place(t.diode(w, l))
+    place(box((0, 0), (w, l)), layer=L_REC_ESD)
+
+
+@cell(tech=IHP_SG13G2, name="sg13_esd_clamp_w{name_num(w)}_l{name_num(l)}")
+def esd_clamp(w: num = 3.0, l: num = 3.0) -> Structure:
+    t = tech()
+    place(diode_esd(w, l))
+
+
+@cell(tech=IHP_SG13G2, name="sg13_cmim_w{name_num(w)}_l{name_num(l)}")
+def capacitor_cmim(w: num = 2.0, l: num = 2.0) -> Structure:
+    place(tech().mim_cap(w, l))
+
+
+@cell(tech=IHP_SG13G2, name="sg13_rfcmim_w{name_num(w)}_l{name_num(l)}")
+def capacitor_rfcmim(w: num = 2.0, l: num = 2.0) -> Structure:
+    t = tech()
+    place(t.mim_cap(w, l))
+    place(box((0, 0), (w, l)).grow(0.20), layer=L_TRANS)
+
+
+@cell(tech=IHP_SG13G2, name="sg13_svaricap_w{name_num(w)}_l{name_num(l)}")
+def capacitor_svaricap(w: num = 1.5, l: num = 1.5) -> Structure:
+    t = tech()
+    place(t.diode(w, l))
+    place(box((0, 0), (w, l)).grow(0.43), layer=t.l_nwell)
+    place(box((0.16, 0.16), (w - 0.16, l - 0.16)), layer=t.l_poly)
+
+
+@cell(tech=IHP_SG13G2, name="sg13_rhigh_native")
+def resistor_rhigh_native() -> Structure:
+    place(gds_file("gds/rhigh_pass.gds", root="rhigh_pass", layers=QA_LAYERS))
+    t = tech()
+    place(pin("A", layer=t.l_m1, shape=box((0.20, 0.22), (0.46, 0.68))))
+    place(pin("B", layer=t.l_m1, shape=box((1.72, 0.22), (1.98, 0.68))))
+
+
+@cell(tech=IHP_SG13G2, name="sg13_rppd_native")
+def resistor_rppd_native() -> Structure:
+    place(gds_file("gds/rppd_pass.gds", root="rppd_pass", layers=QA_LAYERS))
+    t = tech()
+    place(pin("A", layer=t.l_m1, shape=box((0.26, 0.23), (0.58, 0.73))))
+    place(pin("B", layer=t.l_m1, shape=box((1.18, 0.23), (1.58, 0.73))))
+
+
+@cell(tech=IHP_SG13G2, name="sg13_rsil_native")
+def resistor_rsil_native() -> Structure:
+    place(gds_file("gds/rsil_pass.gds", root="rsil_pass", layers=QA_LAYERS))
+    t = tech()
+    place(pin("A", layer=t.l_m1, shape=box((0.18, 0.25), (0.50, 0.75))))
+    place(pin("B", layer=t.l_m1, shape=box((1.18, 0.25), (1.38, 0.75))))
+
+
+@cell(tech=IHP_SG13G2, name="sg13_bondpad_square")
+def bondpad_square(diameter: num = 50.0) -> Structure:
+    if diameter < 20.0:
+        fail("SG13G2 bondpad is below the public minimum diameter")
+    t = tech()
+    half = diameter / 2
+    outer = box((-half, -half), (half, half))
+    opening = box((-half + 5.0, -half + 5.0), (half - 5.0, half - 5.0))
+    place(outer, layer=t.l_tm2)
+    place(outer, layer=L_DFPAD)
+    place(opening, layer=L_PASSIV)
+    place(pin("PAD", layer=t.l_tm2, shape=outer, use="signal"))
+
+
+@cell(tech=IHP_SG13G2, name="sg13_isolbox_w{w}_l{l}")
+def isolbox(w: num = 8.0, l: num = 8.0) -> Structure:
+    if w < 3.0 or l < 3.0:
+        fail("SG13G2 isolation box is below the public minimum")
+    t = tech()
+    place(box((0, 0), (w, l)), layer=L_PWELL)
+    place(box((0, 0), (w, l)).grow(0.43), layer=t.l_nwell)

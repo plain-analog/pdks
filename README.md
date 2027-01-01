@@ -7,12 +7,15 @@ parameter checks and the layout comparison. The mock processes are
 
 ## Offline installation (recommended)
 
-All eight [v0.3.0 release packs](https://github.com/plain-analog/pdks/releases/tag/v0.3.0)
+All nine packs in the next release
 are **complete**. Download the `*-complete.tar.gz` asset for your process
 and the release `SHA256SUMS`. Choose the release assets instead of GitHub's
 automatic source archives. The [sky130A](https://github.com/plain-analog/pdks/releases/download/v0.3.0/sky130A-0.3.0-complete.tar.gz)
 and [gf180mcuD](https://github.com/plain-analog/pdks/releases/download/v0.3.0/gf180mcuD-0.3.0-complete.tar.gz)
 assets include the verified Apache-2.0 SPICE models in `frontend/models/`.
+The [IHP SG13G2](ihp_sg13g2/README.md) complete package includes models
+and the KLayout rule runtime. Simulation also requires four compatible
+OSDI modules. Check the simulator installation before going offline.
 The packs require no network access after extraction.
 
 A PDK archive contains data and tests. Bring the tools separately or choose
@@ -79,6 +82,7 @@ ignored directories on a connected machine.
 ~~~sh
 uv run --no-project --with zstandard python -B pdk.py fetch-models sky130A
 uv run --no-project --with zstandard python -B pdk.py fetch-models gf180mcuD
+python -B pdk.py fetch-models ihp_sg13g2
 ~~~
 
 | Pack | Git kind | Nominal VDD | Grid | Scope |
@@ -91,6 +95,7 @@ uv run --no-project --with zstandard python -B pdk.py fetch-models gf180mcuD
 | [mock28](mock28/README.md) | complete | 0.9 V | 1 nm | Synthetic |
 | [sky130A](sky130A/README.md) | adapter | See manifest | 5 nm | 76 symbols, six layout suites |
 | [gf180mcuD](gf180mcuD/README.md) | adapter | See manifest | 5 nm | 73 symbols, six layout suites |
+| [ihp_sg13g2](ihp_sg13g2/README.md) | adapter | 1.2 V | 5 nm | 118 symbols, contacted LV inverters, 21 portable cells |
 
 ### Reference interfaces
 
@@ -110,7 +115,14 @@ uv run --no-project --with zstandard python -B pdk.py fetch-models gf180mcuD
 
 ## Native callbacks and verification
 
-Both adapters include the open parameter procedures and use the Tcl
+IHP uses Python callbacks. Its complete archive includes the 32 pinned
+ngspice libraries and 84 native cell models. Build with
+`python -B pdk.py pack ihp_sg13g2 --with-models --out dist` or add
+`--model-archive PATH_TO_PINNED_TARBALL` for an offline build. See the
+[IHP pack guide](ihp_sg13g2/README.md) for layout scope, unit conventions
+and the simulator plugin check.
+
+SKY130A and GF180MCU D include the open parameter procedures and use the Tcl
 interpreter in Python's `tkinter` without creating a window. Install
 `python3-tk` where packaged separately. No layout engine is needed for
 parameter editing. See [SKY130A](sky130A/README.md) and
@@ -119,7 +131,7 @@ SPICE preparation.
 
 Each manifest declares a `pa-verify` runner. Teaching DRC/LVS uses Python
 and KLayout. Open adapters use the headless Ruby engine with DRC/LVS
-support. All eight packs supply a 2.5D RC stack. Use the matching tools
+support. All nine packs supply a 2.5D RC stack. Use the matching tools
 distribution with PEX support. The RC tables omit device parasitics and
 the extraction estimates require circuit-level review.
 
@@ -157,18 +169,18 @@ This checks the shipped inverter and 19 logic functions. These suites run separa
 `pdk.py check --tools`.
 
 Rebuild teaching packs with `python -B scripts/generate_openpdk_mocks.py`.
-For each open adapter, download the commit tarball named in its
+For the SKY130A and GF180MCU D adapters, download the commit tarball named in its
 `stdcells/sources.json` from the upstream repository. Run
 `python -B scripts/import_logic.py ID ARCHIVE` then review and update
 the pack hashes. Keep the native cell names and supply mappings intact.
 
 ## Bind a layout to a sealed technology
 
-Starting with v0.3.0, the checkout and all eight complete packs include
+The checkout and all nine complete packs include
 sealed TOA 0.3 Laylark technology objects. Read
 `toa.laylark_tech` in the chosen `pdk.json` to pin a technology. The
 [aggregate index](library.source.jsonl) lists the recommended objects
-for all eight processes. Each pack declares its object directory in
+for all nine processes. Each pack declares its object directory in
 `toa.object_path` relative to the pack root. Its publication sidecar
 uses the public Git address. Local discovery uses the root index or an
 explicit workspace object row.

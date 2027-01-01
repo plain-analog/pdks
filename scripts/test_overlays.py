@@ -36,6 +36,35 @@ class ModelTests(unittest.TestCase):
                 self.assertTrue(asset["url"].startswith(f"https://github.com/chipfoundry/volare/releases/download/{tag}/"))
                 self.assertRegex(asset["sha256"], "^[0-9a-f]{64}$")
 
+    def test_nested_archive(self):
+        # A local gzip provider must use its pinned digest and exact file list.
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            root = folder / "tiny"
+            (root / "frontend").mkdir(parents=True)
+            archive = folder / "source.tar.gz"
+            with tarfile.open(archive, mode="w:gz") as tar:
+                for file in ("a", "other"):
+                    item = tarfile.TarInfo("project/node/models/" + file)
+                    item.size = 1
+                    tar.addfile(item, io.BytesIO(b"x"))
+            tree = hashlib.sha256((hashlib.sha256(b"x").hexdigest() + "  models/a\n").encode()).hexdigest()
+            overlay = dict(target_path="frontend/models", upstream_subpaths=["models"],
+                           include_files=["models/a"], entries=["frontend/models/models/a"], tree_sha256=tree)
+            asset = dict(sha256="0" * 64)
+            provider = dict(variant="tiny", prefix="project/node", format="tar.gz", assets=[asset])
+            manifest = root / "upstream.json"
+            spec = dict(archive=provider, overlays=[overlay])
+            manifest.write_text(json.dumps(spec), encoding="utf8")
+            with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+                pdk.fetch_models(root, archive)
+            asset["sha256"] = pdk.sha256_file(archive)
+            manifest.write_text(json.dumps(spec), encoding="utf8")
+            with patch("urllib.request.urlopen", side_effect=AssertionError("unexpected download")):
+                dest = pdk.fetch_models(root, archive)
+            self.assertEqual((dest / "models/a").read_bytes(), b"x")
+            self.assertFalse((dest / "models/other").exists())
+
     def test_fetch(self):
         with tempfile.TemporaryDirectory() as tmp:
             pack = Path(tmp) / "sky130A"
