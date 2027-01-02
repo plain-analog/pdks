@@ -44,7 +44,8 @@ def sample_cell(pack, sample, prefix):
 def check_fingers(cli, tmp, pack):
     result, spice = extract(cli, tmp, pack, pack / "backend/samples/mf.gds",
                             schematic=pack / "backend/laylark/app/mf.spi")
-    assert not result["warnings"] and not result["omitted_unmatched_nets"], result
+    # The pinned verifier predates the optional warnings array.
+    assert not result.get("warnings") and not result["omitted_unmatched_nets"], result
     assert result["resistors_count"] > 0 and result["capacitors_count"] > 0, result
     assert result["nets_extracted"] == 4 and set(result["per_net_cap_fF"]) == {"d", "g", "s"}, result
     cards = [line.split() for line in spice.splitlines() if line.startswith("M1 ")]
