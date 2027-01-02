@@ -132,6 +132,7 @@ jobs:
           # Drop privileges before invoking any pack code in the empty network namespace.
           sudo -n unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- \
             /usr/bin/env PATH="$PATH" HOME="$HOME" LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \
+            RNL_STD_PATH="$PWD/rnl-compat/0.4" \
             /bin/bash -eu -c '
               cd "$1"
               for pdk in sky130A gf180mcuD; do
