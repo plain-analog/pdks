@@ -1,7 +1,7 @@
 {
   "schema": "plain-analog-pdk/1",
   "id": "ihp_sg13g2",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "title": "IHP SG13G2 Open PDK PlainAnalog Pack",
   "license": "Apache-2.0",
   "license_files": [

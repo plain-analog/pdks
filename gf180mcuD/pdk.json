@@ -1,7 +1,7 @@
 {
   "schema": "plain-analog-pdk/1",
   "id": "gf180mcuD",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "title": "GlobalFoundries GF180MCU D (5M Open PDK)",
   "description": "PlainAnalog pack for GlobalFoundries 180 nm MCU CMOS (gf180mcuD, 5-metal stack with 1.1 um top metal and 2 fF/um^2 MIM capacitors): RNL 0.4 symbols, Laylark 0.2 PCells and 6 verified suites, viewer styles, KLayout verification decks, and upstream model manifest.",
   "license": "Apache-2.0",
