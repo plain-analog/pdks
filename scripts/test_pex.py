@@ -41,6 +41,16 @@ def sample_cell(pack, sample, prefix):
     return layout, cap
 
 
+def check_fingers(cli, tmp, pack):
+    result, spice = extract(cli, tmp, pack, pack / "backend/samples/mf.gds",
+                            schematic=pack / "backend/laylark/app/mf.spi")
+    assert not result["warnings"] and not result["omitted_unmatched_nets"], result
+    assert result["resistors_count"] > 0 and result["capacitors_count"] > 0, result
+    assert result["nets_extracted"] == 4 and set(result["per_net_cap_fF"]) == {"d", "g", "s"}, result
+    cards = [line.split() for line in spice.splitlines() if line.startswith("M1 ")]
+    assert len(cards) == 1 and cards[0][5:] == ["nch", "w=20u", "l=0.5u", "nf=4"], cards
+
+
 def check_mom(cli, tmp, pack):
     spec = read(pack / "process.json")
     assert synthetic(spec) == read(pack / "verification/pex/stack.json")
@@ -162,9 +172,10 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as folder:
         tmp = Path(folder)
         for pack in sorted(ROOT.glob("mock[0-9]*")):
+            check_fingers(cli, tmp, pack)
             check_mom(cli, tmp, pack)
             check_coupling(cli, tmp, pack)
-            print(f"{pack.name}: MOM, lateral, crossover and RC fixtures passed")
+            print(f"{pack.name}: multi-finger MOS, MOM, lateral, crossover and RC fixtures passed")
         for node, layer in (("sky130A", (71, 20)), ("gf180mcuD", (81, 0))):
             check_mim(cli, tmp, ROOT / node, layer)
             print(f"{node}: MIM terminals remain separate")

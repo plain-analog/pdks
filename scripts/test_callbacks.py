@@ -26,6 +26,36 @@ class CallbackTests(unittest.TestCase):
         self.assertEqual(self.invoke("mock180", "solve", "--cell", "nch", "--set", "nf=0",
                                      ok=False)["status"], "error")
 
+    def test_mock_fingers(self):
+        for folder in ROOT.glob("mock[0-9]*"):
+            with self.subTest(node=folder.name):
+                def solve(nf):
+                    return self.invoke(folder.name, "solve", "--cell", "nch", "--set", "w=20",
+                                       "--set", "l=0.36", "--set", f"nf={nf}")["result"]
+
+                wide = solve(1)
+                self.assertTrue(wide["warnings"])
+                self.assertEqual(wide["values"]["nf"], 1)
+                self.assertEqual(wide["derived"]["recommended_nf"], 4)
+                adjusted = solve(3)
+                self.assertTrue(adjusted["warnings"])
+                self.assertEqual(adjusted["derived"]["recommended_nf"], 4)
+                self.assertEqual(adjusted["spice_nf_um"], adjusted["values"])
+                self.assertAlmostEqual(adjusted["spice_um"]["w"] * 3, adjusted["values"]["w"])
+                solved = solve(4)
+                self.assertFalse(solved["warnings"])
+                self.assertAlmostEqual(solved["derived"]["w_finger_over_l"], 5 / .36)
+                self.assertEqual(solved["spice_nf_um"], dict(w=20, l=.36, nf=4))
+                self.assertEqual(solved["spice_um"], dict(w=5, l=.36, m=4))
+
+        boundary = self.invoke("mock180", "solve", "--cell", "pch_lvt", "--set", "w=24",
+                               "--set", "l=0.4", "--set", "nf=3")["result"]
+        self.assertFalse(boundary["warnings"])
+        self.assertEqual(boundary["derived"]["w_finger_over_l"], 20)
+        too_wide = self.invoke("mock180", "solve", "--cell", "pch", "--set", "w=10000",
+                               "--set", "l=0.18")["result"]
+        self.assertIsNone(too_wide["derived"]["recommended_nf"])
+
     def test_mock_passives(self):
         for folder in ROOT.glob("mock[0-9]*"):
             node = folder.name

@@ -126,9 +126,12 @@ python -B pdk.py fetch-models ihp_sg13g2
   `@pdk/tech.lyk` and bind `Tech`. Dimensions are in micrometres.
   The native MOS methods take **total** width. See the [pack guide](mock180/README.md)
   for SPICE conversion, passive dimensions and connection conventions.
-- The three suites are main (gallery), ota and rc. The latter two include
-  independent flat SPICE references. The headless runner checks a limited
-  geometry and connectivity subset. These checks have no signoff qualification.
+- The mock suites include main (gallery), ota, rc and a
+  [routed four-finger MOS](mock180/backend/laylark/app/mf.lyk).
+  For a physical multi-finger MOS use the callback's `spice_nf_um`
+  with total width and `nf`. See the [matching schematic](mock180/backend/laylark/app/mf.spi)
+  and [LVS scope](mock180/verification/lvs/README.md). The headless checks
+  cover a teaching subset and have no signoff qualification.
 
 ## Native callbacks and verification
 

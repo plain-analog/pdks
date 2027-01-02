@@ -55,7 +55,7 @@ def extra_views():
     return dict(
         pex=dict(status="ready", tool="pa-verify", runner="pa-verify-pex",
                  entries=["verification/pex/stack.json", "verification/pex/README.md"],
-                 notes="Nominal 2.5D interconnect estimate. See the stack notes for exclusions."),
+                 notes="2.5D interconnect only. No shared-diffusion resistance, junction capacitance or substrate network."),
         stdcells=dict(status="ready", tool="Laylark 0.2 / RNL 0.4 / SPICE", cell_count=21,
                       entries=["stdcells/" + f for f in (
                           "catalog.json", "README.md", "cells.sp", "cells.v", "symbols.rnl",

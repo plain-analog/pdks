@@ -249,12 +249,33 @@ def schematic(path, subckt):
         count = {"m":4, "r":2, "c":2}.get(t[0][0])
         require(count and len(t) >= count+4, "expected flat MOS/R/C and W,L")
         par = dict(v.split("=",1) for v in t[count+2:])
-        require(set(par) == {"w","l"}, "only explicit w/l and one finger supported")
+        require(len(par) == len(t) - count - 2, "duplicate device parameter")
+        allowed = {"w", "l", "m", "nf"} if count == 4 else {"w", "l"}
+        require({"w","l"} <= set(par) <= allowed, "expected w/l and optional MOS m/nf")
         model = t[count+1]
         require((t[0][0],model) in {("r","rpoly"),("c","mom")} or
                 (count == 4 and re.fullmatch("[np]ch(_[lh]vt)?", model)), "unsupported model")
-        devices.append((model, (dimension(par["w"]),dimension(par["l"])), tuple(t[1:count+1])))
+        width, length = dimension(par["w"]), dimension(par["l"])
+        m, nf = par.get("m", "1"), par.get("nf", "1")
+        require(all(re.fullmatch(r"[1-9][0-9]*", x) for x in (m, nf)),
+                "m and nf must be positive integer literals")
+        m, nf = int(m), int(nf)
+        require(width % nf == 0, "finger width is off DBU")
+        devices.append((model, (width // nf, length), tuple(t[1:count+1]), m * nf))
     raise ValueError("missing or unfinished subcircuit")
+
+
+def counted(devices):
+    """Group equal units using the same terminal symmetries as matches()."""
+    groups = {}
+    for model, size, pins, count in devices:
+        if len(pins) == 4 and pins[0] > pins[2]:
+            pins = (pins[2], pins[1], pins[0], pins[3])
+        elif len(pins) == 2 and pins[0] > pins[1]:
+            pins = pins[::-1]
+        key = (model, size, pins)
+        groups[key] = groups.get(key, 0) + count
+    return [(model, (*size, count), pins) for (model, size, pins), count in groups.items()]
 
 
 def matches(reference, actual, mapping):
@@ -279,9 +300,11 @@ def matches(reference, actual, mapping):
 def lvs(gds, top, path, subckt):
     name, ports, layout = extract(gds, top)
     pins, reference = schematic(path, subckt)
-    ok = sorted(ports)==sorted(pins) and matches(reference, layout, ports)
+    physical = counted((*device, 1) for device in layout)
+    ok = sorted(ports)==sorted(pins) and matches(counted(reference), physical, ports)
     return dict(ok=ok, top=name, ports=sorted(ports), models=sorted(d[0] for d in layout),
-                schematic_devices=len(reference), extracted_devices=len(layout))
+                schematic_devices=len(reference), schematic_units=sum(d[3] for d in reference),
+                extracted_devices=len(layout))
 
 
 def check_four_terminal(samples, tmp):
@@ -315,14 +338,47 @@ def check_four_terminal(samples, tmp):
     return tests
 
 
+def check_multiplicity(samples, tmp):
+    """A four-finger device is different from a single channel of the same total width."""
+    cases = {}
+    net = tmp/"multiplicity.spi"
+    for name, params, expected in (
+        ("parallel", "w=5u m=4", True),
+        ("mixed", "w=10u nf=2 m=2", True),
+        ("wide", "w=20u", False),
+        ("wrong_nf", "w=20u nf=2", False),
+        ("double_count", "w=20u nf=4 m=4", False),
+    ):
+        net.write_text(f".subckt mf d g s vss\nM1 d g s vss nch l=0.5u {params}\n.ends mf\n",
+                       encoding="ascii")
+        cases["mf_"+name] = lvs(samples/"mf.gds", "mf", net, "mf")["ok"] == expected
+    for kind, params in (("zero", "nf=0"), ("fraction", "m=1.5"),
+                         ("duplicate", "nf=2 nf=4"), ("off_dbu", "nf=3")):
+        net.write_text(f".subckt mf d g s vss\nM1 d g s vss nch w=20u l=0.5u {params}\n.ends mf\n",
+                       encoding="ascii")
+        try:
+            schematic(net, "mf")
+        except ValueError:
+            cases["reject_"+kind] = True
+        else:
+            cases["reject_"+kind] = False
+    for model in ("rpoly", "mom"):
+        pair = (model, (1000, 4000), ("a", "b"), 1)
+        reverse = (model, (1000, 4000), ("b", "a"), 1)
+        cases[model+"_reversed_pair"] = counted([pair, reverse]) == counted([pair, pair])
+        cases[model+"_missing_copy"] = counted([pair, reverse]) != counted([pair])
+    return cases
+
+
 def self_test():
     gds = ROOT/"backend/samples"
     app = ROOT/"backend/laylark/app"
-    cases = {k+"_drc":drc(gds/(k+".gds"), None)["ok"] for k in ("main","ota","rc")}
-    for k in ("ota","rc"):
+    cases = {k+"_drc":drc(gds/(k+".gds"), None)["ok"] for k in ("main","ota","rc","mf")}
+    for k in ("ota","rc","mf"):
         cases[k+"_lvs"] = lvs(gds/(k+".gds"), k, app/(k+".spi"), k)["ok"]
     with tempfile.TemporaryDirectory() as tmp:
         cases.update(check_four_terminal(gds, Path(tmp)))
+        cases.update(check_multiplicity(gds, Path(tmp)))
         bad = Path(tmp)/"bad.spi"
         for kind, case, old, new in (("mos_geometry","ota","w=3u","w=5u"),
                                      ("mos_gate","ota","inn   tail","vbias tail"),

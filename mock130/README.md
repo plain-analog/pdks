@@ -40,12 +40,14 @@ order is `inp inn out vbias vdd vss`.
 Mount backend/laylark/tech as a placeholder root with alias pdk as shown
 in [ota.json](backend/laylark/ota.json). Load `@pdk/tech.lyk` and bind
 `Tech`. The samples are main (device gallery), ota (five transistors with
-explicit substrate and well ties), and rc (a resistor and comb capacitor).
+explicit substrate and well ties), rc (a resistor and comb capacitor) and
+[mf](backend/laylark/app/mf.lyk) (a routed four-finger transistor).
 Use the included viewer styles. Production mode deliberately rejects these roots.
 
 - nch, pch, nch_lvt, pch_lvt, nch_hvt and pch_hvt take total w, l in um
-  and integer nf. Width snaps first, then each finger snaps. Netlist one
-  finger's width with m=nf. NMOS and PMOS accept width per finger instead.
+  and integer nf. Width snaps first, then each finger snaps. Use total
+  width and nf for a physical multi-finger MOS. NMOS and PMOS accept
+  width per finger instead.
   D/S accesses are on M1 and G on PO. B is a well or substrate access.
   The caller must route multiple fingers. tap(well) provides a body tie.
 - rpoly(w, l) uses um and 100 ohm/square at tt, sf and fs, 110 at ss and 90 at ff. mom(l, m, botLayer, topLayer)
@@ -56,6 +58,60 @@ Use the included viewer styles. Production mode deliberately rejects these roots
 - via(i, cols, rows) uses 0 for M1-M2, 1 for M2-M3 and 2 for M3-M4.
   The callback bounds w/l at 10000 um and nf/m at 256 as teaching limits.
   Large designs remain subject to tool budgets.
+
+## Multi-finger design
+
+Run these from the extracted pack. Pass the candidate directory explicitly
+to verification tools when another installation also uses the ID `mock130`.
+
+~~~sh
+python -B frontend/callbacks/callback.py solve --cell nch --set w=20 --set l=0.5 --set nf=4
+rnl check backend/laylark/app/mf.spi
+laylark build --config backend/laylark/mf.json --out-dir ../mock130-mf --check --check-level full --fail-on violation,unchecked
+laylark assert ../mock130-mf/layout.gds ../mock130-mf/check-evidence.json --check-level full --fail-on violation,unchecked --out ../mock130-mf/replay.json
+pa-verify drc --pdk . --gds ../mock130-mf/layout.gds --top mf --json
+pa-verify lvs --pdk . --gds ../mock130-mf/layout.gds --top mf --schematic backend/laylark/app/mf.spi --subckt mf --json
+pa-verify pex --pdk . --gds ../mock130-mf/layout.gds --top mf --schematic backend/laylark/app/mf.spi --mode rc --out ../mock130-mf/post.sp --json
+~~~
+
+The [schematic](backend/laylark/app/mf.spi) uses one physical MOS with
+`w=20u l=0.5u nf=4`. In Laylark, `t.nch(w=20, l=0.5, nf=4)` and
+`t.NMOS(w=5, l=0.5, nf=4)` produce the same four 5 um fingers.
+Use a single `device` annotation with total w, l and nf for the first
+form of netlist. Follow the [routed example](backend/laylark/app/mf.lyk)
+to strap all G pins, every D and S stripe, and the substrate tap. For
+PMOS, join the N well to its well tap. Place top labels on connected
+conductors. The [sample GDS](backend/samples/mf.gds) is ready for comparison.
+
+| Callback result | Example instance parameters | Use |
+| --- | --- | --- |
+| `result.spice_nf_um` | `w=20u l=0.5u nf=4` | One physical MOS, preferred for BSIM4 and Spectre MC |
+| `result.spice_um` | `w=5u l=0.5u m=4` | Legacy parallel multiplier |
+
+Append `u` to both dimensions, never to counts. Choose one form. Setting
+both m and nf to 4 creates 16 channels. The Spectre mismatch wrapper uses
+the instance area w times l. A multiplier on one wrapper does not give
+four independent mismatch draws. For independently varying copies use
+separate instances.
+
+Use `W_f/L <= 20` as a sizing guideline. The callback reports the solved
+ratio in `result.derived.w_finger_over_l` and a count in
+`result.derived.recommended_nf`. It honors the specified nf. When the
+ratio exceeds 20 or the split changes total width, it suggests the
+smallest count from 1 through 256 that preserves the grid-snapped target
+width, meets the minimum width and satisfies the ratio. A null suggestion
+means no such split exists. Check matching and symmetry before accepting
+a suggestion. Re-run the callback with the original target width and the
+chosen nf. For example, w=20 and l=0.36 at nf=3 gives 19.995 um after
+snapping on a 5 nm grid. Choosing nf=4 preserves 20 um. Use the returned
+physical total for both schematic and layout.
+
+The 2.5D RC model covers interconnect. It excludes diffusion sheet
+resistance, diffusion contacts, junction capacitance and substrate
+networks. Check the PEX omitted nets before interpreting a post-layout
+simulation.
+
+## Verification resources
 
 [DRC scope](verification/drc/README.md) and [LVS scope](verification/lvs/README.md)
 describe the checked geometries. See the [nominal RC stack](verification/pex/README.md)

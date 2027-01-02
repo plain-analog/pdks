@@ -64,9 +64,12 @@ python pdk.py check --tools --hashes --json
    relative low/high threshold drive and divider voltage at every corner.
    Run `python mock180/frontend/models/verify.py` for the actual readings.
 3. Choose a single unit boundary. The example callback accepts micrometres.
-   MOS width snaps before and after division by nf. SPICE takes the finished
-   finger width and the parallel multiplicity. MOM finger count and SPICE
-   multiplier are different quantities. Pass the callback's equivalent
+   MOS width snaps before and after division by nf. Use `spice_nf_um`
+   for the adjusted total width with physical fingers. The legacy
+   `spice_um` uses finger width and parallel multiplicity. Test both
+   against the same routed layout, including a disconnected finger as a
+   negative control. MOM finger count and SPICE multiplier are different
+   quantities. Pass the callback's equivalent
    dimensions to the capacitor card. Test minimums, half-grid inputs and
    invalid counts.
 4. Match the model, RNL symbol and drawing arguments using devices.csv.

@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: MIT
+from __future__ import laylark_0_2
+
+load("@pdk/tech.lyk", "Tech")
+
+
+@cell(tech=Tech, name="mf")
+def routed_nmos() -> Structure:
+    t = tech()
+    w, length, nf = 20, 0.5, 4
+    wf = w / nf
+    mos = place(t.nch(w=w, l=length, nf=nf), netmap={"S": "s", "G": "g", "D": "d", "B": "vss"})
+    device("M1", "nmos", region=mos.bbox(), terminals={"d": "d", "g": "g", "s": "s", "b": "vss"},
+        params={"w": w, "l": length, "nf": nf}, netlist_dev="M1")
+    assert_param_match("M1", name="total_width_length_and_nf", expect=3)
+
+    # A shared stripe still needs a wire. Route every alternating S/D bar.
+    right = mos.bbox().x1 + 0.5
+    for key, y, net in (("D", wf + 0.8, "d"), ("S", -0.8, "s")):
+        place(box((0, y - 0.2), (right, y + 0.2)), layer=t.l_m1, net=net)
+        place(pin(net, layer=t.l_m1, label_pos=(right - 0.2, y)))
+        for pad in mos.pins[key]:
+            b = pad.shape
+            place(box((b.x0, min(y, b.y0)), (b.x1, max(b.y1, y))), layer=t.l_m1)
+
+    # Contact both ends of every gate outside OD. Join the two M1 rails
+    # on the right, clear of the D/S rails. Explicit labels are used by LVS and PEX.
+    low, high = -1.8, wf + 1.8
+    cut = t.d["ct_w"] / 2
+    for y in (low, high):
+        place(box((0, y - 0.2), (right + 1.2, y + 0.2)), layer=t.l_m1, net="g")
+    place(box((right + 0.8, low), (right + 1.2, high)), layer=t.l_m1)
+    place(pin("g", layer=t.l_m1, label_pos=(right + 1, high)))
+    for pad in mos.pins["G"]:
+        b = pad.shape
+        x = round(b.center[0], t.grid)
+        place(box((b.x0, wf), (b.x1, high + 0.2)), layer=t.l_po)
+        place(box((b.x0, low - 0.2), (b.x1, 0)), layer=t.l_po)
+        for y in (low, high):
+            if length < 0.4:
+                place(box((x - 0.2, y - 0.2), (x + 0.2, y + 0.2)), layer=t.l_po)
+            place(box((x - cut, y - cut), (x + cut, y + cut)), layer=t.l_ct)
+
+    place(t.tap(False), x=-2, y=1, netmap={"B": "vss"})
+    place(pin("vss", layer=t.l_m1, label_pos=(-2, 1)))
+    for tag in ("d", "g", "s", "vss"):
+        assert_connected(tag, expect=1, name="connected_" + tag)
+    assert_isolated(expect=4, name="independent_terminals")
+
+
+@entry(tech=Tech, dbu=Tech.dbu, grid=Tech.grid, netlists={"sch": {"path": "mf.spi", "format": "spice"}})
+def main():
+    place(routed_nmos(), subckt=netlist("sch").subckts["mf"])

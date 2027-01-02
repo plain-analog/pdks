@@ -23,6 +23,25 @@ def snap(value):
     return (value / GRID).to_integral_value(rounding=ROUND_HALF_UP) * GRID
 
 
+def finger_advice(width, length, nf, finger, warnings):
+    """Preserve requested snapped width. Never change the chosen finger count."""
+    units = int(Decimal(str(width)) / GRID)
+    wf = int(Decimal(str(finger)) / GRID)
+    gate = int(Decimal(str(length)) / GRID)
+    minimum = int(Decimal(str(D["min_wf"])) / GRID)
+    wide = wf > 20 * gate
+    suggested = nf
+    if wide or units != nf * wf:
+        suggested = next((n for n in range(1, 257)
+                          if units % n == 0 and minimum <= units // n <= 20 * gate), None)
+        reason = "W_f/L exceeds 20" if wide else "width changes at this nf"
+        if suggested is None:
+            warnings.append(f"{reason}. No exact grid split meets W_f/L <= 20 and minimum width at nf <= 256.")
+        else:
+            warnings.append(f"{reason}. Consider nf={suggested} at w={width} um to preserve total width.")
+    return dict(w_finger_over_l=wf / gate, recommended_nf=suggested)
+
+
 def solve_cell(cell, pairs=()):
     spec = CELLS[cell]
     raw = dict(spec["defaults"])
@@ -66,11 +85,15 @@ def solve_cell(cell, pairs=()):
         total = round(finger * nf, 6)
         if total != values["w"]:
             warnings.append("total width adjusted to equal grid-aligned fingers")
+        derived.update(finger_advice(values["w"], length, nf, finger, warnings))
         values["w"] = total
         spice = dict(w=finger, l=length, m=nf)
         derived.update(w_finger_um=finger, w_total_um=total)
-    return dict(cell=cell, model=cell, terminals=spec["terminals"], values=values,
-                spice_um=spice, derived=derived, warnings=warnings)
+    result = dict(cell=cell, model=cell, terminals=spec["terminals"], values=values,
+                  spice_um=spice, derived=derived, warnings=warnings)
+    if "nf" in values:
+        result["spice_nf_um"] = dict(values)
+    return result
 
 
 def main():

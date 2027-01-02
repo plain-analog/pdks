@@ -27,7 +27,8 @@
   "layouts": {
     "main": 12,
     "ota": 37,
-    "rc": 7
+    "rc": 7,
+    "mf": 7
   },
   "capabilities": {
     "models": {
@@ -67,7 +68,7 @@
         "frontend/callbacks/callback.py",
         "process.json"
       ],
-      "notes": "Standard library sizing and grid checks for all eight entries."
+      "notes": "MOS spice_nf_um uses total w and nf. Legacy spice_um uses finger w and m. W_f/L <= 20 is advisory."
     },
     "symbols": {
       "status": "ready",
@@ -86,11 +87,12 @@
         "backend/laylark/main.json",
         "backend/laylark/ota.json",
         "backend/laylark/rc.json",
+        "backend/laylark/mf.json",
         "backend/laylark/tech/tech.lyk",
         "backend/laylark/tech/devices.lyk",
         "backend/styles/viewer.styles.json"
       ],
-      "notes": "Four-metal placeholder. MOS width is total width. Development builds only.",
+      "notes": "Four-metal placeholder for development. nch/pch families take total width. NMOS/PMOS take finger width. See the routed mf sample.",
       "laylark_root": "backend/laylark/tech",
       "laylark_entry": "tech.lyk"
     },
@@ -113,7 +115,7 @@
         "verification/run_klayout.py",
         "verification/lvs/README.md"
       ],
-      "notes": "Flat single-finger MOS, rectangular poly resistors and regular combs with literal W/L.",
+      "notes": "Flat vertical MOS with literal w/l and positive integer m/nf. Compare exact finger width w/nf and multiplicity m*nf. Rectangular poly resistors and regular combs use w/l only.",
       "runner": "python",
       "script": "verification/run_klayout.py"
     },
@@ -125,7 +127,7 @@
         "verification/pex/stack.json",
         "verification/pex/README.md"
       ],
-      "notes": "Nominal 2.5D interconnect estimate. See the stack notes for exclusions."
+      "notes": "2.5D interconnect only. No shared-diffusion resistance, junction capacitance or substrate network."
     },
     "stdcells": {
       "status": "ready",
@@ -185,6 +187,11 @@
         "name": "rc",
         "gds": "backend/samples/rc.gds",
         "top_cell": "rc"
+      },
+      {
+        "name": "mf",
+        "gds": "backend/samples/mf.gds",
+        "top_cell": "mf"
       }
     ],
     "lvs_cases": [
@@ -201,6 +208,13 @@
         "top_cell": "rc",
         "reference_netlist": "backend/laylark/app/rc.spi",
         "reference_subckt": "rc"
+      },
+      {
+        "name": "mf",
+        "gds": "backend/samples/mf.gds",
+        "top_cell": "mf",
+        "reference_netlist": "backend/laylark/app/mf.spi",
+        "reference_subckt": "mf"
       }
     ]
   },

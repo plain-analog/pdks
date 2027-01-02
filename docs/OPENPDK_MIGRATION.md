@@ -26,10 +26,21 @@ Use one section of `frontend/models/models.lib` for ngspice. For example,
 from the repository root use `.lib "mock180/frontend/models/models.lib" tt`.
 All five sections contain nch, pch, nch_lvt, pch_lvt, nch_hvt, pch_hvt,
 rpoly and mom. The first six use level 54, BSIM4 version 4.8.1, including
-OpenPDK noise parameters. Use the callback's `spice_um` dimensions with
-a micrometre suffix. For the MOS primitive this is the width per finger
-and parallel multiplicity. A conventional parallel multiplier does not
-model all effects of a physical finger layout.
+OpenPDK noise parameters. Add the micrometre suffix `u` to dimensions.
+
+For physical MOS fingers use `result.spice_nf_um` from the callback.
+For example, `w=20u l=0.5u nf=4` means four 5 um fingers. The existing
+`result.spice_um` still gives `w=5u l=0.5u m=4`. Both pass the flat LVS
+check against the [routed example](../mock180/backend/laylark/app/mf.lyk).
+Count each finger once. With both parameters present the unit count is
+`m * nf` and the finger width is `w / nf`. A single wide channel fails
+against a layout split into multiple narrower channels.
+
+Check mismatch results when changing a multiplier into physical fingers.
+The upstream Monte Carlo wrapper uses `w * l` for instance area. A single
+multiplied wrapper shares the mismatch draw. Use individual instances for
+independent draws. The 2.5D interconnect estimate excludes shared diffusion
+resistance and junction capacitance.
 
 | ngspice section | N / P | rpoly ohm/square | MOM fF per effective square um |
 | --- | --- | ---: | ---: |

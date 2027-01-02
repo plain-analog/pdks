@@ -28,7 +28,7 @@ SYMBOLS = {
     "res": ("RESISTOR", "rnl-std-basic", {"p": (0, 2), "n": (0, -2)}),
     "cap": ("CAPACITOR", "rnl-std-basic", {"p": (0, 2), "n": (0, -2)}),
 }
-SAMPLES = {"main": "devices", "ota": "ota", "rc": "rc"}
+SAMPLES = {"main": "devices", "ota": "ota", "rc": "rc", "mf": "mf"}
 REV = LOCK["openpdk"]
 
 
@@ -114,7 +114,7 @@ class Tech(Devices):
 {values}
     }}
 ''')
-    for case in ("ota","rc"):
+    for case in ("ota", "rc", "mf"):
         header = f'* @RNL(type="header") {{ @VERSION("0.4"); @USE-PACKAGE(name="rnl-std-basic", version="0.4"); @USE-PACKAGE(name="pdk-{name}", version="0.1", path="../../../frontend/symbols/symbols.rnl"); }}'
         lines = source(case+".spi").splitlines()
         lines.insert(1,header)
@@ -181,22 +181,7 @@ the rectilinear examples and four extra mask/landing checks. Gate extensions
 assume vertical gates and horizontal active. Conditional implant, well and
 contact enclosures operate on overlapping islands. This is a teaching
 subset, without density, antenna, pattern checks or signoff coverage.""")
-    write(d/"verification/lvs/README.md", """# LVS scope
-
-The headless runner flattens GDS in memory, builds conductor islands, attaches
-metal, gate poly, well and substrate text ports, connects physical cuts and
-well taps, and compares a
-bijection of extracted and reference nets. MOS source and drain may exchange.
-Use GDS texttype 0, 1 or 2 on metals, 2 (PO), 5 (NW) or 250 (PSUB).
-Place text inside the intended conductor. A substrate label identifies the
-local implicit P region. It does not create a physical tap. Explicit top
-labels take precedence over instance-local labels. On flat portable cells
-the public texttype 0 alias takes precedence at the same location.
-Supported inputs are small flat subcircuits with one device per line,
-literal w/l, vertical single-finger MOS (four terminals), horizontal rpoly
-and regular rectangular MOM combs. See the rc example for the equivalent
-width and length of a comb. No general SPICE elaboration, parasitics,
-finger reduction or device matching by tolerance is provided.""")
+    write(d/"verification/lvs/README.md", source("lvs.md"))
     write(d/"verification/pex/README.md", source("pex.md"))
     write(d/"verification/pex/stack.json", synthetic(process))
     libs = generate_logic.generate(name, openstd)
@@ -208,18 +193,18 @@ finger reduction or device matching by tolerance is provided.""")
                    corners=list(CORNERS), mos_model="BSIM4.8.1",
                    spectre=dict(entry="frontend/models/spectre/toplevel.scs", sections=[*CORNERS, "mc"])),
         callbacks=cap("Python 3.9+", ["frontend/callbacks/callback.py","process.json"],
-                      "Standard library sizing and grid checks for all eight entries."),
+                      "MOS spice_nf_um uses total w and nf. Legacy spice_um uses finger w and m. W_f/L <= 20 is advisory."),
         symbols=cap("RNL 0.4", ["frontend/symbols/"+k for k in ("symbols.rnl","catalog.json","example.sp")],
                     "Standard RNL symbols mapped in device terminal order."),
         layout=cap("Laylark 0.2", ["backend/laylark/"+k+".json" for k in SAMPLES]+[
             "backend/laylark/tech/tech.lyk","backend/laylark/tech/devices.lyk","backend/styles/viewer.styles.json"],
-            "Four-metal placeholder. MOS width is total width. Development builds only.",
+            "Four-metal placeholder for development. nch/pch families take total width. NMOS/PMOS take finger width. See the routed mf sample.",
             laylark_root="backend/laylark/tech", laylark_entry="tech.lyk"),
         drc=cap("pa-verify",["verification/run_klayout.py","verification/drc/README.md","process.json"],
                 "Rectilinear teaching rules with vertical gate extensions. No signoff.",
                 runner="python", script="verification/run_klayout.py"),
         lvs=cap("pa-verify",["verification/run_klayout.py","verification/lvs/README.md"],
-                "Flat single-finger MOS, rectangular poly resistors and regular combs with literal W/L.",
+                "Flat vertical MOS with literal w/l and positive integer m/nf. Compare exact finger width w/nf and multiplicity m*nf. Rectangular poly resistors and regular combs use w/l only.",
                 runner="python", script="verification/run_klayout.py"),
         **extra_views())
     caps["models"]["entries"].append(caps["models"]["spectre"]["entry"])

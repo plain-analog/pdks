@@ -1,0 +1,12 @@
+* Four shared-diffusion fingers, 5 um each. Width on M1 is the total width.
+* @RNL(type="header") { @VERSION("0.4"); @USE-PACKAGE(name="rnl-std-basic", version="0.4"); @USE-PACKAGE(name="pdk-mock90", version="0.1", path="../../../frontend/symbols/symbols.rnl"); }
+.subckt mf d g s vss
+M1 d g s vss nch w=20u l=0.5u nf=4
+* @RNL {
+*   &vss @ADD-TO $GROUND_NET_SET;
+*   #M1 @PLACE(0, 0);
+*   &d @TEXT("d", halign="middle", valign="bottom") => @PLACE(0, 2.5);
+*   &s @TEXT("s", halign="middle", valign="top") => @PLACE(0, -2.5);
+*   &g @TEXT("g", halign="end", valign="middle") => @PLACE(-3.5, 0);
+* }
+.ends mf
