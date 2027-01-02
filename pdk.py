@@ -749,14 +749,17 @@ def check_pdk(pdk_dir: Path, run_tools: bool, verify_hashes: bool) -> dict:
                 files.append(pdk_dir / "stdcells/symbols.rnl")
         else:
             files = [sym_dir / "symbols.rnl", sym_dir / "example.sp"]
-        if not is_stub and caps.get("stdcells", {}).get("native"):
+        if not is_stub and caps.get("stdcells", {}).get("status") == "ready":
+            directories = ("", "native") if caps["stdcells"].get("native") else ("",)
             files.extend(pdk_dir / "stdcells" / directory / name
-                         for directory in ("", "native") for name in ("symbols.rnl", "example.sp"))
+                         for directory in directories for name in ("symbols.rnl", "example.sp"))
         ver = info.get("verification", {})
         if placeholder:
             files.extend(_ensure_inside(pdk_dir, c["reference_netlist"]) for c in ver.get("lvs_cases", []))
+        from scripts.rnl_support import rnl_args
+        flags = rnl_args()
         for path in files:
-            checked = run_cmd([rnl_bin, "check", path.name], path.parent)
+            checked = run_cmd([rnl_bin, "check", path.name, *flags], path.parent)
             if re.search(rb"\b[1-9]\d* (?:warnings?|violations?|errors?)\b", checked.stdout + checked.stderr):
                 raise RuntimeError(f"RNL diagnostics for {path.name}")
         result["checks"]["rnl"] = {"ok": True, "tool": Path(rnl_bin).name, "files": [p.relative_to(pdk_dir).as_posix() for p in files]}

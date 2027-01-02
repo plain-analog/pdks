@@ -2,7 +2,6 @@
 import argparse
 import csv
 import json
-import re
 import shutil
 import subprocess
 import sys
@@ -21,6 +20,13 @@ NODES = pdk.read_json(SRC / "nodes.json")
 LAYERS = pdk.read_json(SRC / "layers.json")
 DEVICES = {pol + "ch" + vt: pol + "mos" for vt in ("", "_lvt", "_hvt") for pol in "np"}
 DEVICES.update(rpoly="res", mom="cap")
+# RNL 0.4 pin positions in device terminal order, for the catalog only.
+SYMBOLS = {
+    "nmos": ("NMOS_4TERM", "rnl-std-semiconductors", {"d": (0, 2), "g": (-3, 0), "s": (0, -2), "b": (0, 0)}),
+    "pmos": ("PMOS_4TERM", "rnl-std-semiconductors", {"d": (0, -2), "g": (-3, 0), "s": (0, 2), "b": (0, 0)}),
+    "res": ("RESISTOR", "rnl-std-basic", {"p": (0, 2), "n": (0, -2)}),
+    "cap": ("CAPACITOR", "rnl-std-basic", {"p": (0, 2), "n": (0, -2)}),
+}
 SAMPLES = {"main": "devices", "ota": "ota", "rc": "rc"}
 REV = LOCK["openpdk"]
 
@@ -48,21 +54,24 @@ def symbols(dest, name):
         terms = ["D", "G", "S", "B"] if mos else ["A", "B"]
         symbol = name.upper() + "_" + cell
         header.append(f'  @DEVICE(name="*", model="{cell}", terminals={json.dumps(terms)}, type="{typ}");')
-        drawing = source(family + ".txt").strip()
-        body.extend([f"  ${symbol} = {drawing}",
-                     f'  # @SELECT-INSTANCE(model="{cell}", recursive=true) => @SET-SYMBOL ${symbol};'])
-        pins = []
-        for term in terms:
-            x, y = re.search(rf"%{term} = \((-?\d+), (-?\d+)\)", drawing).groups()
-            pins.append(dict(name=term, x=int(x), y=int(y), direction="input" if term=="G" else "inout"))
+        resolved, provider, coords = SYMBOLS[family]
+        roles = list(coords)
+        label = ' => @TEXT("${model}", key="model", size=0.85)' if mos else ""
+        body.append(f'  # @SELECT-INSTANCE(model="{cell}", recursive=true) => '
+                    f'@SET-SYMBOL(terminals={json.dumps(roles)}) ${resolved}{label};')
+        pins = [dict(name=term, x=x, y=y, direction="input" if term == "G" else "inout")
+                for term, (x, y) in zip(terms, coords.values())]
         cells.append(dict(cell=cell, terminals=terms, symbol=symbol, model=cell, pins=pins,
-                          family=typ, selectors=[cell], order="spice", source="synthetic"))
+                          family=typ, selectors=[cell], order="spice", source="synthetic",
+                          resolved_symbol=resolved, symbol_terminals=roles, symbol_package=provider))
         rows.append([cell, cell, symbol, " ".join(terms), "spice", cell, cell, "exact"])
         inst = ("M" if mos else family[0].upper()) + str(i+1)
         example.append(f"{inst} " + " ".join(t.lower()+str(i) for t in terms) + f" {cell} w=1u l=1u")
         if not mos:
-            positions.append(f'*   #{inst} @SET-SYMBOL(terminals={json.dumps(terms)}) ${symbol};')
+            positions.append(f'*   #{inst} @SET-SYMBOL ${resolved};')
         positions.append(f"*   #{inst} @PLACE({i%4*14}, {-(i//4)*14});")
+    for provider in sorted({c["symbol_package"] for c in cells}):
+        header.append(f'  @USE-PACKAGE(name="{provider}", version="0.4");')
     d = dest / "frontend/symbols"
     write(d/"symbols.rnl", "\n".join(header+["}", "@RNL {"]+body+["}"]))
     write(d/"example.sp", "\n".join(example+["* @RNL {"]+positions+["* }", ".end"]))
@@ -105,7 +114,7 @@ class Tech(Devices):
 ''')
     for case in ("ota","rc"):
         header = f'* @RNL(type="header") {{ @VERSION("0.4"); @USE-PACKAGE(name="rnl-std-basic", version="0.4"); @USE-PACKAGE(name="pdk-{name}", version="0.1", path="../../../frontend/symbols/symbols.rnl"); }}'
-        lines = source(case+".spi").replace("@SYMBOL@",name.upper()).splitlines()
+        lines = source(case+".spi").splitlines()
         lines.insert(1,header)
         write(work/"app"/(case+".spi"), "\n".join(lines))
     exe = pdk.resolve_tool("laylark","LAYLARK_CLI")
@@ -199,7 +208,7 @@ finger reduction or device matching by tolerance is provided.""")
         callbacks=cap("Python 3.9+", ["frontend/callbacks/callback.py","process.json"],
                       "Standard library sizing and grid checks for all eight entries."),
         symbols=cap("RNL 0.4", ["frontend/symbols/"+k for k in ("symbols.rnl","catalog.json","example.sp")],
-                    "One named symbol per model, ordered by the device table."),
+                    "Standard RNL symbols mapped in device terminal order."),
         layout=cap("Laylark 0.2", ["backend/laylark/"+k+".json" for k in SAMPLES]+[
             "backend/laylark/tech/tech.lyk","backend/laylark/tech/devices.lyk","backend/styles/viewer.styles.json"],
             "Four-metal placeholder. MOS width is total width. Development builds only.",

@@ -11,7 +11,7 @@
   - `xschem_sky130` commit: `2bfd7d654e12492d47986b78e68bb770e633b5da`
   - `klayout_sky130` commit: `4ea0975391feacbdac697bf07029d8908d292613`
 - **RNL 0.4 Symbol Library** (`frontend/symbols/`):
-  - Converted from `open_pdks` / `xschem_sky130` primitive device symbols (`76` cells,
+  - Terminal order and local exceptions converted from `open_pdks` / `xschem_sky130` primitive device symbols (`76` cells,
     `249` logical pins), preserving visible port names and ordering.
 - **Laylark 0.2 Process Generators & Evaluation Suites** (`backend/laylark/`):
   - Derived from Laylark 0.2 open-PDK SKY130 reference generators (`Sky130A`, `OpenCmos`,

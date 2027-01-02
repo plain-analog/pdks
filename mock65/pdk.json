@@ -77,7 +77,7 @@
         "frontend/symbols/catalog.json",
         "frontend/symbols/example.sp"
       ],
-      "notes": "One named symbol per model, ordered by the device table."
+      "notes": "Standard RNL symbols mapped in device terminal order."
     },
     "layout": {
       "status": "ready",

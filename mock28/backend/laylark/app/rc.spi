@@ -4,9 +4,12 @@
 R1 vin vout rpoly w=1u l=4u
 C1 vout ref mom w=3u l=4u
 * @RNL {
-*   #R1 @SET-SYMBOL(terminals=["A","B"]) $MOCK28_rpoly;
-*   #C1 @SET-SYMBOL(terminals=["A","B"]) $MOCK28_mom;
+*   #R1 @SET-SYMBOL $RESISTOR;
+*   #C1 @SET-SYMBOL $CAPACITOR;
 *   #R1 @PLACE(0, 6); #C1 @PLACE(0, -6);
 *   &vout @WIRE {#R1:2 #C1:1};
+*   &vin @TEXT("${name}", halign="middle") => @PLACE(0, 8.4);
+*   &vout @TEXT("${name}", valign="middle") => @PLACE(0.5, 0);
+*   &ref @TEXT("${name}", halign="middle", valign="top") => @PLACE(0, -8.4);
 * }
 .ends rc

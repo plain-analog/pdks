@@ -35,7 +35,13 @@
       "gds": "cells.gds",
       "master": "FILL1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "FILL1",
+      "symbol_terminals": [
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "FILL2": {
       "ports": [
@@ -51,7 +57,13 @@
       "gds": "cells.gds",
       "master": "FILL2",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "FILL2",
+      "symbol_terminals": [
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "FILL4": {
       "ports": [
@@ -67,7 +79,13 @@
       "gds": "cells.gds",
       "master": "FILL4",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "FILL4",
+      "symbol_terminals": [
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "FILL8": {
       "ports": [
@@ -83,7 +101,13 @@
       "gds": "cells.gds",
       "master": "FILL8",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "FILL8",
+      "symbol_terminals": [
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "FILL16": {
       "ports": [
@@ -99,7 +123,13 @@
       "gds": "cells.gds",
       "master": "FILL16",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "FILL16",
+      "symbol_terminals": [
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "DCAP4": {
       "ports": [
@@ -115,7 +145,13 @@
       "gds": "cells.gds",
       "master": "DCAP4",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "DCAP4",
+      "symbol_terminals": [
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "DCAP8": {
       "ports": [
@@ -131,7 +167,13 @@
       "gds": "cells.gds",
       "master": "DCAP8",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "DCAP8",
+      "symbol_terminals": [
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "TAPCELL": {
       "ports": [
@@ -147,7 +189,13 @@
       "gds": "cells.gds",
       "master": "TAPCELL",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "TAPCELL",
+      "symbol_terminals": [
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "TIEH": {
       "ports": [
@@ -166,7 +214,14 @@
       "gds": "cells.gds",
       "master": "TIEH",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "TIE_HIGH_SUPPLY",
+      "symbol_terminals": [
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "TIEL": {
       "ports": [
@@ -185,7 +240,14 @@
       "gds": "cells.gds",
       "master": "TIEL",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "TIE_LOW_SUPPLY",
+      "symbol_terminals": [
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "INVD1": {
       "ports": [
@@ -207,7 +269,15 @@
       "gds": "cells.gds",
       "master": "INVD1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "INVERTER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "INVD2": {
       "ports": [
@@ -229,7 +299,15 @@
       "gds": "cells.gds",
       "master": "INVD2",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "INVERTER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "INVD4": {
       "ports": [
@@ -251,7 +329,15 @@
       "gds": "cells.gds",
       "master": "INVD4",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "INVERTER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "INVD8": {
       "ports": [
@@ -273,7 +359,15 @@
       "gds": "cells.gds",
       "master": "INVD8",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "INVERTER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "CKND1": {
       "ports": [
@@ -295,7 +389,15 @@
       "gds": "cells.gds",
       "master": "CKND1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "INVERTER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "CKND2": {
       "ports": [
@@ -317,7 +419,15 @@
       "gds": "cells.gds",
       "master": "CKND2",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "INVERTER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "CKND4": {
       "ports": [
@@ -339,7 +449,15 @@
       "gds": "cells.gds",
       "master": "CKND4",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "INVERTER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "BUFFD1": {
       "ports": [
@@ -361,7 +479,15 @@
       "gds": "cells.gds",
       "master": "BUFFD1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "BUFFER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "BUFFD2": {
       "ports": [
@@ -383,7 +509,15 @@
       "gds": "cells.gds",
       "master": "BUFFD2",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "BUFFER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "BUFFD4": {
       "ports": [
@@ -405,7 +539,15 @@
       "gds": "cells.gds",
       "master": "BUFFD4",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "BUFFER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "BUFFD8": {
       "ports": [
@@ -427,7 +569,15 @@
       "gds": "cells.gds",
       "master": "BUFFD8",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "BUFFER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "CKBD2": {
       "ports": [
@@ -449,7 +599,15 @@
       "gds": "cells.gds",
       "master": "CKBD2",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "BUFFER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "CKBD4": {
       "ports": [
@@ -471,7 +629,15 @@
       "gds": "cells.gds",
       "master": "CKBD4",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "BUFFER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "CKBD8": {
       "ports": [
@@ -493,7 +659,15 @@
       "gds": "cells.gds",
       "master": "CKBD8",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "BUFFER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "CKLNQD1": {
       "ports": [
@@ -519,7 +693,17 @@
       "gds": "cells.gds",
       "master": "CKLNQD1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "CKLNQD1",
+      "symbol_terminals": [
+        "TE",
+        "E",
+        "CP",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "CKLNQD2": {
       "ports": [
@@ -545,7 +729,17 @@
       "gds": "cells.gds",
       "master": "CKLNQD2",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "CKLNQD2",
+      "symbol_terminals": [
+        "TE",
+        "E",
+        "CP",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "DLY1D1": {
       "ports": [
@@ -567,7 +761,15 @@
       "gds": "cells.gds",
       "master": "DLY1D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "DELAY_CELL_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "DLY2D1": {
       "ports": [
@@ -589,7 +791,15 @@
       "gds": "cells.gds",
       "master": "DLY2D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "DELAY_CELL_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "DLY4D1": {
       "ports": [
@@ -611,7 +821,15 @@
       "gds": "cells.gds",
       "master": "DLY4D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "DELAY_CELL_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "ND2D1": {
       "ports": [
@@ -635,7 +853,16 @@
       "gds": "cells.gds",
       "master": "ND2D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "NAND_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "ND2D2": {
       "ports": [
@@ -659,7 +886,16 @@
       "gds": "cells.gds",
       "master": "ND2D2",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "NAND_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "ND2D4": {
       "ports": [
@@ -683,7 +919,16 @@
       "gds": "cells.gds",
       "master": "ND2D4",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "NAND_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "ND3D1": {
       "ports": [
@@ -709,7 +954,17 @@
       "gds": "cells.gds",
       "master": "ND3D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "NAND_3INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "c",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "ND4D1": {
       "ports": [
@@ -737,7 +992,18 @@
       "gds": "cells.gds",
       "master": "ND4D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "NAND_4INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "NR2D1": {
       "ports": [
@@ -761,7 +1027,16 @@
       "gds": "cells.gds",
       "master": "NR2D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "NOR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "NR2D2": {
       "ports": [
@@ -785,7 +1060,16 @@
       "gds": "cells.gds",
       "master": "NR2D2",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "NOR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "NR2D4": {
       "ports": [
@@ -809,7 +1093,16 @@
       "gds": "cells.gds",
       "master": "NR2D4",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "NOR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "NR3D1": {
       "ports": [
@@ -835,7 +1128,17 @@
       "gds": "cells.gds",
       "master": "NR3D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "NOR_3INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "c",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "NR4D1": {
       "ports": [
@@ -863,7 +1166,18 @@
       "gds": "cells.gds",
       "master": "NR4D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "NOR_4INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "AN2D1": {
       "ports": [
@@ -887,7 +1201,16 @@
       "gds": "cells.gds",
       "master": "AN2D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "AND_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "AN2D2": {
       "ports": [
@@ -911,7 +1234,16 @@
       "gds": "cells.gds",
       "master": "AN2D2",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "AND_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "AN2D4": {
       "ports": [
@@ -935,7 +1267,16 @@
       "gds": "cells.gds",
       "master": "AN2D4",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "AND_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "AN3D1": {
       "ports": [
@@ -961,7 +1302,17 @@
       "gds": "cells.gds",
       "master": "AN3D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "AND_3INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "c",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "AN4D1": {
       "ports": [
@@ -989,7 +1340,18 @@
       "gds": "cells.gds",
       "master": "AN4D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "AND_4INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "OR2D1": {
       "ports": [
@@ -1013,7 +1375,16 @@
       "gds": "cells.gds",
       "master": "OR2D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "OR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "OR2D2": {
       "ports": [
@@ -1037,7 +1408,16 @@
       "gds": "cells.gds",
       "master": "OR2D2",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "OR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "OR2D4": {
       "ports": [
@@ -1061,7 +1441,16 @@
       "gds": "cells.gds",
       "master": "OR2D4",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "OR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "OR3D1": {
       "ports": [
@@ -1087,7 +1476,17 @@
       "gds": "cells.gds",
       "master": "OR3D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "OR_3INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "c",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "OR4D1": {
       "ports": [
@@ -1115,7 +1514,18 @@
       "gds": "cells.gds",
       "master": "OR4D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "OR_4INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "IND2D1": {
       "ports": [
@@ -1139,7 +1549,16 @@
       "gds": "cells.gds",
       "master": "IND2D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "IND2D1",
+      "symbol_terminals": [
+        "A1",
+        "B1",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "INR2D1": {
       "ports": [
@@ -1163,7 +1582,16 @@
       "gds": "cells.gds",
       "master": "INR2D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "INR2D1",
+      "symbol_terminals": [
+        "A1",
+        "B1",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "AOI21D1": {
       "ports": [
@@ -1189,7 +1617,17 @@
       "gds": "cells.gds",
       "master": "AOI21D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "AOI21D1",
+      "symbol_terminals": [
+        "A1",
+        "A2",
+        "B",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "AOI22D1": {
       "ports": [
@@ -1217,7 +1655,18 @@
       "gds": "cells.gds",
       "master": "AOI22D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "AOI22D1",
+      "symbol_terminals": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "AOI211D1": {
       "ports": [
@@ -1245,7 +1694,18 @@
       "gds": "cells.gds",
       "master": "AOI211D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "AOI211D1",
+      "symbol_terminals": [
+        "A1",
+        "A2",
+        "B",
+        "C",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "OAI21D1": {
       "ports": [
@@ -1271,7 +1731,17 @@
       "gds": "cells.gds",
       "master": "OAI21D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "OAI21D1",
+      "symbol_terminals": [
+        "A1",
+        "A2",
+        "B",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "OAI22D1": {
       "ports": [
@@ -1299,7 +1769,18 @@
       "gds": "cells.gds",
       "master": "OAI22D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "OAI22D1",
+      "symbol_terminals": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "OAI211D1": {
       "ports": [
@@ -1327,7 +1808,18 @@
       "gds": "cells.gds",
       "master": "OAI211D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "OAI211D1",
+      "symbol_terminals": [
+        "A1",
+        "A2",
+        "B",
+        "C",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "AO21D1": {
       "ports": [
@@ -1353,7 +1845,17 @@
       "gds": "cells.gds",
       "master": "AO21D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "AO21D1",
+      "symbol_terminals": [
+        "A1",
+        "A2",
+        "B",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "OA21D1": {
       "ports": [
@@ -1379,7 +1881,17 @@
       "gds": "cells.gds",
       "master": "OA21D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "OA21D1",
+      "symbol_terminals": [
+        "A1",
+        "A2",
+        "B",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "XOR2D1": {
       "ports": [
@@ -1403,7 +1915,16 @@
       "gds": "cells.gds",
       "master": "XOR2D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "XOR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "XOR2D2": {
       "ports": [
@@ -1427,7 +1948,16 @@
       "gds": "cells.gds",
       "master": "XOR2D2",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "XOR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "XNOR2D1": {
       "ports": [
@@ -1451,7 +1981,16 @@
       "gds": "cells.gds",
       "master": "XNOR2D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "XNOR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "MUX2D1": {
       "ports": [
@@ -1477,7 +2016,17 @@
       "gds": "cells.gds",
       "master": "MUX2D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "MUX_2TO1_SUPPLY",
+      "symbol_terminals": [
+        "i0",
+        "i1",
+        "s",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "MUX2D2": {
       "ports": [
@@ -1503,7 +2052,17 @@
       "gds": "cells.gds",
       "master": "MUX2D2",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "MUX_2TO1_SUPPLY",
+      "symbol_terminals": [
+        "i0",
+        "i1",
+        "s",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "MUX2ND1": {
       "ports": [
@@ -1529,7 +2088,17 @@
       "gds": "cells.gds",
       "master": "MUX2ND1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "MUX2ND1",
+      "symbol_terminals": [
+        "I0",
+        "I1",
+        "S",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "XOR3D1": {
       "ports": [
@@ -1555,7 +2124,17 @@
       "gds": "cells.gds",
       "master": "XOR3D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "XOR_3INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "c",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "MUX4D1": {
       "ports": [
@@ -1587,7 +2166,20 @@
       "gds": "cells.gds",
       "master": "MUX4D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "MUX4D1",
+      "symbol_terminals": [
+        "I0",
+        "I1",
+        "I2",
+        "I3",
+        "S0",
+        "S1",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "HA1D1": {
       "ports": [
@@ -1613,7 +2205,17 @@
       "gds": "cells.gds",
       "master": "HA1D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "HA1D1",
+      "symbol_terminals": [
+        "A",
+        "B",
+        "S",
+        "CO",
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "FA1D1": {
       "ports": [
@@ -1641,7 +2243,18 @@
       "gds": "cells.gds",
       "master": "FA1D1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "FA1D1",
+      "symbol_terminals": [
+        "A",
+        "B",
+        "CI",
+        "S",
+        "CO",
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "DFQD1": {
       "ports": [
@@ -1665,7 +2278,16 @@
       "gds": "cells.gds",
       "master": "DFQD1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "D_FLIP_FLOP_Q_ONLY_SUPPLY",
+      "symbol_terminals": [
+        "d",
+        "ck",
+        "q",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "DFQD2": {
       "ports": [
@@ -1689,7 +2311,16 @@
       "gds": "cells.gds",
       "master": "DFQD2",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "D_FLIP_FLOP_Q_ONLY_SUPPLY",
+      "symbol_terminals": [
+        "d",
+        "ck",
+        "q",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "DFQD4": {
       "ports": [
@@ -1713,7 +2344,16 @@
       "gds": "cells.gds",
       "master": "DFQD4",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "D_FLIP_FLOP_Q_ONLY_SUPPLY",
+      "symbol_terminals": [
+        "d",
+        "ck",
+        "q",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "DFCNQD1": {
       "ports": [
@@ -1739,7 +2379,17 @@
       "gds": "cells.gds",
       "master": "DFCNQD1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "D_FLIP_FLOP_Q_ONLY_RESET_N_SUPPLY",
+      "symbol_terminals": [
+        "d",
+        "ck",
+        "rst_n",
+        "q",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "DFCNQD2": {
       "ports": [
@@ -1765,7 +2415,17 @@
       "gds": "cells.gds",
       "master": "DFCNQD2",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "D_FLIP_FLOP_Q_ONLY_RESET_N_SUPPLY",
+      "symbol_terminals": [
+        "d",
+        "ck",
+        "rst_n",
+        "q",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "DFCNQD4": {
       "ports": [
@@ -1791,7 +2451,17 @@
       "gds": "cells.gds",
       "master": "DFCNQD4",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "D_FLIP_FLOP_Q_ONLY_RESET_N_SUPPLY",
+      "symbol_terminals": [
+        "d",
+        "ck",
+        "rst_n",
+        "q",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "DFCSNQD1": {
       "ports": [
@@ -1819,7 +2489,18 @@
       "gds": "cells.gds",
       "master": "DFCSNQD1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "DFCSNQD1",
+      "symbol_terminals": [
+        "D",
+        "CP",
+        "CDN",
+        "SDN",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "DFNCNQD1": {
       "ports": [
@@ -1845,7 +2526,17 @@
       "gds": "cells.gds",
       "master": "DFNCNQD1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "DFNCNQD1",
+      "symbol_terminals": [
+        "D",
+        "CPN",
+        "CDN",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "EDFCNQD1": {
       "ports": [
@@ -1873,7 +2564,18 @@
       "gds": "cells.gds",
       "master": "EDFCNQD1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "EDFCNQD1",
+      "symbol_terminals": [
+        "D",
+        "E",
+        "CP",
+        "CDN",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "DFCND1": {
       "ports": [
@@ -1901,7 +2603,18 @@
       "gds": "cells.gds",
       "master": "DFCND1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "DFCND1",
+      "symbol_terminals": [
+        "D",
+        "CP",
+        "CDN",
+        "Q",
+        "QN",
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "DFSNQD1": {
       "ports": [
@@ -1927,7 +2640,17 @@
       "gds": "cells.gds",
       "master": "DFSNQD1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "DFSNQD1",
+      "symbol_terminals": [
+        "D",
+        "CP",
+        "SDN",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     },
     "LHQD1": {
       "ports": [
@@ -1951,7 +2674,16 @@
       "gds": "cells.gds",
       "master": "LHQD1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "D_LATCH_Q_ONLY_SUPPLY",
+      "symbol_terminals": [
+        "d",
+        "en",
+        "q",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "LNQD1": {
       "ports": [
@@ -1975,7 +2707,16 @@
       "gds": "cells.gds",
       "master": "LNQD1",
       "lef": "cells.lef",
-      "cdl": "cells.sp"
+      "cdl": "cells.sp",
+      "resolved_symbol": "LNQD1",
+      "symbol_terminals": [
+        "D",
+        "EN",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock130-bwp12t"
     }
   }
 }

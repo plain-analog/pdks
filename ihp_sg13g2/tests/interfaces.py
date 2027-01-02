@@ -34,6 +34,7 @@ def symbols():
     ]
     for i, item in enumerate(catalog["cells"]):
         row = rows[item["name"]]
+        assert row["rnl_symbol"] == item["symbol"]
         assert row["terminal_order"].split() == item["pins"]
         nodes = " ".join(f"n{i}_{j}" for j in range(len(item["pins"])))
         lines.append(f"X{i} {nodes} {row['model']}")
@@ -50,11 +51,39 @@ def symbols():
         d = Path(tmp)
         shutil.copyfile(library / "symbols.rnl", d / "symbols.rnl")
         (d / "probe.sp").write_bytes(("\n".join(lines) + "\n").encode())
-        result = json.loads(subprocess.check_output(["rnl", "dump", "probe.sp"], cwd=d))
+        cli = os.getenv("RNL_CLI") or "rnl"
+        bundled = PACK.parent / "rnl-compat" / "0.4"
+        std = os.getenv("RNL_STD_PATH") or (bundled if bundled.is_dir() else None)
+        path = ["--path", str(Path(std).resolve())] if std else []
+
+        def rnl(*args):
+            return subprocess.check_output([cli, *args, *path], cwd=d)
+
+        result = json.loads(rnl("dump", "probe.sp"))
         assert not result["failed"]
-        names = {s["name"] for s in result["levels"][0]["symbols"]}
-        assert names == {"$" + row["rnl_symbol"] for row in rows.values()}, names
-        checked = subprocess.check_output(["rnl", "check", "probe.sp"], cwd=d)
+        level = result["levels"][0]
+        instances = {
+            obj["id"]: level["symbols"][obj["symbol"]]
+            for obj in level["items"] if obj["kind"] == "instance"
+        }
+        standard = {
+            (s["package"], s["symbol"]): {p["terminal"]: p["at"] for p in s["pins"]}
+            for s in json.loads(rnl("catalog"))["symbols"]
+        }
+        assert len(instances) == len(rows)
+        for i, item in enumerate(catalog["cells"]):
+            symbol = instances[f"#X{i}"]
+            assert symbol["name"] == "$" + item["resolved_symbol"], item["name"]
+            roles = item["symbol_terminals"]
+            assert len(roles) == len(item["pins"]) == len(symbol["pins"]), item["name"]
+            pins = {t: p["pos"] for p in symbol["pins"] for t in p["terminals"]}
+            if item["symbol_package"] == spec["package"]:
+                assert roles == item["pins"] and set(pins) == set(roles), item["name"]
+            else:
+                # SET-SYMBOL remaps each standard pin to a 1-based node index in dump.
+                coords = standard[item["symbol_package"], symbol["name"]]
+                assert pins == {str(j): coords[r] for j, r in enumerate(roles, 1)}, item["name"]
+        checked = rnl("check", "probe.sp")
         assert b"0 errors, 0 violations, 0 warnings" in checked, checked[-800:]
     print(f"{len(rows)} automatic RNL selectors and {spec['pins']} terminals passed")
 

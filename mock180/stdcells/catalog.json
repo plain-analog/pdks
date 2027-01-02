@@ -28,7 +28,15 @@
         "ZN": "Y",
         "VDD": "VDD",
         "VSS": "VSS"
-      }
+      },
+      "resolved_symbol": "INVERTER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "INV_X2": {
       "ports": [
@@ -54,7 +62,15 @@
         "ZN": "Y",
         "VDD": "VDD",
         "VSS": "VSS"
-      }
+      },
+      "resolved_symbol": "INVERTER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "INV_X4": {
       "ports": [
@@ -80,7 +96,15 @@
         "ZN": "Y",
         "VDD": "VDD",
         "VSS": "VSS"
-      }
+      },
+      "resolved_symbol": "INVERTER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "BUF_X1": {
       "ports": [
@@ -106,7 +130,15 @@
         "Z": "Y",
         "VDD": "VDD",
         "VSS": "VSS"
-      }
+      },
+      "resolved_symbol": "BUFFER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "BUF_X2": {
       "ports": [
@@ -132,7 +164,15 @@
         "Z": "Y",
         "VDD": "VDD",
         "VSS": "VSS"
-      }
+      },
+      "resolved_symbol": "BUFFER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "NAND2": {
       "ports": [
@@ -161,7 +201,16 @@
         "ZN": "Y",
         "VDD": "VDD",
         "VSS": "VSS"
-      }
+      },
+      "resolved_symbol": "NAND_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "NAND3": {
       "ports": [
@@ -193,7 +242,17 @@
         "ZN": "Y",
         "VDD": "VDD",
         "VSS": "VSS"
-      }
+      },
+      "resolved_symbol": "NAND_3INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "c",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "NOR2": {
       "ports": [
@@ -222,7 +281,16 @@
         "ZN": "Y",
         "VDD": "VDD",
         "VSS": "VSS"
-      }
+      },
+      "resolved_symbol": "NOR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "NOR3": {
       "ports": [
@@ -254,7 +322,17 @@
         "ZN": "Y",
         "VDD": "VDD",
         "VSS": "VSS"
-      }
+      },
+      "resolved_symbol": "NOR_3INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "c",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "AND2": {
       "ports": [
@@ -283,7 +361,16 @@
         "Z": "Y",
         "VDD": "VDD",
         "VSS": "VSS"
-      }
+      },
+      "resolved_symbol": "AND_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "OR2": {
       "ports": [
@@ -312,7 +399,16 @@
         "Z": "Y",
         "VDD": "VDD",
         "VSS": "VSS"
-      }
+      },
+      "resolved_symbol": "OR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "XOR2": {
       "ports": [
@@ -341,7 +437,16 @@
         "Z": "Y",
         "VDD": "VDD",
         "VSS": "VSS"
-      }
+      },
+      "resolved_symbol": "XOR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "XNOR2": {
       "ports": [
@@ -370,7 +475,16 @@
         "ZN": "Y",
         "VDD": "VDD",
         "VSS": "VSS"
-      }
+      },
+      "resolved_symbol": "XNOR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "MUX2": {
       "ports": [
@@ -402,7 +516,17 @@
         "Z": "Y",
         "VDD": "VDD",
         "VSS": "VSS"
-      }
+      },
+      "resolved_symbol": "MUX_2TO1_SUPPLY",
+      "symbol_terminals": [
+        "i0",
+        "i1",
+        "s",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "DFF": {
       "ports": [
@@ -431,7 +555,16 @@
         "Q": "Q",
         "VDD": "VDD",
         "VSS": "VSS"
-      }
+      },
+      "resolved_symbol": "D_FLIP_FLOP_Q_ONLY_SUPPLY",
+      "symbol_terminals": [
+        "d",
+        "ck",
+        "q",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "DFFR": {
       "ports": [
@@ -463,7 +596,17 @@
         "Q": "Q",
         "VDD": "VDD",
         "VSS": "VSS"
-      }
+      },
+      "resolved_symbol": "D_FLIP_FLOP_Q_ONLY_RESET_N_SUPPLY",
+      "symbol_terminals": [
+        "d",
+        "ck",
+        "rst_n",
+        "q",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "DLATCH": {
       "ports": [
@@ -492,7 +635,16 @@
         "Q": "Q",
         "VDD": "VDD",
         "VSS": "VSS"
-      }
+      },
+      "resolved_symbol": "D_LATCH_Q_ONLY_SUPPLY",
+      "symbol_terminals": [
+        "d",
+        "en",
+        "q",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "TIEHI": {
       "ports": [
@@ -514,7 +666,14 @@
         "Z": "Y",
         "VDD": "VDD",
         "VSS": "VSS"
-      }
+      },
+      "resolved_symbol": "TIE_HIGH_SUPPLY",
+      "symbol_terminals": [
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "TIELO": {
       "ports": [
@@ -536,7 +695,14 @@
         "ZN": "Y",
         "VDD": "VDD",
         "VSS": "VSS"
-      }
+      },
+      "resolved_symbol": "TIE_LOW_SUPPLY",
+      "symbol_terminals": [
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "TAP": {
       "ports": [
@@ -554,7 +720,13 @@
       "pin_aliases": {
         "VDD": "VDD",
         "VSS": "VSS"
-      }
+      },
+      "resolved_symbol": "TAP",
+      "symbol_terminals": [
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock180"
     },
     "FILL": {
       "ports": [
@@ -572,7 +744,13 @@
       "pin_aliases": {
         "VDD": "VDD",
         "VSS": "VSS"
-      }
+      },
+      "resolved_symbol": "FILL",
+      "symbol_terminals": [
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-mock180"
     }
   }
 }

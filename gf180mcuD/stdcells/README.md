@@ -20,8 +20,20 @@ names and length units. [cells.v](cells.v) provides functional logic only.
 DFF and DFFR sample rising CLK, RESET_B is asynchronous active low, GATE
 opens DLATCH high and MUX2 selects B when S is high.
 
+The catalog lists the drawing in `resolved_symbol` and its source in
+`symbol_package`. Each `symbol_terminals` entry maps the corresponding
+`ports` entry to a drawing pin. The 19 logic functions use
+`rnl-std-logic` 0.4 with explicit supplies. Labels include the cell name
+so that drive variants such as INV_X1 and INV_X4 remain distinct.
+TAP and FILL keep local symbols.
+
+Run the example from this directory. The path below points to the
+repository's compatibility copy of the RNL 0.4 standard library.
+Standalone packs omit that copy. Use the equivalent standard library
+directory or omit `--path` if your RNL already has these symbols.
+
 ~~~sh
-rnl check example.sp
+rnl check example.sp --path ../../rnl-compat/0.4
 laylark build --config eval-config.json --production --out-dir ../../gf180mcuD-logic --check --check-level full --fail-on violation,unchecked
 ~~~
 

@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import argparse, hashlib, json, re, shutil
+import argparse, hashlib, json, re, shutil, sys
 from pathlib import Path
 import klayout.db as kdb
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from logic import write_rnl
 
 CELL_MAP = {
     "INV_X1": ("sg13g2_inv_1", ["A"], ["Y"]),
@@ -189,45 +192,6 @@ def write_data(path: Path, catalog):
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
-def write_symbols(path: Path, catalog):
-    lines = [
-        '@RNL(type="header") {',
-        '  @VERSION("0.4");',
-        '  @PACKAGE(name="logic-ihp-sg13g2", version="1.0");',
-    ]
-    for name, cell in catalog["cells"].items():
-        terminals = ", ".join(json.dumps(port) for port in cell["ports"])
-        lines.append(f'  @DEVICE(name="*", model="{name}", terminals=[{terminals}]);')
-    lines += ["}", "", "@RNL {"]
-    for name, cell in catalog["cells"].items():
-        inputs, outputs = cell["inputs"], cell["outputs"]
-        lines.append(f"  ${name} = @DEFINE-SYMBOL {{")
-        for index, pin in enumerate(inputs):
-            y = (len(inputs) - 1 - 2 * index) * 3
-            lines += [
-                f'    %{pin} = (-8, {y}) @PIN(terminal="{pin}", direction="left");',
-                f"    @LINE {{(-8, {y}) (-5, {y})}};",
-            ]
-        for index, pin in enumerate(outputs):
-            y = (len(outputs) - 1 - 2 * index) * 3
-            lines += [
-                f'    %{pin} = (8, {y}) @PIN(terminal="{pin}", direction="right");',
-                f"    @LINE {{(5, {y}) (8, {y})}};",
-            ]
-        lines += [
-            '    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");',
-            "    @LINE {(0, 6) (0, 3)};",
-            '    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");',
-            "    @LINE {(0, -6) (0, -3)};",
-            "    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};",
-            f'    ? @TEXT("{name}", key="function", halign="middle") => @PLACE(0, 0);',
-            "  };",
-            f'  # @SELECT-INSTANCE(model="{name}", recursive=true) => @SET-SYMBOL ${name};',
-        ]
-    lines += ["}", ""]
-    path.write_text("\n".join(lines), encoding="utf-8")
-
-
 def write_verilog(path: Path, catalog):
     lines = ["// Technology-independent functional models for IHP SG13G2 core cells."]
     for name, cell in catalog["cells"].items():
@@ -293,6 +257,7 @@ def main():
         master="sg13g2_dff_reset_high",
         cdl="cdl/DFF_no_reset.cdl",
     )
+    write_rnl(out, catalog["package"], catalog["cells"])
     (out / "catalog.json").write_text(
         json.dumps(catalog, indent=2) + "\n", encoding="utf-8"
     )
@@ -356,7 +321,6 @@ def main():
         encoding="utf-8",
     )
     write_verilog(out / "cells.v", catalog)
-    write_symbols(out / "symbols.rnl", catalog)
     write_data(out / "data.lyk", catalog)
     (out / "main.lyk").write_text(
         'from __future__ import laylark_0_2\nload("cells.lyk", "stdcell", "LogicTech")\n@entry(tech=LogicTech, dbu=LogicTech.dbu, grid=LogicTech.grid)\ndef main():\n'
@@ -378,24 +342,6 @@ def main():
         + "\n",
         encoding="utf-8",
     )
-    example = [
-        "* Portable cell symbol smoke test",
-        '* @RNL(type="header") { @VERSION("0.4"); @USE-PACKAGE(name="logic-ihp-sg13g2", version="1.0", path="symbols.rnl"); }',
-    ]
-    for i, (name, cell) in enumerate(catalog["cells"].items()):
-        example.append(
-            f"X{i} " + " ".join(f"{port}{i}" for port in cell["ports"]) + f" {name}"
-        )
-    example += [
-        "* @RNL {",
-        *[
-            f"*   #X{i} @PLACE({32 * (i % 5)}, {-24 * (i // 5)});"
-            for i in range(len(catalog["cells"]))
-        ],
-        "* }",
-        ".end",
-    ]
-    (out / "example.sp").write_text("\n".join(example) + "\n", encoding="utf-8")
     sources = {
         "schema": "plain-analog-stdcells-sources/1",
         "repo": "https://github.com/IHP-GmbH/IHP-Open-PDK",

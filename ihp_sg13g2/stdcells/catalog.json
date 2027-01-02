@@ -71,7 +71,15 @@
           1.44,
           0.22
         ]
-      ]
+      ],
+      "resolved_symbol": "INVERTER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "INV_X2": {
       "master": "sg13g2_inv_2",
@@ -141,7 +149,15 @@
           1.92,
           0.22
         ]
-      ]
+      ],
+      "resolved_symbol": "INVERTER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "INV_X4": {
       "master": "sg13g2_inv_4",
@@ -211,7 +227,15 @@
           2.88,
           0.22
         ]
-      ]
+      ],
+      "resolved_symbol": "INVERTER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "BUF_X1": {
       "master": "sg13g2_buf_1",
@@ -281,7 +305,15 @@
           1.92,
           0.22
         ]
-      ]
+      ],
+      "resolved_symbol": "BUFFER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "BUF_X2": {
       "master": "sg13g2_buf_2",
@@ -351,7 +383,15 @@
           2.4,
           0.22
         ]
-      ]
+      ],
+      "resolved_symbol": "BUFFER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "NAND2": {
       "master": "sg13g2_nand2_1",
@@ -434,7 +474,16 @@
           1.92,
           0.22
         ]
-      ]
+      ],
+      "resolved_symbol": "NAND_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "NAND3": {
       "master": "sg13g2_nand3_1",
@@ -530,7 +579,17 @@
           2.4,
           0.22
         ]
-      ]
+      ],
+      "resolved_symbol": "NAND_3INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "c",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "NOR2": {
       "master": "sg13g2_nor2_1",
@@ -613,7 +672,16 @@
           1.92,
           0.22
         ]
-      ]
+      ],
+      "resolved_symbol": "NOR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "NOR3": {
       "master": "sg13g2_nor3_1",
@@ -709,7 +777,17 @@
           2.4,
           0.22
         ]
-      ]
+      ],
+      "resolved_symbol": "NOR_3INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "c",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "AND2": {
       "master": "sg13g2_and2_1",
@@ -792,7 +870,16 @@
           2.4,
           0.22
         ]
-      ]
+      ],
+      "resolved_symbol": "AND_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "OR2": {
       "master": "sg13g2_or2_1",
@@ -875,7 +962,16 @@
           2.4,
           0.22
         ]
-      ]
+      ],
+      "resolved_symbol": "OR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "XOR2": {
       "master": "sg13g2_xor2_1",
@@ -958,7 +1054,16 @@
           3.84,
           0.22
         ]
-      ]
+      ],
+      "resolved_symbol": "XOR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "XNOR2": {
       "master": "sg13g2_xnor2_1",
@@ -1041,7 +1146,16 @@
           3.84,
           0.22
         ]
-      ]
+      ],
+      "resolved_symbol": "XNOR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "MUX2": {
       "master": "sg13g2_mux2_1",
@@ -1137,7 +1251,17 @@
           4.8,
           0.22
         ]
-      ]
+      ],
+      "resolved_symbol": "MUX_2TO1_SUPPLY",
+      "symbol_terminals": [
+        "i0",
+        "i1",
+        "s",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "DFF": {
       "master": "sg13g2_dfrbp_1",
@@ -1229,7 +1353,16 @@
         "gds": "gds/DFF_no_reset.gds",
         "master": "sg13g2_dff_reset_high",
         "cdl": "cdl/DFF_no_reset.cdl"
-      }
+      },
+      "resolved_symbol": "D_FLIP_FLOP_Q_ONLY_SUPPLY",
+      "symbol_terminals": [
+        "d",
+        "ck",
+        "q",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "DFFR": {
       "master": "sg13g2_dfrbpq_1",
@@ -1325,7 +1458,17 @@
           12.96,
           0.22
         ]
-      ]
+      ],
+      "resolved_symbol": "D_FLIP_FLOP_Q_ONLY_RESET_N_SUPPLY",
+      "symbol_terminals": [
+        "d",
+        "ck",
+        "rst_n",
+        "q",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "DLATCH": {
       "master": "sg13g2_dlhq_1",
@@ -1408,7 +1551,16 @@
           8.16,
           0.22
         ]
-      ]
+      ],
+      "resolved_symbol": "D_LATCH_Q_ONLY_SUPPLY",
+      "symbol_terminals": [
+        "d",
+        "en",
+        "q",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "TIEHI": {
       "master": "sg13g2_tiehi",
@@ -1464,7 +1616,14 @@
           1.92,
           0.22
         ]
-      ]
+      ],
+      "resolved_symbol": "TIE_HIGH_SUPPLY",
+      "symbol_terminals": [
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "TIELO": {
       "master": "sg13g2_tielo",
@@ -1520,7 +1679,14 @@
           1.92,
           0.22
         ]
-      ]
+      ],
+      "resolved_symbol": "TIE_LOW_SUPPLY",
+      "symbol_terminals": [
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "TAP": {
       "master": "sg13g2_fill_1",
@@ -1562,7 +1728,13 @@
           0.48,
           0.22
         ]
-      ]
+      ],
+      "resolved_symbol": "TAP",
+      "symbol_terminals": [
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-ihp-sg13g2"
     },
     "FILL": {
       "master": "sg13g2_fill_2",
@@ -1604,7 +1776,13 @@
           0.96,
           0.22
         ]
-      ]
+      ],
+      "resolved_symbol": "FILL",
+      "symbol_terminals": [
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-ihp-sg13g2"
     }
   }
 }

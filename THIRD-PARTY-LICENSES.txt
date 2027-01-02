@@ -61,3 +61,9 @@ IHP SG13G2 Open PDK (ihp_sg13g2/)
    Upstream https://github.com/IHP-GmbH/IHP-Open-PDK
    Apache License 2.0. See ihp_sg13g2/LICENSE and ihp_sg13g2/ORIGIN.md
    for the pinned source, OpenROAD technology LEF and adaptation details.
+
+RNL 0.4 standard library data in rnl-compat/0.4 (CC0-1.0).
+Copyright 2026 many-question. See rnl-compat/CC0-1.0.txt.
+Upstream: https://github.com/rich-netlist/rnl
+Revision: 607632724eb92a000b1c55958ce9b20e88e5fb2e
+Three unmodified standard modules for compatibility with older runtimes.

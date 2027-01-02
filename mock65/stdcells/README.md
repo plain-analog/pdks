@@ -21,6 +21,13 @@ keep the portable port order including VDD and VSS. DFF and DFFR sample
 on a rising CLK. RESET_B asynchronously clears DFFR when low. DLATCH
 is transparent while GATE is high. MUX2 selects B for S=1.
 
+The catalog lists the drawing in `resolved_symbol` and its source in
+`symbol_package`. Each `symbol_terminals` entry maps the corresponding
+`ports` entry to a drawing pin. The 19 logic functions use
+`rnl-std-logic` 0.4 with explicit supplies. Labels include the cell name
+so that drive variants such as INV_X1 and INV_X4 remain distinct.
+TAP and FILL keep local symbols.
+
 ## Compact rows and timing
 
 Load `native` from [native/cells.lyk](native/cells.lyk) as in
@@ -40,12 +47,22 @@ no SF or FS timing tables. These tables characterize the tapless masters
 in the upstream flow. They do not include extra tap, load or routing
 parasitics introduced by the portable wrapper or guarantee ngspice timing.
 
-Run in this directory with fresh output directories.
+The native package uses the same standard library for 52 masters.
+The 30 local symbols cover physical cells and functions without an
+exact match, including clock gates, compound gates, adders and cells
+with additional controls or different active levels.
+
+Run the example from this directory. The path below points to the
+repository's compatibility copy of the RNL 0.4 standard library.
+Standalone packs omit that copy. Use the equivalent standard library
+directory or omit `--path` if your RNL already has these symbols.
+
+Use fresh output directories for the layout checks.
 
 ~~~sh
 python test_logic.py
-rnl check example.sp
-rnl check native/example.sp
+rnl check example.sp --path ../../rnl-compat/0.4
+rnl check native/example.sp --path ../../rnl-compat/0.4
 laylark build --config eval-config.json --out-dir ../../portable-out --check --check-level full --fail-on violation,unchecked
 laylark build --config native/eval-config.json --out-dir ../../native-out --check --check-level full --fail-on violation,unchecked
 pa-verify drc --pdk .. --gds gds/INV_X1.gds --top INV_X1 --json

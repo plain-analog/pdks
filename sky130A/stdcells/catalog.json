@@ -129,7 +129,15 @@
           1.38,
           2.96
         ]
-      ]
+      ],
+      "resolved_symbol": "INVERTER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "INV_X2": {
       "master": "sky130_fd_sc_hd__inv_2",
@@ -275,7 +283,15 @@
           1.38,
           2.96
         ]
-      ]
+      ],
+      "resolved_symbol": "INVERTER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "INV_X4": {
       "master": "sky130_fd_sc_hd__inv_4",
@@ -484,7 +500,15 @@
           2.3,
           2.96
         ]
-      ]
+      ],
+      "resolved_symbol": "INVERTER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "BUF_X1": {
       "master": "sky130_fd_sc_hd__buf_1",
@@ -612,7 +636,15 @@
           1.38,
           2.96
         ]
-      ]
+      ],
+      "resolved_symbol": "BUFFER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "BUF_X2": {
       "master": "sky130_fd_sc_hd__buf_2",
@@ -758,7 +790,15 @@
           1.84,
           2.96
         ]
-      ]
+      ],
+      "resolved_symbol": "BUFFER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "NAND2": {
       "master": "sky130_fd_sc_hd__nand2_1",
@@ -908,7 +948,16 @@
           1.38,
           2.96
         ]
-      ]
+      ],
+      "resolved_symbol": "NAND_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "NAND3": {
       "master": "sky130_fd_sc_hd__nand3_1",
@@ -1098,7 +1147,17 @@
           1.84,
           2.96
         ]
-      ]
+      ],
+      "resolved_symbol": "NAND_3INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "c",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "NOR2": {
       "master": "sky130_fd_sc_hd__nor2_1",
@@ -1257,7 +1316,16 @@
           1.38,
           2.96
         ]
-      ]
+      ],
+      "resolved_symbol": "NOR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "NOR3": {
       "master": "sky130_fd_sc_hd__nor3_1",
@@ -1474,7 +1542,17 @@
           1.84,
           2.96
         ]
-      ]
+      ],
+      "resolved_symbol": "NOR_3INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "c",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "AND2": {
       "master": "sky130_fd_sc_hd__and2_1",
@@ -1633,7 +1711,16 @@
           2.3,
           2.96
         ]
-      ]
+      ],
+      "resolved_symbol": "AND_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "OR2": {
       "master": "sky130_fd_sc_hd__or2_1",
@@ -1783,7 +1870,16 @@
           2.3,
           2.96
         ]
-      ]
+      ],
+      "resolved_symbol": "OR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "XOR2": {
       "master": "sky130_fd_sc_hd__xor2_1",
@@ -1987,7 +2083,16 @@
           3.22,
           2.96
         ]
-      ]
+      ],
+      "resolved_symbol": "XOR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "XNOR2": {
       "master": "sky130_fd_sc_hd__xnor2_1",
@@ -2200,7 +2305,16 @@
           3.22,
           2.96
         ]
-      ]
+      ],
+      "resolved_symbol": "XNOR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "MUX2": {
       "master": "sky130_fd_sc_hd__mux2_1",
@@ -2426,7 +2540,17 @@
           4.14,
           2.96
         ]
-      ]
+      ],
+      "resolved_symbol": "MUX_2TO1_SUPPLY",
+      "symbol_terminals": [
+        "i0",
+        "i1",
+        "s",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "DFF": {
       "master": "sky130_fd_sc_hd__dfxtp_1",
@@ -2675,7 +2799,16 @@
           7.36,
           2.96
         ]
-      ]
+      ],
+      "resolved_symbol": "D_FLIP_FLOP_Q_ONLY_SUPPLY",
+      "symbol_terminals": [
+        "d",
+        "ck",
+        "q",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "DFFR": {
       "master": "sky130_fd_sc_hd__dfrtp_1",
@@ -3000,7 +3133,17 @@
           9.2,
           2.96
         ]
-      ]
+      ],
+      "resolved_symbol": "D_FLIP_FLOP_Q_ONLY_RESET_N_SUPPLY",
+      "symbol_terminals": [
+        "d",
+        "ck",
+        "rst_n",
+        "q",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "DLATCH": {
       "master": "sky130_fd_sc_hd__dlxtp_1",
@@ -3195,7 +3338,16 @@
           5.52,
           2.96
         ]
-      ]
+      ],
+      "resolved_symbol": "D_LATCH_Q_ONLY_SUPPLY",
+      "symbol_terminals": [
+        "d",
+        "en",
+        "q",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "TIEHI": {
       "master": "sky130_fd_sc_hd__conb_1",
@@ -3293,7 +3445,14 @@
           1.38,
           2.96
         ]
-      ]
+      ],
+      "resolved_symbol": "TIE_HIGH_SUPPLY",
+      "symbol_terminals": [
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "TIELO": {
       "master": "sky130_fd_sc_hd__conb_1",
@@ -3391,7 +3550,14 @@
           1.38,
           2.96
         ]
-      ]
+      ],
+      "resolved_symbol": "TIE_LOW_SUPPLY",
+      "symbol_terminals": [
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "TAP": {
       "master": "sky130_fd_sc_hd__tapvpwrvgnd_1",
@@ -3469,7 +3635,13 @@
           0.46,
           2.96
         ]
-      ]
+      ],
+      "resolved_symbol": "TAP",
+      "symbol_terminals": [
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-sky130a"
     },
     "FILL": {
       "master": "sky130_fd_sc_hd__fill_1",
@@ -3533,7 +3705,13 @@
           0.46,
           2.96
         ]
-      ]
+      ],
+      "resolved_symbol": "FILL",
+      "symbol_terminals": [
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-sky130a"
     }
   }
 }

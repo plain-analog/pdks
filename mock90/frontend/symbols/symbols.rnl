@@ -9,116 +9,16 @@
   @DEVICE(name="*", model="pch_hvt", terminals=["D", "G", "S", "B"], type="pmos");
   @DEVICE(name="*", model="rpoly", terminals=["A", "B"], type="resistor");
   @DEVICE(name="*", model="mom", terminals=["A", "B"], type="capacitor");
+  @USE-PACKAGE(name="rnl-std-basic", version="0.4");
+  @USE-PACKAGE(name="rnl-std-semiconductors", version="0.4");
 }
 @RNL {
-  $MOCK90_nch = @DEFINE-SYMBOL {
-    %D = (2, 3) @PIN(terminal="D", direction="up");
-    %G = (-2, 0) @PIN(terminal="G", direction="left");
-    %S = (2, -3) @PIN(terminal="S", direction="down");
-    %B = (2, 0) @PIN(terminal="B", direction="right");
-    @LINE {(0.75, 2.25) (0.75, -2.25)};
-    @LINE {(-2, 0) (0.25, 0)};
-    @LINE {(0.25, 1.5) (0.25, -1.5)};
-    @LINE {(2, 3) (2, 1.75) (0.75, 1.75)};
-    @LINE {(2, -3) (2, -1.75) (0.75, -1.75)};
-    @LINE {(0.75, 0) (2, 0)};
-    @LINE {(1.5, -1.5) (2, -1.75) (1.5, -2) (1.5, -1.5)};
-    ? @TEXT("${name}", key="name", halign="middle") => @PLACE(0, 4.2);
-  };
-  # @SELECT-INSTANCE(model="nch", recursive=true) => @SET-SYMBOL $MOCK90_nch;
-  $MOCK90_pch = @DEFINE-SYMBOL {
-    %S = (2, 3) @PIN(terminal="S", direction="up");
-    %G = (-2, 0) @PIN(terminal="G", direction="left");
-    %D = (2, -3) @PIN(terminal="D", direction="down");
-    %B = (2, 0) @PIN(terminal="B", direction="right");
-    @LINE {(0.75, 2.25) (0.75, -2.25)};
-    @LINE {(-2, 0) (-0.25, 0)};
-    (0, 0) @CIRCLE(radius=0.25);
-    @LINE {(0.25, 1.5) (0.25, -1.5)};
-    @LINE {(2, 3) (2, 1.75) (0.75, 1.75)};
-    @LINE {(2, -3) (2, -1.75) (0.75, -1.75)};
-    @LINE {(0.75, 0) (2, 0)};
-    @LINE {(1.25, 1.5) (0.75, 1.75) (1.25, 2) (1.25, 1.5)};
-    ? @TEXT("${name}", key="name", halign="middle") => @PLACE(0, 4.2);
-  };
-  # @SELECT-INSTANCE(model="pch", recursive=true) => @SET-SYMBOL $MOCK90_pch;
-  $MOCK90_nch_lvt = @DEFINE-SYMBOL {
-    %D = (2, 3) @PIN(terminal="D", direction="up");
-    %G = (-2, 0) @PIN(terminal="G", direction="left");
-    %S = (2, -3) @PIN(terminal="S", direction="down");
-    %B = (2, 0) @PIN(terminal="B", direction="right");
-    @LINE {(0.75, 2.25) (0.75, -2.25)};
-    @LINE {(-2, 0) (0.25, 0)};
-    @LINE {(0.25, 1.5) (0.25, -1.5)};
-    @LINE {(2, 3) (2, 1.75) (0.75, 1.75)};
-    @LINE {(2, -3) (2, -1.75) (0.75, -1.75)};
-    @LINE {(0.75, 0) (2, 0)};
-    @LINE {(1.5, -1.5) (2, -1.75) (1.5, -2) (1.5, -1.5)};
-    ? @TEXT("${name}", key="name", halign="middle") => @PLACE(0, 4.2);
-  };
-  # @SELECT-INSTANCE(model="nch_lvt", recursive=true) => @SET-SYMBOL $MOCK90_nch_lvt;
-  $MOCK90_pch_lvt = @DEFINE-SYMBOL {
-    %S = (2, 3) @PIN(terminal="S", direction="up");
-    %G = (-2, 0) @PIN(terminal="G", direction="left");
-    %D = (2, -3) @PIN(terminal="D", direction="down");
-    %B = (2, 0) @PIN(terminal="B", direction="right");
-    @LINE {(0.75, 2.25) (0.75, -2.25)};
-    @LINE {(-2, 0) (-0.25, 0)};
-    (0, 0) @CIRCLE(radius=0.25);
-    @LINE {(0.25, 1.5) (0.25, -1.5)};
-    @LINE {(2, 3) (2, 1.75) (0.75, 1.75)};
-    @LINE {(2, -3) (2, -1.75) (0.75, -1.75)};
-    @LINE {(0.75, 0) (2, 0)};
-    @LINE {(1.25, 1.5) (0.75, 1.75) (1.25, 2) (1.25, 1.5)};
-    ? @TEXT("${name}", key="name", halign="middle") => @PLACE(0, 4.2);
-  };
-  # @SELECT-INSTANCE(model="pch_lvt", recursive=true) => @SET-SYMBOL $MOCK90_pch_lvt;
-  $MOCK90_nch_hvt = @DEFINE-SYMBOL {
-    %D = (2, 3) @PIN(terminal="D", direction="up");
-    %G = (-2, 0) @PIN(terminal="G", direction="left");
-    %S = (2, -3) @PIN(terminal="S", direction="down");
-    %B = (2, 0) @PIN(terminal="B", direction="right");
-    @LINE {(0.75, 2.25) (0.75, -2.25)};
-    @LINE {(-2, 0) (0.25, 0)};
-    @LINE {(0.25, 1.5) (0.25, -1.5)};
-    @LINE {(2, 3) (2, 1.75) (0.75, 1.75)};
-    @LINE {(2, -3) (2, -1.75) (0.75, -1.75)};
-    @LINE {(0.75, 0) (2, 0)};
-    @LINE {(1.5, -1.5) (2, -1.75) (1.5, -2) (1.5, -1.5)};
-    ? @TEXT("${name}", key="name", halign="middle") => @PLACE(0, 4.2);
-  };
-  # @SELECT-INSTANCE(model="nch_hvt", recursive=true) => @SET-SYMBOL $MOCK90_nch_hvt;
-  $MOCK90_pch_hvt = @DEFINE-SYMBOL {
-    %S = (2, 3) @PIN(terminal="S", direction="up");
-    %G = (-2, 0) @PIN(terminal="G", direction="left");
-    %D = (2, -3) @PIN(terminal="D", direction="down");
-    %B = (2, 0) @PIN(terminal="B", direction="right");
-    @LINE {(0.75, 2.25) (0.75, -2.25)};
-    @LINE {(-2, 0) (-0.25, 0)};
-    (0, 0) @CIRCLE(radius=0.25);
-    @LINE {(0.25, 1.5) (0.25, -1.5)};
-    @LINE {(2, 3) (2, 1.75) (0.75, 1.75)};
-    @LINE {(2, -3) (2, -1.75) (0.75, -1.75)};
-    @LINE {(0.75, 0) (2, 0)};
-    @LINE {(1.25, 1.5) (0.75, 1.75) (1.25, 2) (1.25, 1.5)};
-    ? @TEXT("${name}", key="name", halign="middle") => @PLACE(0, 4.2);
-  };
-  # @SELECT-INSTANCE(model="pch_hvt", recursive=true) => @SET-SYMBOL $MOCK90_pch_hvt;
-  $MOCK90_rpoly = @DEFINE-SYMBOL {
-    %A = (0, 3) @PIN(terminal="A", direction="up");
-    %B = (0, -3) @PIN(terminal="B", direction="down");
-    @LINE {(0, 3) (0, 2) (-0.75, 1.5) (0.75, 0.75) (-0.75, 0) (0.75, -0.75) (-0.75, -1.5) (0, -2) (0, -3)};
-    ? @TEXT("${name}", key="name", halign="middle") => @PLACE(2.5, 0);
-  };
-  # @SELECT-INSTANCE(model="rpoly", recursive=true) => @SET-SYMBOL $MOCK90_rpoly;
-  $MOCK90_mom = @DEFINE-SYMBOL {
-    %A = (0, 3) @PIN(terminal="A", direction="up");
-    %B = (0, -3) @PIN(terminal="B", direction="down");
-    @LINE {(0, 3) (0, 0.4)};
-    @LINE {(0, -0.4) (0, -3)};
-    @LINE {(-1.25, 0.4) (1.25, 0.4)};
-    @LINE {(-1.25, -0.4) (1.25, -0.4)};
-    ? @TEXT("${name}", key="name", halign="middle") => @PLACE(2.5, 0);
-  };
-  # @SELECT-INSTANCE(model="mom", recursive=true) => @SET-SYMBOL $MOCK90_mom;
+  # @SELECT-INSTANCE(model="nch", recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s", "b"]) $NMOS_4TERM => @TEXT("${model}", key="model", size=0.85);
+  # @SELECT-INSTANCE(model="pch", recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s", "b"]) $PMOS_4TERM => @TEXT("${model}", key="model", size=0.85);
+  # @SELECT-INSTANCE(model="nch_lvt", recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s", "b"]) $NMOS_4TERM => @TEXT("${model}", key="model", size=0.85);
+  # @SELECT-INSTANCE(model="pch_lvt", recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s", "b"]) $PMOS_4TERM => @TEXT("${model}", key="model", size=0.85);
+  # @SELECT-INSTANCE(model="nch_hvt", recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s", "b"]) $NMOS_4TERM => @TEXT("${model}", key="model", size=0.85);
+  # @SELECT-INSTANCE(model="pch_hvt", recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s", "b"]) $PMOS_4TERM => @TEXT("${model}", key="model", size=0.85);
+  # @SELECT-INSTANCE(model="rpoly", recursive=true) => @SET-SYMBOL(terminals=["p", "n"]) $RESISTOR;
+  # @SELECT-INSTANCE(model="mom", recursive=true) => @SET-SYMBOL(terminals=["p", "n"]) $CAPACITOR;
 }

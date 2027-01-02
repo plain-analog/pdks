@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 
 import pdk
 from scripts.stub_tech import Interface
+from scripts.rnl_support import rnl_args
 
 
 def run(*args, cwd=ROOT):
@@ -94,7 +95,7 @@ class StubTests(unittest.TestCase):
         self.assertFalse(old.pairs & new.pairs)
         check = run(sys.executable, "-B", ROOT/"pdk.py", "check", dst, "--tools", "--hashes", "--json")
         self.assertTrue(json.loads(check)["ok"])
-        run("rnl", "check", dst/"frontend/symbols/symbols.rnl", "--offline")
+        run("rnl", "check", dst/"frontend/symbols/symbols.rnl", "--offline", *rnl_args())
         draft = fixture(group, new)
         common = ["toa", "--offline", "--no-workspace", "--json"]
         report = run(*common, "verify", "--types", "--rnl-path", dst/"frontend/symbols",

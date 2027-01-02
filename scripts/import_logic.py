@@ -119,7 +119,6 @@ def import_archive(node, file):
     if wanted:
         raise ValueError(sorted(wanted))
     write(dst/"sources.json",json.dumps(dict(repo=source,revision=revision,files=trace),indent=2))
-    package = symbols(dst,node)
     cells, macros, definitions, wrappers = {},{}, {}, []
     layers = set()
     for part, master in masters.items():
@@ -145,6 +144,7 @@ def import_archive(node, file):
                            native_ports=order,actual=actual,width_um=size[0],height_um=size[1],
                            gds=source_file,lef="lef/"+master+".lef",cdl="cdl/"+master+".cdl",access=pads)
         macros[part] = [master,*size,pads]
+    package = symbols(dst, node, portable=cells)
     write(dst/"catalog.json",json.dumps(dict(schema="plain-analog-stdcells/1",pdk_id=node,
               package=package,cells=cells),indent=2))
     native_units = "micrometres with open_pdks scale=1u" if node == "sky130A" else "explicit um suffix"

@@ -11,7 +11,7 @@
   - `gf180mcu_fd_pr` commit: `ad8d90a375cc3d2d55e3d7b78f42e96964654e75`
   - `gf180mcu_fd_pv` commit: `0df548b2ba5a255b6a914b107d89bd7ed1063a39`
 - **RNL 0.4 Symbol Library** (`frontend/symbols/`):
-  - Converted from `open_pdks` / `gf180mcu_fd_pr` Xschem device symbols (`73` cells,
+  - Terminal order and local exceptions converted from `open_pdks` / `gf180mcu_fd_pr` Xschem device symbols (`73` cells,
     `213` logical pins), preserving visible port names and ordering.
 - **Laylark 0.2 Process Generators & Evaluation Suites** (`backend/laylark/`):
   - Derived from Laylark 0.2 open-PDK GF180MCU reference generators adapted to the

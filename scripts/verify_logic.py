@@ -2,6 +2,7 @@
 import argparse
 import concurrent.futures
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -9,7 +10,8 @@ import tempfile
 
 import klayout.db as db
 
-from logic import FUNCTIONS, ports
+from logic import FUNCTIONS, LOGIC_PACKAGE, ports
+from rnl_support import rnl_args
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -45,18 +47,51 @@ def check_pv(task):
     return name
 
 
+def verify_symbols(folder, catalog):
+    """Check each example instance, including cells that share the same drawing."""
+    def rnl(*args):
+        return call([os.environ.get("RNL_CLI", "rnl"), *args, *rnl_args()], folder)
+
+    for src in ("symbols.rnl", "example.sp"):
+        if b"0 errors, 0 violations, 0 warnings" not in rnl("check", src):
+            raise ValueError(src)
+    level = json.loads(rnl("dump", "example.sp"))["levels"][0]
+    drawn = {item["id"]: level["symbols"][item["symbol"]]
+             for item in level["items"] if item["kind"] == "instance"}
+    host = json.loads(rnl("snapshot", "example.sp", "--parts", "host"))["levels"][0]["host"]
+    standard = json.loads(rnl("catalog", "--package", LOGIC_PACKAGE))["symbols"]
+    coordinates = {s["symbol"]: {p["terminal"]: p["at"] for p in s["pins"]} for s in standard}
+    cells = catalog["cells"]
+    if len(drawn) != len(cells) or {i["master"] for i in host["instances"]} != set(cells):
+        raise ValueError("example does not cover the catalog")
+    for instance in host["instances"]:
+        name = instance["master"]
+        cell = cells[name]
+        symbol = drawn[instance["id"]]
+        if symbol["name"] != "$" + cell["resolved_symbol"]:
+            raise ValueError(f"{name}: unexpected symbol {symbol['name']}")
+        order = [term["name"] for term in instance["terminals"]]
+        if order != cell["ports"]:
+            raise ValueError(f"{name}: unexpected terminal order {order}")
+        # Remapped pins are numbered by SPICE node, local block pins keep their names.
+        pins = {term: p["pos"] for p in symbol["pins"] for term in p["terminals"]}
+        roles = cell["symbol_terminals"]
+        if cell["symbol_package"] == LOGIC_PACKAGE:
+            expected = coordinates[symbol["name"]]
+            if set(roles) != set(expected) or pins != {str(i): expected[k] for i, k in enumerate(roles, 1)}:
+                raise ValueError(f"{name}: standard pin mapping mismatch")
+        elif cell["symbol_package"] != catalog["package"] or roles != order or set(pins) != set(order):
+            raise ValueError(f"{name}: local pin mapping mismatch")
+
+
 def verify(pack, options):
     path = ROOT/pack
     folder = path/"stdcells"
-    table = json.loads((folder/"catalog.json").read_bytes())["cells"]
+    catalog = json.loads((folder/"catalog.json").read_bytes())
+    table = catalog["cells"]
     if set(table)!=set(FUNCTIONS):
         raise ValueError("incomplete standard cell set")
-    for src in ("symbols.rnl","example.sp"):
-        if b"0 errors, 0 violations, 0 warnings" not in call(["rnl","check",src],folder):
-            raise ValueError(src)
-    level = json.loads(call(["rnl","dump","example.sp"],folder))["levels"][0]
-    if {s["name"] for s in level["symbols"]} != {"$"+name for name in table}:
-        raise ValueError("missing symbol")
+    verify_symbols(folder, catalog)
     with tempfile.TemporaryDirectory() as td:
         out = Path(td)/"out"
         flags = ["--check-level","full","--fail-on","violation,unchecked"]

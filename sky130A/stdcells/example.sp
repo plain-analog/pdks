@@ -1,4 +1,4 @@
-* Logic package smoke drawing
+* Standard-cell symbol gallery in catalog order
 * @RNL(type="header") { @VERSION("0.4"); @USE-PACKAGE(name="logic-sky130a", version="1.0", path="symbols.rnl"); }
 X0 A0 Y0 VDD0 VSS0 INV_X1
 X1 A1 Y1 VDD1 VSS1 INV_X2
@@ -22,26 +22,31 @@ X18 Y18 VDD18 VSS18 TIELO
 X19 VDD19 VSS19 TAP
 X20 VDD20 VSS20 FILL
 * @RNL {
+*   {#X0 #X1 #X2 #X3 #X4} @GROUP;
 *   #X0 @PLACE(0, 0);
-*   #X1 @PLACE(32, 0);
-*   #X2 @PLACE(64, 0);
-*   #X3 @PLACE(96, 0);
-*   #X4 @PLACE(128, 0);
-*   #X5 @PLACE(0, -24);
-*   #X6 @PLACE(32, -24);
-*   #X7 @PLACE(64, -24);
-*   #X8 @PLACE(96, -24);
-*   #X9 @PLACE(128, -24);
-*   #X10 @PLACE(0, -48);
-*   #X11 @PLACE(32, -48);
-*   #X12 @PLACE(64, -48);
-*   #X13 @PLACE(96, -48);
-*   #X14 @PLACE(128, -48);
-*   #X15 @PLACE(0, -72);
-*   #X16 @PLACE(32, -72);
-*   #X17 @PLACE(64, -72);
-*   #X18 @PLACE(96, -72);
-*   #X19 @PLACE(128, -72);
-*   #X20 @PLACE(0, -96);
+*   #X1 @PLACE(16, 0);
+*   #X2 @PLACE(32, 0);
+*   #X3 @PLACE(48, 0);
+*   #X4 @PLACE(64, 0);
+*   {#X5 #X6 #X7 #X8} @GROUP;
+*   #X5 @PLACE(0, -12);
+*   #X6 @PLACE(16, -12);
+*   #X7 @PLACE(32, -12);
+*   #X8 @PLACE(48, -12);
+*   {#X9 #X10 #X11 #X12} @GROUP;
+*   #X9 @PLACE(0, -24);
+*   #X10 @PLACE(16, -24);
+*   #X11 @PLACE(32, -24);
+*   #X12 @PLACE(48, -24);
+*   {#X13 #X14 #X15 #X16} @GROUP;
+*   #X13 @PLACE(0, -36);
+*   #X14 @PLACE(16, -36);
+*   #X15 @PLACE(32, -36);
+*   #X16 @PLACE(48, -36);
+*   {#X17 #X18 #X19 #X20} @GROUP;
+*   #X17 @PLACE(0, -48);
+*   #X18 @PLACE(16, -48);
+*   #X19 @PLACE(32, -48);
+*   #X20 @PLACE(48, -48);
 * }
 .end

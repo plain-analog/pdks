@@ -10,7 +10,7 @@ import tempfile
 import klayout.db as db
 
 from openpdk_inputs import LOCK, install_std, models
-from verify_logic import ROOT, call, masks
+from verify_logic import ROOT, call, masks, verify_symbols
 
 
 def read(path):
@@ -55,10 +55,7 @@ def verify(pack):
     library = read(native/"catalog.json")
     cells = library["cells"]
     assert len(cells) == 82
-    for name in ("symbols.rnl", "example.sp"):
-        assert b"0 errors, 0 violations, 0 warnings" in call(["rnl", "check", name], native)
-    level = json.loads(call(["rnl", "dump", "example.sp"], native))["levels"][0]
-    assert {s["name"] for s in level["symbols"]} == {"$"+n for n in cells}
+    verify_symbols(native, library)
     runner = runpy.run_path(str(pack/"verification/run_klayout.py"))
     check_row(pack, runner)
     reference = db.Layout()

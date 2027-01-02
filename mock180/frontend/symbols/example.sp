@@ -15,9 +15,9 @@ C8 a7 b7 mom w=1u l=1u
 *   #M4 @PLACE(42, 0);
 *   #M5 @PLACE(0, -14);
 *   #M6 @PLACE(14, -14);
-*   #R7 @SET-SYMBOL(terminals=["A", "B"]) $MOCK180_rpoly;
+*   #R7 @SET-SYMBOL $RESISTOR;
 *   #R7 @PLACE(28, -14);
-*   #C8 @SET-SYMBOL(terminals=["A", "B"]) $MOCK180_mom;
+*   #C8 @SET-SYMBOL $CAPACITOR;
 *   #C8 @PLACE(42, -14);
 * }
 .end

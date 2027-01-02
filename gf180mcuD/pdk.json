@@ -60,7 +60,7 @@
     },
     "symbols": {
       "status": "ready",
-      "tool": "RNL 0.4 / Core 0.7.0",
+      "tool": "RNL 0.4",
       "entries": [
         "frontend/symbols/symbols.rnl",
         "frontend/symbols/catalog.json",
@@ -68,7 +68,7 @@
         "frontend/symbols/checks.json",
         "frontend/symbols/README.md"
       ],
-      "notes": "73 device symbols (213 logical pins) converted from open_pdks Xschem symbols with visible port ordering preserved."
+      "notes": "73 device interfaces with 213 logical pins. RNL 0.4 standard drawings and local exceptions preserve upstream terminal order."
     },
     "layout": {
       "status": "ready",

@@ -1,6 +1,7 @@
 @RNL(type="header") {
   @VERSION("0.4");
   @PACKAGE(name="logic-mock130-bwp12t", version="1.0");
+  @USE-PACKAGE(name="rnl-std-logic", version="0.4");
   @DEVICE(name="*", model="FILL1", terminals=["VDD", "VSS"]);
   @DEVICE(name="*", model="FILL2", terminals=["VDD", "VSS"]);
   @DEVICE(name="*", model="FILL4", terminals=["VDD", "VSS"]);
@@ -157,210 +158,38 @@
     ? @TEXT("TAPCELL", key="function", halign="middle") => @PLACE(0, 0);
   };
   # @SELECT-INSTANCE(model="TAPCELL", recursive=true) => @SET-SYMBOL $TAPCELL;
-  $TIEH = @DEFINE-SYMBOL {
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("TIEH", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="TIEH", recursive=true) => @SET-SYMBOL $TIEH;
-  $TIEL = @DEFINE-SYMBOL {
-    %ZN = (6, 0) @PIN(terminal="ZN", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("TIEL", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="TIEL", recursive=true) => @SET-SYMBOL $TIEL;
-  $INVD1 = @DEFINE-SYMBOL {
-    %I = (-6, 0) @PIN(terminal="I", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %ZN = (6, 0) @PIN(terminal="ZN", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("INVD1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="INVD1", recursive=true) => @SET-SYMBOL $INVD1;
-  $INVD2 = @DEFINE-SYMBOL {
-    %I = (-6, 0) @PIN(terminal="I", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %ZN = (6, 0) @PIN(terminal="ZN", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("INVD2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="INVD2", recursive=true) => @SET-SYMBOL $INVD2;
-  $INVD4 = @DEFINE-SYMBOL {
-    %I = (-6, 0) @PIN(terminal="I", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %ZN = (6, 0) @PIN(terminal="ZN", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("INVD4", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="INVD4", recursive=true) => @SET-SYMBOL $INVD4;
-  $INVD8 = @DEFINE-SYMBOL {
-    %I = (-6, 0) @PIN(terminal="I", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %ZN = (6, 0) @PIN(terminal="ZN", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("INVD8", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="INVD8", recursive=true) => @SET-SYMBOL $INVD8;
-  $CKND1 = @DEFINE-SYMBOL {
-    %I = (-6, 0) @PIN(terminal="I", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %ZN = (6, 0) @PIN(terminal="ZN", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("CKND1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="CKND1", recursive=true) => @SET-SYMBOL $CKND1;
-  $CKND2 = @DEFINE-SYMBOL {
-    %I = (-6, 0) @PIN(terminal="I", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %ZN = (6, 0) @PIN(terminal="ZN", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("CKND2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="CKND2", recursive=true) => @SET-SYMBOL $CKND2;
-  $CKND4 = @DEFINE-SYMBOL {
-    %I = (-6, 0) @PIN(terminal="I", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %ZN = (6, 0) @PIN(terminal="ZN", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("CKND4", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="CKND4", recursive=true) => @SET-SYMBOL $CKND4;
-  $BUFFD1 = @DEFINE-SYMBOL {
-    %I = (-6, 0) @PIN(terminal="I", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("BUFFD1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="BUFFD1", recursive=true) => @SET-SYMBOL $BUFFD1;
-  $BUFFD2 = @DEFINE-SYMBOL {
-    %I = (-6, 0) @PIN(terminal="I", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("BUFFD2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="BUFFD2", recursive=true) => @SET-SYMBOL $BUFFD2;
-  $BUFFD4 = @DEFINE-SYMBOL {
-    %I = (-6, 0) @PIN(terminal="I", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("BUFFD4", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="BUFFD4", recursive=true) => @SET-SYMBOL $BUFFD4;
-  $BUFFD8 = @DEFINE-SYMBOL {
-    %I = (-6, 0) @PIN(terminal="I", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("BUFFD8", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="BUFFD8", recursive=true) => @SET-SYMBOL $BUFFD8;
-  $CKBD2 = @DEFINE-SYMBOL {
-    %I = (-6, 0) @PIN(terminal="I", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("CKBD2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="CKBD2", recursive=true) => @SET-SYMBOL $CKBD2;
-  $CKBD4 = @DEFINE-SYMBOL {
-    %I = (-6, 0) @PIN(terminal="I", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("CKBD4", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="CKBD4", recursive=true) => @SET-SYMBOL $CKBD4;
-  $CKBD8 = @DEFINE-SYMBOL {
-    %I = (-6, 0) @PIN(terminal="I", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("CKBD8", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="CKBD8", recursive=true) => @SET-SYMBOL $CKBD8;
+  # @SELECT-INSTANCE(model="TIEH", recursive=true) => @SET-SYMBOL(terminals=["y", "vp", "vn"]) $TIE_HIGH_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="end", size=0.9);
+  # @SELECT-INSTANCE(model="TIEL", recursive=true) => @SET-SYMBOL(terminals=["y", "vp", "vn"]) $TIE_LOW_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="end", size=0.9);
+  # @SELECT-INSTANCE(model="INVD1", recursive=true) => @SET-SYMBOL(terminals=["a", "y", "vp", "vn"]) $INVERTER_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="INVD2", recursive=true) => @SET-SYMBOL(terminals=["a", "y", "vp", "vn"]) $INVERTER_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="INVD4", recursive=true) => @SET-SYMBOL(terminals=["a", "y", "vp", "vn"]) $INVERTER_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="INVD8", recursive=true) => @SET-SYMBOL(terminals=["a", "y", "vp", "vn"]) $INVERTER_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="CKND1", recursive=true) => @SET-SYMBOL(terminals=["a", "y", "vp", "vn"]) $INVERTER_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="CKND2", recursive=true) => @SET-SYMBOL(terminals=["a", "y", "vp", "vn"]) $INVERTER_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="CKND4", recursive=true) => @SET-SYMBOL(terminals=["a", "y", "vp", "vn"]) $INVERTER_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="BUFFD1", recursive=true) => @SET-SYMBOL(terminals=["a", "y", "vp", "vn"]) $BUFFER_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="BUFFD2", recursive=true) => @SET-SYMBOL(terminals=["a", "y", "vp", "vn"]) $BUFFER_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="BUFFD4", recursive=true) => @SET-SYMBOL(terminals=["a", "y", "vp", "vn"]) $BUFFER_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="BUFFD8", recursive=true) => @SET-SYMBOL(terminals=["a", "y", "vp", "vn"]) $BUFFER_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="CKBD2", recursive=true) => @SET-SYMBOL(terminals=["a", "y", "vp", "vn"]) $BUFFER_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="CKBD4", recursive=true) => @SET-SYMBOL(terminals=["a", "y", "vp", "vn"]) $BUFFER_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="CKBD8", recursive=true) => @SET-SYMBOL(terminals=["a", "y", "vp", "vn"]) $BUFFER_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
   $CKLNQD1 = @DEFINE-SYMBOL {
     %TE = (-6, 2) @PIN(terminal="TE", direction="left");
     @LINE {(-6, 2) (-4, 2)};
@@ -395,369 +224,52 @@
     ? @TEXT("CKLNQD2", key="function", halign="middle") => @PLACE(0, 0);
   };
   # @SELECT-INSTANCE(model="CKLNQD2", recursive=true) => @SET-SYMBOL $CKLNQD2;
-  $DLY1D1 = @DEFINE-SYMBOL {
-    %I = (-6, 0) @PIN(terminal="I", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("DLY1D1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="DLY1D1", recursive=true) => @SET-SYMBOL $DLY1D1;
-  $DLY2D1 = @DEFINE-SYMBOL {
-    %I = (-6, 0) @PIN(terminal="I", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("DLY2D1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="DLY2D1", recursive=true) => @SET-SYMBOL $DLY2D1;
-  $DLY4D1 = @DEFINE-SYMBOL {
-    %I = (-6, 0) @PIN(terminal="I", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("DLY4D1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="DLY4D1", recursive=true) => @SET-SYMBOL $DLY4D1;
-  $ND2D1 = @DEFINE-SYMBOL {
-    %A1 = (-6, 1) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 1) (-4, 1)};
-    %A2 = (-6, -1) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, -1) (-4, -1)};
-    %ZN = (6, 0) @PIN(terminal="ZN", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("ND2D1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="ND2D1", recursive=true) => @SET-SYMBOL $ND2D1;
-  $ND2D2 = @DEFINE-SYMBOL {
-    %A1 = (-6, 1) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 1) (-4, 1)};
-    %A2 = (-6, -1) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, -1) (-4, -1)};
-    %ZN = (6, 0) @PIN(terminal="ZN", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("ND2D2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="ND2D2", recursive=true) => @SET-SYMBOL $ND2D2;
-  $ND2D4 = @DEFINE-SYMBOL {
-    %A1 = (-6, 1) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 1) (-4, 1)};
-    %A2 = (-6, -1) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, -1) (-4, -1)};
-    %ZN = (6, 0) @PIN(terminal="ZN", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("ND2D4", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="ND2D4", recursive=true) => @SET-SYMBOL $ND2D4;
-  $ND3D1 = @DEFINE-SYMBOL {
-    %A1 = (-6, 2) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 2) (-4, 2)};
-    %A2 = (-6, 0) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %A3 = (-6, -2) @PIN(terminal="A3", direction="left");
-    @LINE {(-6, -2) (-4, -2)};
-    %ZN = (6, 0) @PIN(terminal="ZN", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("ND3D1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="ND3D1", recursive=true) => @SET-SYMBOL $ND3D1;
-  $ND4D1 = @DEFINE-SYMBOL {
-    %A1 = (-6, 3) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 3) (-4, 3)};
-    %A2 = (-6, 1) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, 1) (-4, 1)};
-    %A3 = (-6, -1) @PIN(terminal="A3", direction="left");
-    @LINE {(-6, -1) (-4, -1)};
-    %A4 = (-6, -3) @PIN(terminal="A4", direction="left");
-    @LINE {(-6, -3) (-4, -3)};
-    %ZN = (6, 0) @PIN(terminal="ZN", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 6) (0, 4)};
-    @LINE {(0, -6) (0, -4)};
-    @LINE {(-4, 4) (4, 4) (4, -4) (-4, -4) (-4, 4)};
-    ? @TEXT("ND4D1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="ND4D1", recursive=true) => @SET-SYMBOL $ND4D1;
-  $NR2D1 = @DEFINE-SYMBOL {
-    %A1 = (-6, 1) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 1) (-4, 1)};
-    %A2 = (-6, -1) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, -1) (-4, -1)};
-    %ZN = (6, 0) @PIN(terminal="ZN", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("NR2D1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="NR2D1", recursive=true) => @SET-SYMBOL $NR2D1;
-  $NR2D2 = @DEFINE-SYMBOL {
-    %A1 = (-6, 1) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 1) (-4, 1)};
-    %A2 = (-6, -1) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, -1) (-4, -1)};
-    %ZN = (6, 0) @PIN(terminal="ZN", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("NR2D2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="NR2D2", recursive=true) => @SET-SYMBOL $NR2D2;
-  $NR2D4 = @DEFINE-SYMBOL {
-    %A1 = (-6, 1) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 1) (-4, 1)};
-    %A2 = (-6, -1) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, -1) (-4, -1)};
-    %ZN = (6, 0) @PIN(terminal="ZN", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("NR2D4", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="NR2D4", recursive=true) => @SET-SYMBOL $NR2D4;
-  $NR3D1 = @DEFINE-SYMBOL {
-    %A1 = (-6, 2) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 2) (-4, 2)};
-    %A2 = (-6, 0) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %A3 = (-6, -2) @PIN(terminal="A3", direction="left");
-    @LINE {(-6, -2) (-4, -2)};
-    %ZN = (6, 0) @PIN(terminal="ZN", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("NR3D1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="NR3D1", recursive=true) => @SET-SYMBOL $NR3D1;
-  $NR4D1 = @DEFINE-SYMBOL {
-    %A1 = (-6, 3) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 3) (-4, 3)};
-    %A2 = (-6, 1) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, 1) (-4, 1)};
-    %A3 = (-6, -1) @PIN(terminal="A3", direction="left");
-    @LINE {(-6, -1) (-4, -1)};
-    %A4 = (-6, -3) @PIN(terminal="A4", direction="left");
-    @LINE {(-6, -3) (-4, -3)};
-    %ZN = (6, 0) @PIN(terminal="ZN", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 6) (0, 4)};
-    @LINE {(0, -6) (0, -4)};
-    @LINE {(-4, 4) (4, 4) (4, -4) (-4, -4) (-4, 4)};
-    ? @TEXT("NR4D1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="NR4D1", recursive=true) => @SET-SYMBOL $NR4D1;
-  $AN2D1 = @DEFINE-SYMBOL {
-    %A1 = (-6, 1) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 1) (-4, 1)};
-    %A2 = (-6, -1) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, -1) (-4, -1)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("AN2D1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="AN2D1", recursive=true) => @SET-SYMBOL $AN2D1;
-  $AN2D2 = @DEFINE-SYMBOL {
-    %A1 = (-6, 1) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 1) (-4, 1)};
-    %A2 = (-6, -1) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, -1) (-4, -1)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("AN2D2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="AN2D2", recursive=true) => @SET-SYMBOL $AN2D2;
-  $AN2D4 = @DEFINE-SYMBOL {
-    %A1 = (-6, 1) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 1) (-4, 1)};
-    %A2 = (-6, -1) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, -1) (-4, -1)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("AN2D4", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="AN2D4", recursive=true) => @SET-SYMBOL $AN2D4;
-  $AN3D1 = @DEFINE-SYMBOL {
-    %A1 = (-6, 2) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 2) (-4, 2)};
-    %A2 = (-6, 0) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %A3 = (-6, -2) @PIN(terminal="A3", direction="left");
-    @LINE {(-6, -2) (-4, -2)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("AN3D1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="AN3D1", recursive=true) => @SET-SYMBOL $AN3D1;
-  $AN4D1 = @DEFINE-SYMBOL {
-    %A1 = (-6, 3) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 3) (-4, 3)};
-    %A2 = (-6, 1) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, 1) (-4, 1)};
-    %A3 = (-6, -1) @PIN(terminal="A3", direction="left");
-    @LINE {(-6, -1) (-4, -1)};
-    %A4 = (-6, -3) @PIN(terminal="A4", direction="left");
-    @LINE {(-6, -3) (-4, -3)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 6) (0, 4)};
-    @LINE {(0, -6) (0, -4)};
-    @LINE {(-4, 4) (4, 4) (4, -4) (-4, -4) (-4, 4)};
-    ? @TEXT("AN4D1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="AN4D1", recursive=true) => @SET-SYMBOL $AN4D1;
-  $OR2D1 = @DEFINE-SYMBOL {
-    %A1 = (-6, 1) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 1) (-4, 1)};
-    %A2 = (-6, -1) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, -1) (-4, -1)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("OR2D1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="OR2D1", recursive=true) => @SET-SYMBOL $OR2D1;
-  $OR2D2 = @DEFINE-SYMBOL {
-    %A1 = (-6, 1) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 1) (-4, 1)};
-    %A2 = (-6, -1) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, -1) (-4, -1)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("OR2D2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="OR2D2", recursive=true) => @SET-SYMBOL $OR2D2;
-  $OR2D4 = @DEFINE-SYMBOL {
-    %A1 = (-6, 1) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 1) (-4, 1)};
-    %A2 = (-6, -1) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, -1) (-4, -1)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("OR2D4", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="OR2D4", recursive=true) => @SET-SYMBOL $OR2D4;
-  $OR3D1 = @DEFINE-SYMBOL {
-    %A1 = (-6, 2) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 2) (-4, 2)};
-    %A2 = (-6, 0) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %A3 = (-6, -2) @PIN(terminal="A3", direction="left");
-    @LINE {(-6, -2) (-4, -2)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("OR3D1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="OR3D1", recursive=true) => @SET-SYMBOL $OR3D1;
-  $OR4D1 = @DEFINE-SYMBOL {
-    %A1 = (-6, 3) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 3) (-4, 3)};
-    %A2 = (-6, 1) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, 1) (-4, 1)};
-    %A3 = (-6, -1) @PIN(terminal="A3", direction="left");
-    @LINE {(-6, -1) (-4, -1)};
-    %A4 = (-6, -3) @PIN(terminal="A4", direction="left");
-    @LINE {(-6, -3) (-4, -3)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 6) (0, 4)};
-    @LINE {(0, -6) (0, -4)};
-    @LINE {(-4, 4) (4, 4) (4, -4) (-4, -4) (-4, 4)};
-    ? @TEXT("OR4D1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="OR4D1", recursive=true) => @SET-SYMBOL $OR4D1;
+  # @SELECT-INSTANCE(model="DLY1D1", recursive=true) => @SET-SYMBOL(terminals=["a", "y", "vp", "vn"]) $DELAY_CELL_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="DLY2D1", recursive=true) => @SET-SYMBOL(terminals=["a", "y", "vp", "vn"]) $DELAY_CELL_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="DLY4D1", recursive=true) => @SET-SYMBOL(terminals=["a", "y", "vp", "vn"]) $DELAY_CELL_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="ND2D1", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "y", "vp", "vn"]) $NAND_2INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="ND2D2", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "y", "vp", "vn"]) $NAND_2INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="ND2D4", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "y", "vp", "vn"]) $NAND_2INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="ND3D1", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "c", "y", "vp", "vn"]) $NAND_3INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="ND4D1", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "c", "d", "y", "vp", "vn"]) $NAND_4INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="NR2D1", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "y", "vp", "vn"]) $NOR_2INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="NR2D2", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "y", "vp", "vn"]) $NOR_2INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="NR2D4", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "y", "vp", "vn"]) $NOR_2INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="NR3D1", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "c", "y", "vp", "vn"]) $NOR_3INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="NR4D1", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "c", "d", "y", "vp", "vn"]) $NOR_4INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="AN2D1", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "y", "vp", "vn"]) $AND_2INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="AN2D2", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "y", "vp", "vn"]) $AND_2INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="AN2D4", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "y", "vp", "vn"]) $AND_2INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="AN3D1", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "c", "y", "vp", "vn"]) $AND_3INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="AN4D1", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "c", "d", "y", "vp", "vn"]) $AND_4INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="OR2D1", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "y", "vp", "vn"]) $OR_2INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="OR2D2", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "y", "vp", "vn"]) $OR_2INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="OR2D4", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "y", "vp", "vn"]) $OR_2INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="OR3D1", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "c", "y", "vp", "vn"]) $OR_3INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="OR4D1", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "c", "d", "y", "vp", "vn"]) $OR_4INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
   $IND2D1 = @DEFINE-SYMBOL {
     %A1 = (-6, 1) @PIN(terminal="A1", direction="left");
     @LINE {(-6, 1) (-4, 1)};
@@ -932,85 +444,16 @@
     ? @TEXT("OA21D1", key="function", halign="middle") => @PLACE(0, 0);
   };
   # @SELECT-INSTANCE(model="OA21D1", recursive=true) => @SET-SYMBOL $OA21D1;
-  $XOR2D1 = @DEFINE-SYMBOL {
-    %A1 = (-6, 1) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 1) (-4, 1)};
-    %A2 = (-6, -1) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, -1) (-4, -1)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("XOR2D1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="XOR2D1", recursive=true) => @SET-SYMBOL $XOR2D1;
-  $XOR2D2 = @DEFINE-SYMBOL {
-    %A1 = (-6, 1) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 1) (-4, 1)};
-    %A2 = (-6, -1) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, -1) (-4, -1)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("XOR2D2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="XOR2D2", recursive=true) => @SET-SYMBOL $XOR2D2;
-  $XNOR2D1 = @DEFINE-SYMBOL {
-    %A1 = (-6, 1) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 1) (-4, 1)};
-    %A2 = (-6, -1) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, -1) (-4, -1)};
-    %ZN = (6, 0) @PIN(terminal="ZN", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("XNOR2D1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="XNOR2D1", recursive=true) => @SET-SYMBOL $XNOR2D1;
-  $MUX2D1 = @DEFINE-SYMBOL {
-    %I0 = (-6, 2) @PIN(terminal="I0", direction="left");
-    @LINE {(-6, 2) (-4, 2)};
-    %I1 = (-6, 0) @PIN(terminal="I1", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %S = (-6, -2) @PIN(terminal="S", direction="left");
-    @LINE {(-6, -2) (-4, -2)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("MUX2D1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="MUX2D1", recursive=true) => @SET-SYMBOL $MUX2D1;
-  $MUX2D2 = @DEFINE-SYMBOL {
-    %I0 = (-6, 2) @PIN(terminal="I0", direction="left");
-    @LINE {(-6, 2) (-4, 2)};
-    %I1 = (-6, 0) @PIN(terminal="I1", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %S = (-6, -2) @PIN(terminal="S", direction="left");
-    @LINE {(-6, -2) (-4, -2)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("MUX2D2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="MUX2D2", recursive=true) => @SET-SYMBOL $MUX2D2;
+  # @SELECT-INSTANCE(model="XOR2D1", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "y", "vp", "vn"]) $XOR_2INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="XOR2D2", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "y", "vp", "vn"]) $XOR_2INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="XNOR2D1", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "y", "vp", "vn"]) $XNOR_2INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="MUX2D1", recursive=true) => @SET-SYMBOL(terminals=["i0", "i1", "s", "y", "vp", "vn"]) $MUX_2TO1_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="end", size=0.9);
+  # @SELECT-INSTANCE(model="MUX2D2", recursive=true) => @SET-SYMBOL(terminals=["i0", "i1", "s", "y", "vp", "vn"]) $MUX_2TO1_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="end", size=0.9);
   $MUX2ND1 = @DEFINE-SYMBOL {
     %I0 = (-6, 2) @PIN(terminal="I0", direction="left");
     @LINE {(-6, 2) (-4, 2)};
@@ -1028,23 +471,8 @@
     ? @TEXT("MUX2ND1", key="function", halign="middle") => @PLACE(0, 0);
   };
   # @SELECT-INSTANCE(model="MUX2ND1", recursive=true) => @SET-SYMBOL $MUX2ND1;
-  $XOR3D1 = @DEFINE-SYMBOL {
-    %A1 = (-6, 2) @PIN(terminal="A1", direction="left");
-    @LINE {(-6, 2) (-4, 2)};
-    %A2 = (-6, 0) @PIN(terminal="A2", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %A3 = (-6, -2) @PIN(terminal="A3", direction="left");
-    @LINE {(-6, -2) (-4, -2)};
-    %Z = (6, 0) @PIN(terminal="Z", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("XOR3D1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="XOR3D1", recursive=true) => @SET-SYMBOL $XOR3D1;
+  # @SELECT-INSTANCE(model="XOR3D1", recursive=true) => @SET-SYMBOL(terminals=["a", "b", "c", "y", "vp", "vn"]) $XOR_3INPUT_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
   $MUX4D1 = @DEFINE-SYMBOL {
     %I0 = (-6, 5) @PIN(terminal="I0", direction="left");
     @LINE {(-6, 5) (-4, 5)};
@@ -1104,102 +532,18 @@
     ? @TEXT("FA1D1", key="function", halign="middle") => @PLACE(0, 0);
   };
   # @SELECT-INSTANCE(model="FA1D1", recursive=true) => @SET-SYMBOL $FA1D1;
-  $DFQD1 = @DEFINE-SYMBOL {
-    %D = (-6, 1) @PIN(terminal="D", direction="left");
-    @LINE {(-6, 1) (-4, 1)};
-    %CP = (-6, -1) @PIN(terminal="CP", direction="left");
-    @LINE {(-6, -1) (-4, -1)};
-    %Q = (6, 0) @PIN(terminal="Q", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("DFQD1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="DFQD1", recursive=true) => @SET-SYMBOL $DFQD1;
-  $DFQD2 = @DEFINE-SYMBOL {
-    %D = (-6, 1) @PIN(terminal="D", direction="left");
-    @LINE {(-6, 1) (-4, 1)};
-    %CP = (-6, -1) @PIN(terminal="CP", direction="left");
-    @LINE {(-6, -1) (-4, -1)};
-    %Q = (6, 0) @PIN(terminal="Q", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("DFQD2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="DFQD2", recursive=true) => @SET-SYMBOL $DFQD2;
-  $DFQD4 = @DEFINE-SYMBOL {
-    %D = (-6, 1) @PIN(terminal="D", direction="left");
-    @LINE {(-6, 1) (-4, 1)};
-    %CP = (-6, -1) @PIN(terminal="CP", direction="left");
-    @LINE {(-6, -1) (-4, -1)};
-    %Q = (6, 0) @PIN(terminal="Q", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("DFQD4", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="DFQD4", recursive=true) => @SET-SYMBOL $DFQD4;
-  $DFCNQD1 = @DEFINE-SYMBOL {
-    %D = (-6, 2) @PIN(terminal="D", direction="left");
-    @LINE {(-6, 2) (-4, 2)};
-    %CP = (-6, 0) @PIN(terminal="CP", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %CDN = (-6, -2) @PIN(terminal="CDN", direction="left");
-    @LINE {(-6, -2) (-4, -2)};
-    %Q = (6, 0) @PIN(terminal="Q", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("DFCNQD1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="DFCNQD1", recursive=true) => @SET-SYMBOL $DFCNQD1;
-  $DFCNQD2 = @DEFINE-SYMBOL {
-    %D = (-6, 2) @PIN(terminal="D", direction="left");
-    @LINE {(-6, 2) (-4, 2)};
-    %CP = (-6, 0) @PIN(terminal="CP", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %CDN = (-6, -2) @PIN(terminal="CDN", direction="left");
-    @LINE {(-6, -2) (-4, -2)};
-    %Q = (6, 0) @PIN(terminal="Q", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("DFCNQD2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="DFCNQD2", recursive=true) => @SET-SYMBOL $DFCNQD2;
-  $DFCNQD4 = @DEFINE-SYMBOL {
-    %D = (-6, 2) @PIN(terminal="D", direction="left");
-    @LINE {(-6, 2) (-4, 2)};
-    %CP = (-6, 0) @PIN(terminal="CP", direction="left");
-    @LINE {(-6, 0) (-4, 0)};
-    %CDN = (-6, -2) @PIN(terminal="CDN", direction="left");
-    @LINE {(-6, -2) (-4, -2)};
-    %Q = (6, 0) @PIN(terminal="Q", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("DFCNQD4", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="DFCNQD4", recursive=true) => @SET-SYMBOL $DFCNQD4;
+  # @SELECT-INSTANCE(model="DFQD1", recursive=true) => @SET-SYMBOL(terminals=["d", "ck", "q", "vp", "vn"]) $D_FLIP_FLOP_Q_ONLY_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="DFQD2", recursive=true) => @SET-SYMBOL(terminals=["d", "ck", "q", "vp", "vn"]) $D_FLIP_FLOP_Q_ONLY_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="DFQD4", recursive=true) => @SET-SYMBOL(terminals=["d", "ck", "q", "vp", "vn"]) $D_FLIP_FLOP_Q_ONLY_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="start", size=0.9);
+  # @SELECT-INSTANCE(model="DFCNQD1", recursive=true) => @SET-SYMBOL(terminals=["d", "ck", "rst_n", "q", "vp", "vn"]) $D_FLIP_FLOP_Q_ONLY_RESET_N_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="end", size=0.9);
+  # @SELECT-INSTANCE(model="DFCNQD2", recursive=true) => @SET-SYMBOL(terminals=["d", "ck", "rst_n", "q", "vp", "vn"]) $D_FLIP_FLOP_Q_ONLY_RESET_N_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="end", size=0.9);
+  # @SELECT-INSTANCE(model="DFCNQD4", recursive=true) => @SET-SYMBOL(terminals=["d", "ck", "rst_n", "q", "vp", "vn"]) $D_FLIP_FLOP_Q_ONLY_RESET_N_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="end", size=0.9);
   $DFCSNQD1 = @DEFINE-SYMBOL {
     %D = (-6, 3) @PIN(terminal="D", direction="left");
     @LINE {(-6, 3) (-4, 3)};
@@ -1291,21 +635,8 @@
     ? @TEXT("DFSNQD1", key="function", halign="middle") => @PLACE(0, 0);
   };
   # @SELECT-INSTANCE(model="DFSNQD1", recursive=true) => @SET-SYMBOL $DFSNQD1;
-  $LHQD1 = @DEFINE-SYMBOL {
-    %D = (-6, 1) @PIN(terminal="D", direction="left");
-    @LINE {(-6, 1) (-4, 1)};
-    %E = (-6, -1) @PIN(terminal="E", direction="left");
-    @LINE {(-6, -1) (-4, -1)};
-    %Q = (6, 0) @PIN(terminal="Q", direction="right");
-    @LINE {(4, 0) (6, 0)};
-    %VDD = (0, 5) @PIN(terminal="VDD", direction="up");
-    %VSS = (0, -5) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, 5) (0, 3)};
-    @LINE {(0, -5) (0, -3)};
-    @LINE {(-4, 3) (4, 3) (4, -3) (-4, -3) (-4, 3)};
-    ? @TEXT("LHQD1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="LHQD1", recursive=true) => @SET-SYMBOL $LHQD1;
+  # @SELECT-INSTANCE(model="LHQD1", recursive=true) => @SET-SYMBOL(terminals=["d", "en", "q", "vp", "vn"]) $D_LATCH_Q_ONLY_SUPPLY
+    => @TEXT("${name}  ${model}", key="name", halign="end", size=0.9);
   $LNQD1 = @DEFINE-SYMBOL {
     %D = (-6, 1) @PIN(terminal="D", direction="left");
     @LINE {(-6, 1) (-4, 1)};

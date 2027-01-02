@@ -39,6 +39,18 @@ Each pack has a second `SHA256SUMS` covering its files. The same procedure
 works with gf180mcuD. Use the named adapter's README for model sections,
 power supplies and physical checks.
 
+## RNL symbols
+
+The nine packs share RNL 0.4 symbols for ordinary devices and logic.
+Keep the normal PDK import. Each model selector preserves the original
+terminal order and maps it onto the standard drawing. Local definitions
+cover physical cells and device interfaces without a matching symbol.
+See [symbol selection and migration](docs/RNL_SYMBOLS.md).
+
+For Core 0.7.0 and 0.7.1, use `--path rnl-compat/0.4` from this checkout.
+The [pinned upstream files](rnl-compat/README.md) supply the newer RNL
+0.4 symbols. The pack manager includes them automatically in tool checks.
+
 ## Quick start
 
 The manager runs on Python 3.9+ with the standard library. Full verification
@@ -108,7 +120,7 @@ python -B pdk.py fetch-models ihp_sg13g2
   an additional native Monte Carlo section. See [model and placement
   changes](docs/OPENPDK_MIGRATION.md) before upgrading a design.
 - [RNL package](mock180/frontend/symbols/symbols.rnl) `pdk-mock180`, version
-  0.1, uses symbols such as `$MOCK180_nch`. The [device table](mock180/devices.csv)
+  0.1, binds `nch` to `$NMOS_4TERM` in D/G/S/B order. The [device table](mock180/devices.csv)
   gives exact names, terminal order and callback keys.
 - Mount [tech](mock180/backend/laylark/tech) as a placeholder root. Load
   `@pdk/tech.lyk` and bind `Tech`. Dimensions are in micrometres.

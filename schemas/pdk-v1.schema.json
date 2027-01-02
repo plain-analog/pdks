@@ -141,7 +141,8 @@
         "pins": {
           "type": "integer",
           "minimum": 1
-        }
+        },
+        "notes": { "type": "string" }
       }
     },
     "layouts": {
@@ -195,12 +196,27 @@
       "required": ["models", "callbacks", "symbols", "layout", "drc", "lvs", "pex"],
       "additionalProperties": false,
       "properties": {
-        "models": { "$ref": "#/$defs/capability" },
+        "models": {
+          "$ref": "#/$defs/fields",
+          "properties": {
+            "mos_model": { "type": "string" },
+            "spectre": {
+              "type": "object",
+              "properties": {
+                "entry": { "type": "string" },
+                "sections": { "type": "array", "items": { "type": "string" } }
+              },
+              "additionalProperties": false
+            }
+          },
+          "unevaluatedProperties": false
+        },
         "simulation": {
           "type": "object",
           "unevaluatedProperties": false,
           "$ref": "#/$defs/fields",
           "properties": {
+            "requires_osdi": { "type": "array", "items": { "type": "string" } },
             "spinit": {
               "type": "string",
               "minLength": 1,
@@ -208,7 +224,11 @@
             }
           }
         },
-        "callbacks": { "$ref": "#/$defs/capability" },
+        "callbacks": {
+          "$ref": "#/$defs/fields",
+          "properties": { "runner": { "type": "string" } },
+          "unevaluatedProperties": false
+        },
         "symbols": { "$ref": "#/$defs/capability" },
         "layout": { "$ref": "#/$defs/layout" },
         "drc": { "$ref": "#/$defs/verification" },
@@ -275,7 +295,21 @@
     },
     "stdcells": {
       "$ref": "#/$defs/fields",
-      "properties": { "cell_count": { "type": "integer", "minimum": 0 } },
+      "properties": {
+        "cell_count": { "type": "integer", "minimum": 0 },
+        "native": {
+          "type": "object",
+          "properties": {
+            "family": { "type": "string" },
+            "cell_count": { "type": "integer", "minimum": 0 },
+            "catalog": { "type": "string" },
+            "laylark_entry": { "type": "string" },
+            "method": { "type": "string" },
+            "liberty": { "type": "object", "additionalProperties": { "type": "string" } }
+          },
+          "additionalProperties": false
+        }
+      },
       "required": ["cell_count"],
       "unevaluatedProperties": false
     },

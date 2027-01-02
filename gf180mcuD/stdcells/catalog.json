@@ -93,7 +93,15 @@
           0.475,
           1.16
         ]
-      ]
+      ],
+      "resolved_symbol": "INVERTER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "INV_X2": {
       "master": "gf180mcu_fd_sc_mcu7t5v0__inv_2",
@@ -239,7 +247,15 @@
           2.745,
           0.95
         ]
-      ]
+      ],
+      "resolved_symbol": "INVERTER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "INV_X4": {
       "master": "gf180mcu_fd_sc_mcu7t5v0__inv_4",
@@ -430,7 +446,15 @@
           4.955,
           0.975
         ]
-      ]
+      ],
+      "resolved_symbol": "INVERTER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "BUF_X1": {
       "master": "gf180mcu_fd_sc_mcu7t5v0__buf_1",
@@ -540,7 +564,15 @@
           1.815,
           0.865
         ]
-      ]
+      ],
+      "resolved_symbol": "BUFFER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "BUF_X2": {
       "master": "gf180mcu_fd_sc_mcu7t5v0__buf_2",
@@ -695,7 +727,15 @@
           4.08,
           0.765
         ]
-      ]
+      ],
+      "resolved_symbol": "BUFFER_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "NAND2": {
       "master": "gf180mcu_fd_sc_mcu7t5v0__nand2_1",
@@ -836,7 +876,16 @@
           0.48,
           0.805
         ]
-      ]
+      ],
+      "resolved_symbol": "NAND_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "NAND3": {
       "master": "gf180mcu_fd_sc_mcu7t5v0__nand3_1",
@@ -999,7 +1048,17 @@
           0.61,
           0.805
         ]
-      ]
+      ],
+      "resolved_symbol": "NAND_3INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "c",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "NOR2": {
       "master": "gf180mcu_fd_sc_mcu7t5v0__nor2_1",
@@ -1140,7 +1199,16 @@
           2.715,
           1.09
         ]
-      ]
+      ],
+      "resolved_symbol": "NOR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "NOR3": {
       "master": "gf180mcu_fd_sc_mcu7t5v0__nor3_1",
@@ -1303,7 +1371,17 @@
           2.77,
           0.82
         ]
-      ]
+      ],
+      "resolved_symbol": "NOR_3INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "c",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "AND2": {
       "master": "gf180mcu_fd_sc_mcu7t5v0__and2_1",
@@ -1417,7 +1495,16 @@
           2.735,
           0.765
         ]
-      ]
+      ],
+      "resolved_symbol": "AND_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "OR2": {
       "master": "gf180mcu_fd_sc_mcu7t5v0__or2_1",
@@ -1549,7 +1636,16 @@
           3.01,
           0.85
         ]
-      ]
+      ],
+      "resolved_symbol": "OR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "XOR2": {
       "master": "gf180mcu_fd_sc_mcu7t5v0__xor2_1",
@@ -1753,7 +1849,16 @@
           2.95,
           0.76
         ]
-      ]
+      ],
+      "resolved_symbol": "XOR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "XNOR2": {
       "master": "gf180mcu_fd_sc_mcu7t5v0__xnor2_1",
@@ -1957,7 +2062,16 @@
           2.71,
           0.76
         ]
-      ]
+      ],
+      "resolved_symbol": "XNOR_2INPUT_SUPPLY",
+      "symbol_terminals": [
+        "a",
+        "b",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "MUX2": {
       "master": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
@@ -2102,7 +2216,17 @@
           5.695,
           0.88
         ]
-      ]
+      ],
+      "resolved_symbol": "MUX_2TO1_SUPPLY",
+      "symbol_terminals": [
+        "i0",
+        "i1",
+        "s",
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "DFF": {
       "master": "gf180mcu_fd_sc_mcu7t5v0__dffq_1",
@@ -2288,7 +2412,16 @@
           12.715,
           1.105
         ]
-      ]
+      ],
+      "resolved_symbol": "D_FLIP_FLOP_Q_ONLY_SUPPLY",
+      "symbol_terminals": [
+        "d",
+        "ck",
+        "q",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "DFFR": {
       "master": "gf180mcu_fd_sc_mcu7t5v0__dffrnq_1",
@@ -2505,7 +2638,17 @@
           14.3,
           1.13
         ]
-      ]
+      ],
+      "resolved_symbol": "D_FLIP_FLOP_Q_ONLY_RESET_N_SUPPLY",
+      "symbol_terminals": [
+        "d",
+        "ck",
+        "rst_n",
+        "q",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "DLATCH": {
       "master": "gf180mcu_fd_sc_mcu7t5v0__latq_1",
@@ -2682,7 +2825,16 @@
           10.955,
           1.16
         ]
-      ]
+      ],
+      "resolved_symbol": "D_LATCH_Q_ONLY_SUPPLY",
+      "symbol_terminals": [
+        "d",
+        "en",
+        "q",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "TIEHI": {
       "master": "gf180mcu_fd_sc_mcu7t5v0__tieh",
@@ -2760,7 +2912,14 @@
           0.48,
           1.16
         ]
-      ]
+      ],
+      "resolved_symbol": "TIE_HIGH_SUPPLY",
+      "symbol_terminals": [
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "TIELO": {
       "master": "gf180mcu_fd_sc_mcu7t5v0__tiel",
@@ -2838,7 +2997,14 @@
           0.475,
           1.16
         ]
-      ]
+      ],
+      "resolved_symbol": "TIE_LOW_SUPPLY",
+      "symbol_terminals": [
+        "y",
+        "vp",
+        "vn"
+      ],
+      "symbol_package": "rnl-std-logic"
     },
     "TAP": {
       "master": "gf180mcu_fd_sc_mcu7t5v0__filltie",
@@ -2898,7 +3064,13 @@
           0.73,
           1.185
         ]
-      ]
+      ],
+      "resolved_symbol": "TAP",
+      "symbol_terminals": [
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-gf180mcud"
     },
     "FILL": {
       "master": "gf180mcu_fd_sc_mcu7t5v0__fill_1",
@@ -2944,7 +3116,13 @@
           0.56,
           0.3
         ]
-      ]
+      ],
+      "resolved_symbol": "FILL",
+      "symbol_terminals": [
+        "VDD",
+        "VSS"
+      ],
+      "symbol_package": "logic-gf180mcud"
     }
   }
 }

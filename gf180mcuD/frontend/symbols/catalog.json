@@ -18,20 +18,26 @@
         {
           "name": "G",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "B",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         }
       ],
       "symbol": "GF180MCUD_cap_mim_1f0fF",
       "selectors": [
         "cap_mim_1f0fF"
-      ]
+      ],
+      "resolved_symbol": "CAPACITOR",
+      "symbol_terminals": [
+        "p",
+        "n"
+      ],
+      "symbol_package": "rnl-std-basic"
     },
     {
       "cell": "cap_mim_1f5fF",
@@ -47,20 +53,26 @@
         {
           "name": "G",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "B",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         }
       ],
       "symbol": "GF180MCUD_cap_mim_1f5fF",
       "selectors": [
         "cap_mim_1f5fF"
-      ]
+      ],
+      "resolved_symbol": "CAPACITOR",
+      "symbol_terminals": [
+        "p",
+        "n"
+      ],
+      "symbol_package": "rnl-std-basic"
     },
     {
       "cell": "cap_mim_2f0fF",
@@ -76,20 +88,26 @@
         {
           "name": "G",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "B",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         }
       ],
       "symbol": "GF180MCUD_cap_mim_2f0fF",
       "selectors": [
         "cap_mim_2f0fF"
-      ]
+      ],
+      "resolved_symbol": "CAPACITOR",
+      "symbol_terminals": [
+        "p",
+        "n"
+      ],
+      "symbol_package": "rnl-std-basic"
     },
     {
       "cell": "cap_mim_2p0fF",
@@ -105,20 +123,26 @@
         {
           "name": "G",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "B",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         }
       ],
       "symbol": "GF180MCUD_cap_mim_2p0fF",
       "selectors": [
         "cap_mim_2p0fF"
-      ]
+      ],
+      "resolved_symbol": "CAPACITOR",
+      "symbol_terminals": [
+        "p",
+        "n"
+      ],
+      "symbol_package": "rnl-std-basic"
     },
     {
       "cell": "cap_mim_analog",
@@ -134,13 +158,13 @@
         {
           "name": "G",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "B",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         }
       ],
@@ -148,7 +172,13 @@
       "selectors": [
         "cap_mim_analog",
         "cap_mim_2f0_m3m4_noshield"
-      ]
+      ],
+      "resolved_symbol": "CAPACITOR",
+      "symbol_terminals": [
+        "p",
+        "n"
+      ],
+      "symbol_package": "rnl-std-basic"
     },
     {
       "cell": "cap_nmos_03v3",
@@ -177,7 +207,13 @@
       "symbol": "GF180MCUD_cap_nmos_03v3",
       "selectors": [
         "cap_nmos_03v3"
-      ]
+      ],
+      "resolved_symbol": "GF180MCUD_cap_nmos_03v3",
+      "symbol_terminals": [
+        "G",
+        "B"
+      ],
+      "symbol_package": "pdk-gf180mcud"
     },
     {
       "cell": "cap_nmos_03v3_b",
@@ -206,7 +242,13 @@
       "symbol": "GF180MCUD_cap_nmos_03v3_b",
       "selectors": [
         "cap_nmos_03v3_b"
-      ]
+      ],
+      "resolved_symbol": "GF180MCUD_cap_nmos_03v3_b",
+      "symbol_terminals": [
+        "G",
+        "B"
+      ],
+      "symbol_package": "pdk-gf180mcud"
     },
     {
       "cell": "cap_nmos_06v0",
@@ -235,7 +277,13 @@
       "symbol": "GF180MCUD_cap_nmos_06v0",
       "selectors": [
         "cap_nmos_06v0"
-      ]
+      ],
+      "resolved_symbol": "GF180MCUD_cap_nmos_06v0",
+      "symbol_terminals": [
+        "G",
+        "B"
+      ],
+      "symbol_package": "pdk-gf180mcud"
     },
     {
       "cell": "cap_nmos_06v0_b",
@@ -264,7 +312,13 @@
       "symbol": "GF180MCUD_cap_nmos_06v0_b",
       "selectors": [
         "cap_nmos_06v0_b"
-      ]
+      ],
+      "resolved_symbol": "GF180MCUD_cap_nmos_06v0_b",
+      "symbol_terminals": [
+        "G",
+        "B"
+      ],
+      "symbol_package": "pdk-gf180mcud"
     },
     {
       "cell": "cap_pmos_03v3",
@@ -293,7 +347,13 @@
       "symbol": "GF180MCUD_cap_pmos_03v3",
       "selectors": [
         "cap_pmos_03v3"
-      ]
+      ],
+      "resolved_symbol": "GF180MCUD_cap_pmos_03v3",
+      "symbol_terminals": [
+        "G",
+        "B"
+      ],
+      "symbol_package": "pdk-gf180mcud"
     },
     {
       "cell": "cap_pmos_03v3_b",
@@ -322,7 +382,13 @@
       "symbol": "GF180MCUD_cap_pmos_03v3_b",
       "selectors": [
         "cap_pmos_03v3_b"
-      ]
+      ],
+      "resolved_symbol": "GF180MCUD_cap_pmos_03v3_b",
+      "symbol_terminals": [
+        "G",
+        "B"
+      ],
+      "symbol_package": "pdk-gf180mcud"
     },
     {
       "cell": "cap_pmos_06v0",
@@ -351,7 +417,13 @@
       "symbol": "GF180MCUD_cap_pmos_06v0",
       "selectors": [
         "cap_pmos_06v0"
-      ]
+      ],
+      "resolved_symbol": "GF180MCUD_cap_pmos_06v0",
+      "symbol_terminals": [
+        "G",
+        "B"
+      ],
+      "symbol_package": "pdk-gf180mcud"
     },
     {
       "cell": "cap_pmos_06v0_b",
@@ -380,7 +452,13 @@
       "symbol": "GF180MCUD_cap_pmos_06v0_b",
       "selectors": [
         "cap_pmos_06v0_b"
-      ]
+      ],
+      "resolved_symbol": "GF180MCUD_cap_pmos_06v0_b",
+      "symbol_terminals": [
+        "G",
+        "B"
+      ],
+      "symbol_package": "pdk-gf180mcud"
     },
     {
       "cell": "diode_dw2ps",
@@ -396,20 +474,26 @@
         {
           "name": "p",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "m",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         }
       ],
       "symbol": "GF180MCUD_diode_dw2ps",
       "selectors": [
         "diode_dw2ps"
-      ]
+      ],
+      "resolved_symbol": "DIODE",
+      "symbol_terminals": [
+        "a",
+        "k"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "diode_nd2ps_03v3",
@@ -425,20 +509,26 @@
         {
           "name": "p",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "m",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         }
       ],
       "symbol": "GF180MCUD_diode_nd2ps_03v3",
       "selectors": [
         "diode_nd2ps_03v3"
-      ]
+      ],
+      "resolved_symbol": "DIODE",
+      "symbol_terminals": [
+        "a",
+        "k"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "diode_nd2ps_06v0",
@@ -454,20 +544,26 @@
         {
           "name": "p",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "m",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         }
       ],
       "symbol": "GF180MCUD_diode_nd2ps_06v0",
       "selectors": [
         "diode_nd2ps_06v0"
-      ]
+      ],
+      "resolved_symbol": "DIODE",
+      "symbol_terminals": [
+        "a",
+        "k"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "diode_nw2ps_03v3",
@@ -483,20 +579,26 @@
         {
           "name": "p",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "m",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         }
       ],
       "symbol": "GF180MCUD_diode_nw2ps_03v3",
       "selectors": [
         "diode_nw2ps_03v3"
-      ]
+      ],
+      "resolved_symbol": "DIODE",
+      "symbol_terminals": [
+        "a",
+        "k"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "diode_nw2ps_06v0",
@@ -512,20 +614,26 @@
         {
           "name": "p",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "m",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         }
       ],
       "symbol": "GF180MCUD_diode_nw2ps_06v0",
       "selectors": [
         "diode_nw2ps_06v0"
-      ]
+      ],
+      "resolved_symbol": "DIODE",
+      "symbol_terminals": [
+        "a",
+        "k"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "diode_pd2nw_03v3",
@@ -541,20 +649,26 @@
         {
           "name": "p",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "m",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         }
       ],
       "symbol": "GF180MCUD_diode_pd2nw_03v3",
       "selectors": [
         "diode_pd2nw_03v3"
-      ]
+      ],
+      "resolved_symbol": "DIODE",
+      "symbol_terminals": [
+        "a",
+        "k"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "diode_pd2nw_06v0",
@@ -570,20 +684,26 @@
         {
           "name": "p",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "m",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         }
       ],
       "symbol": "GF180MCUD_diode_pd2nw_06v0",
       "selectors": [
         "diode_pd2nw_06v0"
-      ]
+      ],
+      "resolved_symbol": "DIODE",
+      "symbol_terminals": [
+        "a",
+        "k"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "diode_pw2dw",
@@ -599,20 +719,26 @@
         {
           "name": "p",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "m",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         }
       ],
       "symbol": "GF180MCUD_diode_pw2dw",
       "selectors": [
         "diode_pw2dw"
-      ]
+      ],
+      "resolved_symbol": "DIODE",
+      "symbol_terminals": [
+        "a",
+        "k"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "nfet3_03v3",
@@ -628,20 +754,20 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         }
       ],
@@ -649,7 +775,14 @@
       "symbol": "GF180MCUD_nfet3_03v3",
       "selectors": [
         "nfet3_03v3"
-      ]
+      ],
+      "resolved_symbol": "NMOS",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "nfet3_03v3_dss",
@@ -665,20 +798,20 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         }
       ],
@@ -686,7 +819,14 @@
       "symbol": "GF180MCUD_nfet3_03v3_dss",
       "selectors": [
         "nfet3_03v3_dss"
-      ]
+      ],
+      "resolved_symbol": "NMOS",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "nfet3_05v0",
@@ -702,20 +842,20 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         }
       ],
@@ -723,7 +863,14 @@
       "symbol": "GF180MCUD_nfet3_05v0",
       "selectors": [
         "nfet3_05v0"
-      ]
+      ],
+      "resolved_symbol": "NMOS",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "nfet3_06v0",
@@ -739,20 +886,20 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         }
       ],
@@ -760,7 +907,14 @@
       "symbol": "GF180MCUD_nfet3_06v0",
       "selectors": [
         "nfet3_06v0"
-      ]
+      ],
+      "resolved_symbol": "NMOS",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "nfet3_06v0_dss",
@@ -776,20 +930,20 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         }
       ],
@@ -797,7 +951,14 @@
       "symbol": "GF180MCUD_nfet3_06v0_dss",
       "selectors": [
         "nfet3_06v0_dss"
-      ]
+      ],
+      "resolved_symbol": "NMOS",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "nfet3_06v0_nvt",
@@ -813,20 +974,20 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         }
       ],
@@ -834,7 +995,14 @@
       "symbol": "GF180MCUD_nfet3_06v0_nvt",
       "selectors": [
         "nfet3_06v0_nvt"
-      ]
+      ],
+      "resolved_symbol": "NMOS",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "nfet3_10v0_asym",
@@ -850,20 +1018,20 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         }
       ],
@@ -871,7 +1039,14 @@
       "symbol": "GF180MCUD_nfet3_10v0_asym",
       "selectors": [
         "nfet3_10v0_asym"
-      ]
+      ],
+      "resolved_symbol": "NMOS",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "nfet_03v3",
@@ -888,25 +1063,25 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "B",
-          "x": 2.0,
+          "x": 0.0,
           "y": 0.0,
           "direction": "in"
         }
@@ -914,7 +1089,15 @@
       "symbol": "GF180MCUD_nfet_03v3",
       "selectors": [
         "nfet_03v3"
-      ]
+      ],
+      "resolved_symbol": "NMOS_4TERM",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "nfet_03v3_dss",
@@ -931,25 +1114,25 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "B",
-          "x": 2.0,
+          "x": 0.0,
           "y": 0.0,
           "direction": "in"
         }
@@ -957,7 +1140,15 @@
       "symbol": "GF180MCUD_nfet_03v3_dss",
       "selectors": [
         "nfet_03v3_dss"
-      ]
+      ],
+      "resolved_symbol": "NMOS_4TERM",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "nfet_05v0",
@@ -974,25 +1165,25 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "B",
-          "x": 2.0,
+          "x": 0.0,
           "y": 0.0,
           "direction": "in"
         }
@@ -1000,7 +1191,15 @@
       "symbol": "GF180MCUD_nfet_05v0",
       "selectors": [
         "nfet_05v0"
-      ]
+      ],
+      "resolved_symbol": "NMOS_4TERM",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "nfet_06v0",
@@ -1017,25 +1216,25 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "B",
-          "x": 2.0,
+          "x": 0.0,
           "y": 0.0,
           "direction": "in"
         }
@@ -1043,7 +1242,15 @@
       "symbol": "GF180MCUD_nfet_06v0",
       "selectors": [
         "nfet_06v0"
-      ]
+      ],
+      "resolved_symbol": "NMOS_4TERM",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "nfet_06v0_dss",
@@ -1060,25 +1267,25 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "B",
-          "x": 2.0,
+          "x": 0.0,
           "y": 0.0,
           "direction": "in"
         }
@@ -1086,7 +1293,15 @@
       "symbol": "GF180MCUD_nfet_06v0_dss",
       "selectors": [
         "nfet_06v0_dss"
-      ]
+      ],
+      "resolved_symbol": "NMOS_4TERM",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "nfet_06v0_nvt",
@@ -1103,25 +1318,25 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "B",
-          "x": 2.0,
+          "x": 0.0,
           "y": 0.0,
           "direction": "in"
         }
@@ -1129,7 +1344,15 @@
       "symbol": "GF180MCUD_nfet_06v0_nvt",
       "selectors": [
         "nfet_06v0_nvt"
-      ]
+      ],
+      "resolved_symbol": "NMOS_4TERM",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "nfet_10v0_asym",
@@ -1146,25 +1369,25 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "B",
-          "x": 2.0,
+          "x": 0.0,
           "y": 0.0,
           "direction": "in"
         }
@@ -1172,7 +1395,15 @@
       "symbol": "GF180MCUD_nfet_10v0_asym",
       "selectors": [
         "nfet_10v0_asym"
-      ]
+      ],
+      "resolved_symbol": "NMOS_4TERM",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "nplus_u",
@@ -1189,13 +1420,13 @@
         {
           "name": "M",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "P",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
@@ -1208,7 +1439,14 @@
       "symbol": "GF180MCUD_nplus_u",
       "selectors": [
         "nplus_u"
-      ]
+      ],
+      "resolved_symbol": "RESISTOR_3TERM",
+      "symbol_terminals": [
+        "n",
+        "p",
+        "sub"
+      ],
+      "symbol_package": "rnl-std-basic"
     },
     {
       "cell": "npn_00p54x02p00",
@@ -1225,25 +1463,25 @@
       "pins": [
         {
           "name": "C",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "B",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "E",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "S",
-          "x": 2.0,
+          "x": 1.0,
           "y": 0.0,
           "direction": "in"
         }
@@ -1251,7 +1489,15 @@
       "symbol": "GF180MCUD_npn_00p54x02p00",
       "selectors": [
         "npn_00p54x02p00"
-      ]
+      ],
+      "resolved_symbol": "NPN_4TERM",
+      "symbol_terminals": [
+        "c",
+        "b",
+        "e",
+        "s"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "npn_00p54x04p00",
@@ -1268,25 +1514,25 @@
       "pins": [
         {
           "name": "C",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "B",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "E",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "S",
-          "x": 2.0,
+          "x": 1.0,
           "y": 0.0,
           "direction": "in"
         }
@@ -1294,7 +1540,15 @@
       "symbol": "GF180MCUD_npn_00p54x04p00",
       "selectors": [
         "npn_00p54x04p00"
-      ]
+      ],
+      "resolved_symbol": "NPN_4TERM",
+      "symbol_terminals": [
+        "c",
+        "b",
+        "e",
+        "s"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "npn_00p54x08p00",
@@ -1311,25 +1565,25 @@
       "pins": [
         {
           "name": "C",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "B",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "E",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "S",
-          "x": 2.0,
+          "x": 1.0,
           "y": 0.0,
           "direction": "in"
         }
@@ -1337,7 +1591,15 @@
       "symbol": "GF180MCUD_npn_00p54x08p00",
       "selectors": [
         "npn_00p54x08p00"
-      ]
+      ],
+      "resolved_symbol": "NPN_4TERM",
+      "symbol_terminals": [
+        "c",
+        "b",
+        "e",
+        "s"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "npn_00p54x16p00",
@@ -1354,25 +1616,25 @@
       "pins": [
         {
           "name": "C",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "B",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "E",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "S",
-          "x": 2.0,
+          "x": 1.0,
           "y": 0.0,
           "direction": "in"
         }
@@ -1380,7 +1642,15 @@
       "symbol": "GF180MCUD_npn_00p54x16p00",
       "selectors": [
         "npn_00p54x16p00"
-      ]
+      ],
+      "resolved_symbol": "NPN_4TERM",
+      "symbol_terminals": [
+        "c",
+        "b",
+        "e",
+        "s"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "npn_05p00x05p00",
@@ -1397,25 +1667,25 @@
       "pins": [
         {
           "name": "C",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "B",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "E",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "S",
-          "x": 2.0,
+          "x": 1.0,
           "y": 0.0,
           "direction": "in"
         }
@@ -1423,7 +1693,15 @@
       "symbol": "GF180MCUD_npn_05p00x05p00",
       "selectors": [
         "npn_05p00x05p00"
-      ]
+      ],
+      "resolved_symbol": "NPN_4TERM",
+      "symbol_terminals": [
+        "c",
+        "b",
+        "e",
+        "s"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "npn_10p00x10p00",
@@ -1440,25 +1718,25 @@
       "pins": [
         {
           "name": "C",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "B",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "E",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "S",
-          "x": 2.0,
+          "x": 1.0,
           "y": 0.0,
           "direction": "in"
         }
@@ -1466,7 +1744,15 @@
       "symbol": "GF180MCUD_npn_10p00x10p00",
       "selectors": [
         "npn_10p00x10p00"
-      ]
+      ],
+      "resolved_symbol": "NPN_4TERM",
+      "symbol_terminals": [
+        "c",
+        "b",
+        "e",
+        "s"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "npolyf_s",
@@ -1483,13 +1769,13 @@
         {
           "name": "M",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "P",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
@@ -1502,7 +1788,14 @@
       "symbol": "GF180MCUD_npolyf_s",
       "selectors": [
         "npolyf_s"
-      ]
+      ],
+      "resolved_symbol": "RESISTOR_3TERM",
+      "symbol_terminals": [
+        "n",
+        "p",
+        "sub"
+      ],
+      "symbol_package": "rnl-std-basic"
     },
     {
       "cell": "npolyf_u",
@@ -1519,13 +1812,13 @@
         {
           "name": "M",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "P",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
@@ -1538,7 +1831,14 @@
       "symbol": "GF180MCUD_npolyf_u",
       "selectors": [
         "npolyf_u"
-      ]
+      ],
+      "resolved_symbol": "RESISTOR_3TERM",
+      "symbol_terminals": [
+        "n",
+        "p",
+        "sub"
+      ],
+      "symbol_package": "rnl-std-basic"
     },
     {
       "cell": "nwell",
@@ -1555,13 +1855,13 @@
         {
           "name": "M",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "P",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
@@ -1574,7 +1874,14 @@
       "symbol": "GF180MCUD_nwell",
       "selectors": [
         "nwell"
-      ]
+      ],
+      "resolved_symbol": "RESISTOR_3TERM",
+      "symbol_terminals": [
+        "n",
+        "p",
+        "sub"
+      ],
+      "symbol_package": "rnl-std-basic"
     },
     {
       "cell": "pfet3_03v3",
@@ -1590,20 +1897,20 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         }
       ],
@@ -1611,7 +1918,14 @@
       "symbol": "GF180MCUD_pfet3_03v3",
       "selectors": [
         "pfet3_03v3"
-      ]
+      ],
+      "resolved_symbol": "PMOS",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "pfet3_03v3_dss",
@@ -1627,20 +1941,20 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         }
       ],
@@ -1648,7 +1962,14 @@
       "symbol": "GF180MCUD_pfet3_03v3_dss",
       "selectors": [
         "pfet3_03v3_dss"
-      ]
+      ],
+      "resolved_symbol": "PMOS",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "pfet3_05v0",
@@ -1664,20 +1985,20 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         }
       ],
@@ -1685,7 +2006,14 @@
       "symbol": "GF180MCUD_pfet3_05v0",
       "selectors": [
         "pfet3_05v0"
-      ]
+      ],
+      "resolved_symbol": "PMOS",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "pfet3_06v0",
@@ -1701,20 +2029,20 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         }
       ],
@@ -1722,7 +2050,14 @@
       "symbol": "GF180MCUD_pfet3_06v0",
       "selectors": [
         "pfet3_06v0"
-      ]
+      ],
+      "resolved_symbol": "PMOS",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "pfet3_06v0_dss",
@@ -1738,20 +2073,20 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         }
       ],
@@ -1759,7 +2094,14 @@
       "symbol": "GF180MCUD_pfet3_06v0_dss",
       "selectors": [
         "pfet3_06v0_dss"
-      ]
+      ],
+      "resolved_symbol": "PMOS",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "pfet3_10v0_asym",
@@ -1775,20 +2117,20 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         }
       ],
@@ -1796,7 +2138,14 @@
       "symbol": "GF180MCUD_pfet3_10v0_asym",
       "selectors": [
         "pfet3_10v0_asym"
-      ]
+      ],
+      "resolved_symbol": "PMOS",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "pfet_03v3",
@@ -1813,25 +2162,25 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "B",
-          "x": 2.0,
+          "x": 0.0,
           "y": 0.0,
           "direction": "in"
         }
@@ -1839,7 +2188,15 @@
       "symbol": "GF180MCUD_pfet_03v3",
       "selectors": [
         "pfet_03v3"
-      ]
+      ],
+      "resolved_symbol": "PMOS_4TERM",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "pfet_03v3_dss",
@@ -1856,25 +2213,25 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "B",
-          "x": 2.0,
+          "x": 0.0,
           "y": 0.0,
           "direction": "in"
         }
@@ -1882,7 +2239,15 @@
       "symbol": "GF180MCUD_pfet_03v3_dss",
       "selectors": [
         "pfet_03v3_dss"
-      ]
+      ],
+      "resolved_symbol": "PMOS_4TERM",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "pfet_05v0",
@@ -1899,25 +2264,25 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "B",
-          "x": 2.0,
+          "x": 0.0,
           "y": 0.0,
           "direction": "in"
         }
@@ -1925,7 +2290,15 @@
       "symbol": "GF180MCUD_pfet_05v0",
       "selectors": [
         "pfet_05v0"
-      ]
+      ],
+      "resolved_symbol": "PMOS_4TERM",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "pfet_06v0",
@@ -1942,25 +2315,25 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "B",
-          "x": 2.0,
+          "x": 0.0,
           "y": 0.0,
           "direction": "in"
         }
@@ -1968,7 +2341,15 @@
       "symbol": "GF180MCUD_pfet_06v0",
       "selectors": [
         "pfet_06v0"
-      ]
+      ],
+      "resolved_symbol": "PMOS_4TERM",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "pfet_06v0_dss",
@@ -1985,25 +2366,25 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "B",
-          "x": 2.0,
+          "x": 0.0,
           "y": 0.0,
           "direction": "in"
         }
@@ -2011,7 +2392,15 @@
       "symbol": "GF180MCUD_pfet_06v0_dss",
       "selectors": [
         "pfet_06v0_dss"
-      ]
+      ],
+      "resolved_symbol": "PMOS_4TERM",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "pfet_10v0_asym",
@@ -2028,25 +2417,25 @@
       "pins": [
         {
           "name": "D",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "G",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "S",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "B",
-          "x": 2.0,
+          "x": 0.0,
           "y": 0.0,
           "direction": "in"
         }
@@ -2054,7 +2443,15 @@
       "symbol": "GF180MCUD_pfet_10v0_asym",
       "selectors": [
         "pfet_10v0_asym"
-      ]
+      ],
+      "resolved_symbol": "PMOS_4TERM",
+      "symbol_terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "pnp_05p00x00p42",
@@ -2070,27 +2467,34 @@
       "pins": [
         {
           "name": "C",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "B",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "E",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         }
       ],
       "symbol": "GF180MCUD_pnp_05p00x00p42",
       "selectors": [
         "pnp_05p00x00p42"
-      ]
+      ],
+      "resolved_symbol": "PNP",
+      "symbol_terminals": [
+        "c",
+        "b",
+        "e"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "pnp_05p00x05p00",
@@ -2106,27 +2510,34 @@
       "pins": [
         {
           "name": "C",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "B",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "E",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         }
       ],
       "symbol": "GF180MCUD_pnp_05p00x05p00",
       "selectors": [
         "pnp_05p00x05p00"
-      ]
+      ],
+      "resolved_symbol": "PNP",
+      "symbol_terminals": [
+        "c",
+        "b",
+        "e"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "pnp_10p00x00p42",
@@ -2142,27 +2553,34 @@
       "pins": [
         {
           "name": "C",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "B",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "E",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         }
       ],
       "symbol": "GF180MCUD_pnp_10p00x00p42",
       "selectors": [
         "pnp_10p00x00p42"
-      ]
+      ],
+      "resolved_symbol": "PNP",
+      "symbol_terminals": [
+        "c",
+        "b",
+        "e"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "pnp_10p00x10p00",
@@ -2178,27 +2596,34 @@
       "pins": [
         {
           "name": "C",
-          "x": 2.0,
-          "y": -3.0,
+          "x": 0.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "B",
-          "x": -2.0,
+          "x": -3.0,
           "y": 0.0,
           "direction": "in"
         },
         {
           "name": "E",
-          "x": 2.0,
-          "y": 3.0,
+          "x": 0.0,
+          "y": 2.0,
           "direction": "inout"
         }
       ],
       "symbol": "GF180MCUD_pnp_10p00x10p00",
       "selectors": [
         "pnp_10p00x10p00"
-      ]
+      ],
+      "resolved_symbol": "PNP",
+      "symbol_terminals": [
+        "c",
+        "b",
+        "e"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     },
     {
       "cell": "pplus_u",
@@ -2215,13 +2640,13 @@
         {
           "name": "M",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "P",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
@@ -2234,7 +2659,14 @@
       "symbol": "GF180MCUD_pplus_u",
       "selectors": [
         "pplus_u"
-      ]
+      ],
+      "resolved_symbol": "RESISTOR_3TERM",
+      "symbol_terminals": [
+        "n",
+        "p",
+        "sub"
+      ],
+      "symbol_package": "rnl-std-basic"
     },
     {
       "cell": "ppolyf_s",
@@ -2251,13 +2683,13 @@
         {
           "name": "M",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "P",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
@@ -2270,7 +2702,14 @@
       "symbol": "GF180MCUD_ppolyf_s",
       "selectors": [
         "ppolyf_s"
-      ]
+      ],
+      "resolved_symbol": "RESISTOR_3TERM",
+      "symbol_terminals": [
+        "n",
+        "p",
+        "sub"
+      ],
+      "symbol_package": "rnl-std-basic"
     },
     {
       "cell": "ppolyf_u",
@@ -2287,13 +2726,13 @@
         {
           "name": "M",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "P",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
@@ -2306,7 +2745,14 @@
       "symbol": "GF180MCUD_ppolyf_u",
       "selectors": [
         "ppolyf_u"
-      ]
+      ],
+      "resolved_symbol": "RESISTOR_3TERM",
+      "symbol_terminals": [
+        "n",
+        "p",
+        "sub"
+      ],
+      "symbol_package": "rnl-std-basic"
     },
     {
       "cell": "ppolyf_u_1k",
@@ -2323,13 +2769,13 @@
         {
           "name": "M",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "P",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
@@ -2342,7 +2788,14 @@
       "symbol": "GF180MCUD_ppolyf_u_1k",
       "selectors": [
         "ppolyf_u_1k"
-      ]
+      ],
+      "resolved_symbol": "RESISTOR_3TERM",
+      "symbol_terminals": [
+        "n",
+        "p",
+        "sub"
+      ],
+      "symbol_package": "rnl-std-basic"
     },
     {
       "cell": "ppolyf_u_1k_6p0",
@@ -2359,13 +2812,13 @@
         {
           "name": "M",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "P",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
@@ -2378,7 +2831,14 @@
       "symbol": "GF180MCUD_ppolyf_u_1k_6p0",
       "selectors": [
         "ppolyf_u_1k_6p0"
-      ]
+      ],
+      "resolved_symbol": "RESISTOR_3TERM",
+      "symbol_terminals": [
+        "n",
+        "p",
+        "sub"
+      ],
+      "symbol_package": "rnl-std-basic"
     },
     {
       "cell": "ppolyf_u_2k",
@@ -2395,13 +2855,13 @@
         {
           "name": "M",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "P",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
@@ -2414,7 +2874,14 @@
       "symbol": "GF180MCUD_ppolyf_u_2k",
       "selectors": [
         "ppolyf_u_2k"
-      ]
+      ],
+      "resolved_symbol": "RESISTOR_3TERM",
+      "symbol_terminals": [
+        "n",
+        "p",
+        "sub"
+      ],
+      "symbol_package": "rnl-std-basic"
     },
     {
       "cell": "ppolyf_u_2k_6p0",
@@ -2431,13 +2898,13 @@
         {
           "name": "M",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "P",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
@@ -2450,7 +2917,14 @@
       "symbol": "GF180MCUD_ppolyf_u_2k_6p0",
       "selectors": [
         "ppolyf_u_2k_6p0"
-      ]
+      ],
+      "resolved_symbol": "RESISTOR_3TERM",
+      "symbol_terminals": [
+        "n",
+        "p",
+        "sub"
+      ],
+      "symbol_package": "rnl-std-basic"
     },
     {
       "cell": "ppolyf_u_3k",
@@ -2467,13 +2941,13 @@
         {
           "name": "M",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "P",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
@@ -2486,7 +2960,14 @@
       "symbol": "GF180MCUD_ppolyf_u_3k",
       "selectors": [
         "ppolyf_u_3k"
-      ]
+      ],
+      "resolved_symbol": "RESISTOR_3TERM",
+      "symbol_terminals": [
+        "n",
+        "p",
+        "sub"
+      ],
+      "symbol_package": "rnl-std-basic"
     },
     {
       "cell": "rm1",
@@ -2502,20 +2983,26 @@
         {
           "name": "M",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "P",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         }
       ],
       "symbol": "GF180MCUD_rm1",
       "selectors": [
         "rm1"
-      ]
+      ],
+      "resolved_symbol": "RESISTOR",
+      "symbol_terminals": [
+        "n",
+        "p"
+      ],
+      "symbol_package": "rnl-std-basic"
     },
     {
       "cell": "rm2",
@@ -2531,20 +3018,26 @@
         {
           "name": "M",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "P",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         }
       ],
       "symbol": "GF180MCUD_rm2",
       "selectors": [
         "rm2"
-      ]
+      ],
+      "resolved_symbol": "RESISTOR",
+      "symbol_terminals": [
+        "n",
+        "p"
+      ],
+      "symbol_package": "rnl-std-basic"
     },
     {
       "cell": "rm3",
@@ -2560,20 +3053,26 @@
         {
           "name": "M",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         },
         {
           "name": "P",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         }
       ],
       "symbol": "GF180MCUD_rm3",
       "selectors": [
         "rm3"
-      ]
+      ],
+      "resolved_symbol": "RESISTOR",
+      "symbol_terminals": [
+        "n",
+        "p"
+      ],
+      "symbol_package": "rnl-std-basic"
     },
     {
       "cell": "sc_diode",
@@ -2589,20 +3088,26 @@
         {
           "name": "p",
           "x": 0.0,
-          "y": 3.0,
+          "y": 2.0,
           "direction": "inout"
         },
         {
           "name": "m",
           "x": 0.0,
-          "y": -3.0,
+          "y": -2.0,
           "direction": "inout"
         }
       ],
       "symbol": "GF180MCUD_sc_diode",
       "selectors": [
         "sc_diode"
-      ]
+      ],
+      "resolved_symbol": "SCHOTTKY_DIODE",
+      "symbol_terminals": [
+        "a",
+        "k"
+      ],
+      "symbol_package": "rnl-std-semiconductors"
     }
   ]
 }

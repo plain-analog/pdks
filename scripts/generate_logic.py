@@ -166,7 +166,7 @@ def generate(node, checkout=None):
                               width_um=w, height_um=h, devices=len(body),
                               gds=f"gds/{part}.gds", master=part, native_master=master,
                               pin_aliases=names)
-    package = symbols(dst, node)
+    package = symbols(dst, node, portable=portable)
     write(dst/"cells.sp", "\n".join(spice))
     write(dst/"catalog.json", json.dumps(dict(schema="plain-analog-stdcells/1", pdk_id=node,
           package=package, native_catalog="native/catalog.json", cells=portable), indent=2))

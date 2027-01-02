@@ -99,7 +99,7 @@
         "frontend/symbols/example.sp",
         "frontend/symbols/README.md"
       ],
-      "notes": "RNL 0.4 symbols and catalog generated for every extracted public subcircuit interface, preserving upstream terminal order."
+      "notes": "34 device and 84 native logic interfaces. RNL 0.4 standard drawings and local exceptions preserve upstream terminal order."
     },
     "layout": {
       "status": "ready",

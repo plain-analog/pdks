@@ -120,16 +120,12 @@
   @DEVICE(name="*", model="sg13g2_sdfrbp_2", terminals=["Q", "Q_N", "CLK", "D", "RESET_B", "SCD", "SCE", "VDD", "VSS"], type="stdcell");
   @DEVICE(name="*", model="sg13g2_sdfrbpq_1", terminals=["Q", "CLK", "D", "RESET_B", "SCD", "SCE", "VDD", "VSS"], type="stdcell");
   @DEVICE(name="*", model="sg13g2_sdfrbpq_2", terminals=["Q", "CLK", "D", "RESET_B", "SCD", "SCE", "VDD", "VSS"], type="stdcell");
+  @USE-PACKAGE(name="rnl-std-basic", version="0.4");
+  @USE-PACKAGE(name="rnl-std-logic", version="0.4");
+  @USE-PACKAGE(name="rnl-std-semiconductors", version="0.4");
 }
 @RNL {
-  $IHP_SG13G2_npn13G2 = @DEFINE-SYMBOL {
-    %c = (-3, 0) @PIN(terminal="c", direction="left");
-    %b = (3, 0) @PIN(terminal="b", direction="right");
-    %e = (0, 3) @PIN(terminal="e", direction="up");
-    %bn = (0, -3) @PIN(terminal="bn", direction="down");
-    (0, 0) @RECTANGLE(width=3, height=3);
-  };
-  # @SELECT-INSTANCE(model="npn13G2", recursive=true) => @SET-SYMBOL $IHP_SG13G2_npn13G2;
+  # @SELECT-INSTANCE(model="npn13G2", recursive=true) => @SET-SYMBOL(terminals=["c", "b", "e", "s"]) $NPN_4TERM => @TEXT("${model}", key="model", size=0.85);
   $IHP_SG13G2_npn13G2_5t = @DEFINE-SYMBOL {
     %c = (-3, 0) @PIN(terminal="c", direction="left");
     %b = (3, 0) @PIN(terminal="b", direction="right");
@@ -139,14 +135,7 @@
     (0, 0) @RECTANGLE(width=3, height=3);
   };
   # @SELECT-INSTANCE(model="npn13G2_5t", recursive=true) => @SET-SYMBOL $IHP_SG13G2_npn13G2_5t;
-  $IHP_SG13G2_npn13G2l = @DEFINE-SYMBOL {
-    %c = (-3, 0) @PIN(terminal="c", direction="left");
-    %b = (3, 0) @PIN(terminal="b", direction="right");
-    %e = (0, 3) @PIN(terminal="e", direction="up");
-    %bn = (0, -3) @PIN(terminal="bn", direction="down");
-    (0, 0) @RECTANGLE(width=3, height=3);
-  };
-  # @SELECT-INSTANCE(model="npn13G2l", recursive=true) => @SET-SYMBOL $IHP_SG13G2_npn13G2l;
+  # @SELECT-INSTANCE(model="npn13G2l", recursive=true) => @SET-SYMBOL(terminals=["c", "b", "e", "s"]) $NPN_4TERM => @TEXT("${model}", key="model", size=0.85);
   $IHP_SG13G2_npn13G2l_5t = @DEFINE-SYMBOL {
     %c = (-3, 0) @PIN(terminal="c", direction="left");
     %b = (3, 0) @PIN(terminal="b", direction="right");
@@ -156,14 +145,7 @@
     (0, 0) @RECTANGLE(width=3, height=3);
   };
   # @SELECT-INSTANCE(model="npn13G2l_5t", recursive=true) => @SET-SYMBOL $IHP_SG13G2_npn13G2l_5t;
-  $IHP_SG13G2_npn13G2v = @DEFINE-SYMBOL {
-    %c = (-3, 0) @PIN(terminal="c", direction="left");
-    %b = (3, 0) @PIN(terminal="b", direction="right");
-    %e = (0, 3) @PIN(terminal="e", direction="up");
-    %bn = (0, -3) @PIN(terminal="bn", direction="down");
-    (0, 0) @RECTANGLE(width=3, height=3);
-  };
-  # @SELECT-INSTANCE(model="npn13G2v", recursive=true) => @SET-SYMBOL $IHP_SG13G2_npn13G2v;
+  # @SELECT-INSTANCE(model="npn13G2v", recursive=true) => @SET-SYMBOL(terminals=["c", "b", "e", "s"]) $NPN_4TERM => @TEXT("${model}", key="model", size=0.85);
   $IHP_SG13G2_npn13G2v_5t = @DEFINE-SYMBOL {
     %c = (-3, 0) @PIN(terminal="c", direction="left");
     %b = (3, 0) @PIN(terminal="b", direction="right");
@@ -173,26 +155,9 @@
     (0, 0) @RECTANGLE(width=3, height=3);
   };
   # @SELECT-INSTANCE(model="npn13G2v_5t", recursive=true) => @SET-SYMBOL $IHP_SG13G2_npn13G2v_5t;
-  $IHP_SG13G2_pnpMPA = @DEFINE-SYMBOL {
-    %c = (-3, 0) @PIN(terminal="c", direction="left");
-    %b = (3, 0) @PIN(terminal="b", direction="right");
-    %e = (0, 3) @PIN(terminal="e", direction="up");
-    (0, 0) @RECTANGLE(width=3, height=3);
-  };
-  # @SELECT-INSTANCE(model="pnpMPA", recursive=true) => @SET-SYMBOL $IHP_SG13G2_pnpMPA;
-  $IHP_SG13G2_cap_cmim = @DEFINE-SYMBOL {
-    %PLUS = (-3, 0) @PIN(terminal="PLUS", direction="left");
-    %MINUS = (3, 0) @PIN(terminal="MINUS", direction="right");
-    (0, 0) @RECTANGLE(width=3, height=3);
-  };
-  # @SELECT-INSTANCE(model="cap_cmim", recursive=true) => @SET-SYMBOL $IHP_SG13G2_cap_cmim;
-  $IHP_SG13G2_cap_rfcmim = @DEFINE-SYMBOL {
-    %PLUS = (-3, 0) @PIN(terminal="PLUS", direction="left");
-    %MINUS = (3, 0) @PIN(terminal="MINUS", direction="right");
-    %bn = (0, 3) @PIN(terminal="bn", direction="up");
-    (0, 0) @RECTANGLE(width=3, height=3);
-  };
-  # @SELECT-INSTANCE(model="cap_rfcmim", recursive=true) => @SET-SYMBOL $IHP_SG13G2_cap_rfcmim;
+  # @SELECT-INSTANCE(model="pnpMPA", recursive=true) => @SET-SYMBOL(terminals=["c", "b", "e"]) $PNP => @TEXT("${model}", key="model", size=0.85);
+  # @SELECT-INSTANCE(model="cap_cmim", recursive=true) => @SET-SYMBOL(terminals=["p", "n"]) $CAPACITOR;
+  # @SELECT-INSTANCE(model="cap_rfcmim", recursive=true) => @SET-SYMBOL(terminals=["p", "n", "sub"]) $CAPACITOR_3TERM;
   $IHP_SG13G2_sg13_hv_svaricap = @DEFINE-SYMBOL {
     %G1 = (-3, 0) @PIN(terminal="G1", direction="left");
     %W = (3, 0) @PIN(terminal="W", direction="right");
@@ -201,18 +166,8 @@
     (0, 0) @RECTANGLE(width=3, height=3);
   };
   # @SELECT-INSTANCE(model="sg13_hv_svaricap", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13_hv_svaricap;
-  $IHP_SG13G2_dantenna = @DEFINE-SYMBOL {
-    %T1 = (-3, 0) @PIN(terminal="T1", direction="left");
-    %T2 = (3, 0) @PIN(terminal="T2", direction="right");
-    (0, 0) @RECTANGLE(width=3, height=3);
-  };
-  # @SELECT-INSTANCE(model="dantenna", recursive=true) => @SET-SYMBOL $IHP_SG13G2_dantenna;
-  $IHP_SG13G2_ddnwpsub = @DEFINE-SYMBOL {
-    %NWell = (-3, 0) @PIN(terminal="NWell", direction="left");
-    %bn = (3, 0) @PIN(terminal="bn", direction="right");
-    (0, 0) @RECTANGLE(width=3, height=3);
-  };
-  # @SELECT-INSTANCE(model="ddnwpsub", recursive=true) => @SET-SYMBOL $IHP_SG13G2_ddnwpsub;
+  # @SELECT-INSTANCE(model="dantenna", recursive=true) => @SET-SYMBOL(terminals=["a", "k"]) $DIODE => @TEXT("${model}", key="model", size=0.85);
+  # @SELECT-INSTANCE(model="ddnwpsub", recursive=true) => @SET-SYMBOL(terminals=["k", "a"]) $DIODE => @TEXT("${model}", key="model", size=0.85);
   $IHP_SG13G2_diodevdd_2kv = @DEFINE-SYMBOL {
     %VDD = (-3, 0) @PIN(terminal="VDD", direction="left");
     %PAD = (3, 0) @PIN(terminal="PAD", direction="right");
@@ -241,18 +196,8 @@
     (0, 0) @RECTANGLE(width=3, height=3);
   };
   # @SELECT-INSTANCE(model="diodevss_4kv", recursive=true) => @SET-SYMBOL $IHP_SG13G2_diodevss_4kv;
-  $IHP_SG13G2_dpantenna = @DEFINE-SYMBOL {
-    %T1 = (-3, 0) @PIN(terminal="T1", direction="left");
-    %T2 = (3, 0) @PIN(terminal="T2", direction="right");
-    (0, 0) @RECTANGLE(width=3, height=3);
-  };
-  # @SELECT-INSTANCE(model="dpantenna", recursive=true) => @SET-SYMBOL $IHP_SG13G2_dpantenna;
-  $IHP_SG13G2_dpwdnw = @DEFINE-SYMBOL {
-    %isosub = (-3, 0) @PIN(terminal="isosub", direction="left");
-    %NWell = (3, 0) @PIN(terminal="NWell", direction="right");
-    (0, 0) @RECTANGLE(width=3, height=3);
-  };
-  # @SELECT-INSTANCE(model="dpwdnw", recursive=true) => @SET-SYMBOL $IHP_SG13G2_dpwdnw;
+  # @SELECT-INSTANCE(model="dpantenna", recursive=true) => @SET-SYMBOL(terminals=["a", "k"]) $DIODE => @TEXT("${model}", key="model", size=0.85);
+  # @SELECT-INSTANCE(model="dpwdnw", recursive=true) => @SET-SYMBOL(terminals=["a", "k"]) $DIODE => @TEXT("${model}", key="model", size=0.85);
   $IHP_SG13G2_schottky_nbl1 = @DEFINE-SYMBOL {
     %A = (-3, 0) @PIN(terminal="A", direction="left");
     %C = (3, 0) @PIN(terminal="C", direction="right");
@@ -277,83 +222,17 @@
     (0, 0) @RECTANGLE(width=3, height=3);
   };
   # @SELECT-INSTANCE(model="nmoscl_4", recursive=true) => @SET-SYMBOL $IHP_SG13G2_nmoscl_4;
-  $IHP_SG13G2_sg13_hv_nmos = @DEFINE-SYMBOL {
-    %d = (-3, 0) @PIN(terminal="d", direction="left");
-    %g = (3, 0) @PIN(terminal="g", direction="right");
-    %s = (0, 3) @PIN(terminal="s", direction="up");
-    %b = (0, -3) @PIN(terminal="b", direction="down");
-    (0, 0) @RECTANGLE(width=3, height=3);
-  };
-  # @SELECT-INSTANCE(model="sg13_hv_nmos", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13_hv_nmos;
-  $IHP_SG13G2_sg13_hv_pmos = @DEFINE-SYMBOL {
-    %d = (-3, 0) @PIN(terminal="d", direction="left");
-    %g = (3, 0) @PIN(terminal="g", direction="right");
-    %s = (0, 3) @PIN(terminal="s", direction="up");
-    %b = (0, -3) @PIN(terminal="b", direction="down");
-    (0, 0) @RECTANGLE(width=3, height=3);
-  };
-  # @SELECT-INSTANCE(model="sg13_hv_pmos", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13_hv_pmos;
-  $IHP_SG13G2_sg13_lv_nmos = @DEFINE-SYMBOL {
-    %d = (-3, 0) @PIN(terminal="d", direction="left");
-    %g = (3, 0) @PIN(terminal="g", direction="right");
-    %s = (0, 3) @PIN(terminal="s", direction="up");
-    %b = (0, -3) @PIN(terminal="b", direction="down");
-    (0, 0) @RECTANGLE(width=3, height=3);
-  };
-  # @SELECT-INSTANCE(model="sg13_lv_nmos", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13_lv_nmos;
-  $IHP_SG13G2_sg13_lv_pmos = @DEFINE-SYMBOL {
-    %d = (-3, 0) @PIN(terminal="d", direction="left");
-    %g = (3, 0) @PIN(terminal="g", direction="right");
-    %s = (0, 3) @PIN(terminal="s", direction="up");
-    %b = (0, -3) @PIN(terminal="b", direction="down");
-    (0, 0) @RECTANGLE(width=3, height=3);
-  };
-  # @SELECT-INSTANCE(model="sg13_lv_pmos", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13_lv_pmos;
-  $IHP_SG13G2_ntap1 = @DEFINE-SYMBOL {
-    %T1 = (-3, 0) @PIN(terminal="T1", direction="left");
-    %T2 = (3, 0) @PIN(terminal="T2", direction="right");
-    (0, 0) @RECTANGLE(width=3, height=3);
-  };
-  # @SELECT-INSTANCE(model="ntap1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_ntap1;
-  $IHP_SG13G2_ptap1 = @DEFINE-SYMBOL {
-    %T1 = (-3, 0) @PIN(terminal="T1", direction="left");
-    %T2 = (3, 0) @PIN(terminal="T2", direction="right");
-    (0, 0) @RECTANGLE(width=3, height=3);
-  };
-  # @SELECT-INSTANCE(model="ptap1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_ptap1;
-  $IHP_SG13G2_rhigh = @DEFINE-SYMBOL {
-    %T1 = (-3, 0) @PIN(terminal="T1", direction="left");
-    %T2 = (3, 0) @PIN(terminal="T2", direction="right");
-    %bn = (0, 3) @PIN(terminal="bn", direction="up");
-    (0, 0) @RECTANGLE(width=3, height=3);
-  };
-  # @SELECT-INSTANCE(model="rhigh", recursive=true) => @SET-SYMBOL $IHP_SG13G2_rhigh;
-  $IHP_SG13G2_Rparasitic = @DEFINE-SYMBOL {
-    %T1 = (-3, 0) @PIN(terminal="T1", direction="left");
-    %T2 = (3, 0) @PIN(terminal="T2", direction="right");
-    (0, 0) @RECTANGLE(width=3, height=3);
-  };
-  # @SELECT-INSTANCE(model="Rparasitic", recursive=true) => @SET-SYMBOL $IHP_SG13G2_Rparasitic;
-  $IHP_SG13G2_rppd = @DEFINE-SYMBOL {
-    %T1 = (-3, 0) @PIN(terminal="T1", direction="left");
-    %T2 = (3, 0) @PIN(terminal="T2", direction="right");
-    %bn = (0, 3) @PIN(terminal="bn", direction="up");
-    (0, 0) @RECTANGLE(width=3, height=3);
-  };
-  # @SELECT-INSTANCE(model="rppd", recursive=true) => @SET-SYMBOL $IHP_SG13G2_rppd;
-  $IHP_SG13G2_rsil = @DEFINE-SYMBOL {
-    %T1 = (-3, 0) @PIN(terminal="T1", direction="left");
-    %T2 = (3, 0) @PIN(terminal="T2", direction="right");
-    %bn = (0, 3) @PIN(terminal="bn", direction="up");
-    (0, 0) @RECTANGLE(width=3, height=3);
-  };
-  # @SELECT-INSTANCE(model="rsil", recursive=true) => @SET-SYMBOL $IHP_SG13G2_rsil;
-  $IHP_SG13G2_cparasitic = @DEFINE-SYMBOL {
-    %PLUS = (-3, 0) @PIN(terminal="PLUS", direction="left");
-    %MINUS = (3, 0) @PIN(terminal="MINUS", direction="right");
-    (0, 0) @RECTANGLE(width=3, height=3);
-  };
-  # @SELECT-INSTANCE(model="cparasitic", recursive=true) => @SET-SYMBOL $IHP_SG13G2_cparasitic;
+  # @SELECT-INSTANCE(model="sg13_hv_nmos", recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s", "b"]) $NMOS_4TERM => @TEXT("${model}", key="model", size=0.85);
+  # @SELECT-INSTANCE(model="sg13_hv_pmos", recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s", "b"]) $PMOS_4TERM => @TEXT("${model}", key="model", size=0.85);
+  # @SELECT-INSTANCE(model="sg13_lv_nmos", recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s", "b"]) $NMOS_4TERM => @TEXT("${model}", key="model", size=0.85);
+  # @SELECT-INSTANCE(model="sg13_lv_pmos", recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s", "b"]) $PMOS_4TERM => @TEXT("${model}", key="model", size=0.85);
+  # @SELECT-INSTANCE(model="ntap1", recursive=true) => @SET-SYMBOL(terminals=["p", "n"]) $RESISTOR;
+  # @SELECT-INSTANCE(model="ptap1", recursive=true) => @SET-SYMBOL(terminals=["p", "n"]) $RESISTOR;
+  # @SELECT-INSTANCE(model="rhigh", recursive=true) => @SET-SYMBOL(terminals=["p", "n", "sub"]) $RESISTOR_3TERM;
+  # @SELECT-INSTANCE(model="Rparasitic", recursive=true) => @SET-SYMBOL(terminals=["p", "n"]) $RESISTOR;
+  # @SELECT-INSTANCE(model="rppd", recursive=true) => @SET-SYMBOL(terminals=["p", "n", "sub"]) $RESISTOR_3TERM;
+  # @SELECT-INSTANCE(model="rsil", recursive=true) => @SET-SYMBOL(terminals=["p", "n", "sub"]) $RESISTOR_3TERM;
+  # @SELECT-INSTANCE(model="cparasitic", recursive=true) => @SET-SYMBOL(terminals=["p", "n"]) $CAPACITOR;
   $IHP_SG13G2_isolbox = @DEFINE-SYMBOL {
     %isosub = (-3, 0) @PIN(terminal="isosub", direction="left");
     %NWell = (3, 0) @PIN(terminal="NWell", direction="right");
@@ -361,7 +240,6 @@
     (0, 0) @RECTANGLE(width=3, height=3);
   };
   # @SELECT-INSTANCE(model="isolbox", recursive=true) => @SET-SYMBOL $IHP_SG13G2_isolbox;
-
   $IHP_SG13G2_sg13g2_a21o_1 = @DEFINE-SYMBOL {
     %P0 = (-8, 6) @PIN(terminal="A2", direction="left");
     @LINE {(-8, 6) (-5, 6)};
@@ -470,108 +348,12 @@
     ? @TEXT("sg13g2_a221oi_1", key="function", halign="middle") => @PLACE(0, 0);
   };
   # @SELECT-INSTANCE(model="sg13g2_a221oi_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_a221oi_1;
-  $IHP_SG13G2_sg13g2_and2_1 = @DEFINE-SYMBOL {
-    %P0 = (-8, 3) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 3) (-5, 3)};
-    %P1 = (-8, -3) @PIN(terminal="B", direction="left");
-    @LINE {(-8, -3) (-5, -3)};
-    %O0 = (8, 0) @PIN(terminal="X", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_and2_1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_and2_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_and2_1;
-  $IHP_SG13G2_sg13g2_and2_2 = @DEFINE-SYMBOL {
-    %P0 = (-8, 3) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 3) (-5, 3)};
-    %P1 = (-8, -3) @PIN(terminal="B", direction="left");
-    @LINE {(-8, -3) (-5, -3)};
-    %O0 = (8, 0) @PIN(terminal="X", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_and2_2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_and2_2", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_and2_2;
-  $IHP_SG13G2_sg13g2_and3_1 = @DEFINE-SYMBOL {
-    %P0 = (-8, 6) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 6) (-5, 6)};
-    %P1 = (-8, 0) @PIN(terminal="B", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %P2 = (-8, -6) @PIN(terminal="C", direction="left");
-    @LINE {(-8, -6) (-5, -6)};
-    %O0 = (8, 0) @PIN(terminal="X", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_and3_1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_and3_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_and3_1;
-  $IHP_SG13G2_sg13g2_and3_2 = @DEFINE-SYMBOL {
-    %P0 = (-8, 6) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 6) (-5, 6)};
-    %P1 = (-8, 0) @PIN(terminal="B", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %P2 = (-8, -6) @PIN(terminal="C", direction="left");
-    @LINE {(-8, -6) (-5, -6)};
-    %O0 = (8, 0) @PIN(terminal="X", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_and3_2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_and3_2", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_and3_2;
-  $IHP_SG13G2_sg13g2_and4_1 = @DEFINE-SYMBOL {
-    %P0 = (-8, 9) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 9) (-5, 9)};
-    %P1 = (-8, 3) @PIN(terminal="B", direction="left");
-    @LINE {(-8, 3) (-5, 3)};
-    %P2 = (-8, -3) @PIN(terminal="C", direction="left");
-    @LINE {(-8, -3) (-5, -3)};
-    %P3 = (-8, -9) @PIN(terminal="D", direction="left");
-    @LINE {(-8, -9) (-5, -9)};
-    %O0 = (8, 0) @PIN(terminal="X", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_and4_1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_and4_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_and4_1;
-  $IHP_SG13G2_sg13g2_and4_2 = @DEFINE-SYMBOL {
-    %P0 = (-8, 9) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 9) (-5, 9)};
-    %P1 = (-8, 3) @PIN(terminal="B", direction="left");
-    @LINE {(-8, 3) (-5, 3)};
-    %P2 = (-8, -3) @PIN(terminal="C", direction="left");
-    @LINE {(-8, -3) (-5, -3)};
-    %P3 = (-8, -9) @PIN(terminal="D", direction="left");
-    @LINE {(-8, -9) (-5, -9)};
-    %O0 = (8, 0) @PIN(terminal="X", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_and4_2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_and4_2", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_and4_2;
+  # @SELECT-INSTANCE(model="sg13g2_and2_1", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "vp", "vn"]) $AND_2INPUT_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_and2_2", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "vp", "vn"]) $AND_2INPUT_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_and3_1", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "c", "vp", "vn"]) $AND_3INPUT_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_and3_2", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "c", "vp", "vn"]) $AND_3INPUT_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_and4_1", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "c", "d", "vp", "vn"]) $AND_4INPUT_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_and4_2", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "c", "d", "vp", "vn"]) $AND_4INPUT_SUPPLY;
   $IHP_SG13G2_sg13g2_antennanp = @DEFINE-SYMBOL {
     %P0 = (-8, 0) @PIN(terminal="A", direction="left");
     @LINE {(-8, 0) (-5, 0)};
@@ -583,71 +365,11 @@
     ? @TEXT("sg13g2_antennanp", key="function", halign="middle") => @PLACE(0, 0);
   };
   # @SELECT-INSTANCE(model="sg13g2_antennanp", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_antennanp;
-  $IHP_SG13G2_sg13g2_buf_1 = @DEFINE-SYMBOL {
-    %P0 = (-8, 0) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %O0 = (8, 0) @PIN(terminal="X", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_buf_1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_buf_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_buf_1;
-  $IHP_SG13G2_sg13g2_buf_16 = @DEFINE-SYMBOL {
-    %P0 = (-8, 0) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %O0 = (8, 0) @PIN(terminal="X", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_buf_16", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_buf_16", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_buf_16;
-  $IHP_SG13G2_sg13g2_buf_2 = @DEFINE-SYMBOL {
-    %P0 = (-8, 0) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %O0 = (8, 0) @PIN(terminal="X", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_buf_2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_buf_2", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_buf_2;
-  $IHP_SG13G2_sg13g2_buf_4 = @DEFINE-SYMBOL {
-    %P0 = (-8, 0) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %O0 = (8, 0) @PIN(terminal="X", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_buf_4", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_buf_4", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_buf_4;
-  $IHP_SG13G2_sg13g2_buf_8 = @DEFINE-SYMBOL {
-    %P0 = (-8, 0) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %O0 = (8, 0) @PIN(terminal="X", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_buf_8", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_buf_8", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_buf_8;
+  # @SELECT-INSTANCE(model="sg13g2_buf_1", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "vp", "vn"]) $BUFFER_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_buf_16", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "vp", "vn"]) $BUFFER_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_buf_2", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "vp", "vn"]) $BUFFER_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_buf_4", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "vp", "vn"]) $BUFFER_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_buf_8", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "vp", "vn"]) $BUFFER_SUPPLY;
   $IHP_SG13G2_sg13g2_decap_4 = @DEFINE-SYMBOL {
     %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
     @LINE {(0, 6) (0, 3)};
@@ -704,21 +426,7 @@
     ? @TEXT("sg13g2_dfrbp_2", key="function", halign="middle") => @PLACE(0, 0);
   };
   # @SELECT-INSTANCE(model="sg13g2_dfrbp_2", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_dfrbp_2;
-  $IHP_SG13G2_sg13g2_dlhq_1 = @DEFINE-SYMBOL {
-    %P0 = (-8, 3) @PIN(terminal="D", direction="left");
-    @LINE {(-8, 3) (-5, 3)};
-    %P1 = (-8, -3) @PIN(terminal="GATE", direction="left");
-    @LINE {(-8, -3) (-5, -3)};
-    %O0 = (8, 0) @PIN(terminal="Q", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_dlhq_1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_dlhq_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_dlhq_1;
+  # @SELECT-INSTANCE(model="sg13g2_dlhq_1", recursive=true) => @SET-SYMBOL(terminals=["q", "d", "en", "vp", "vn"]) $D_LATCH_Q_ONLY_SUPPLY;
   $IHP_SG13G2_sg13g2_dlhr_1 = @DEFINE-SYMBOL {
     %P0 = (-8, 6) @PIN(terminal="D", direction="left");
     @LINE {(-8, 6) (-5, 6)};
@@ -791,45 +499,9 @@
     ? @TEXT("sg13g2_dllrq_1", key="function", halign="middle") => @PLACE(0, 0);
   };
   # @SELECT-INSTANCE(model="sg13g2_dllrq_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_dllrq_1;
-  $IHP_SG13G2_sg13g2_dlygate4sd1_1 = @DEFINE-SYMBOL {
-    %P0 = (-8, 0) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %O0 = (8, 0) @PIN(terminal="X", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_dlygate4sd1_1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_dlygate4sd1_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_dlygate4sd1_1;
-  $IHP_SG13G2_sg13g2_dlygate4sd2_1 = @DEFINE-SYMBOL {
-    %P0 = (-8, 0) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %O0 = (8, 0) @PIN(terminal="X", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_dlygate4sd2_1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_dlygate4sd2_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_dlygate4sd2_1;
-  $IHP_SG13G2_sg13g2_dlygate4sd3_1 = @DEFINE-SYMBOL {
-    %P0 = (-8, 0) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %O0 = (8, 0) @PIN(terminal="X", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_dlygate4sd3_1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_dlygate4sd3_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_dlygate4sd3_1;
+  # @SELECT-INSTANCE(model="sg13g2_dlygate4sd1_1", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "vp", "vn"]) $DELAY_CELL_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_dlygate4sd2_1", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "vp", "vn"]) $DELAY_CELL_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_dlygate4sd3_1", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "vp", "vn"]) $DELAY_CELL_SUPPLY;
   $IHP_SG13G2_sg13g2_ebufn_2 = @DEFINE-SYMBOL {
     %P0 = (-8, 3) @PIN(terminal="TE_B", direction="left");
     @LINE {(-8, 3) (-5, 3)};
@@ -956,71 +628,11 @@
     ? @TEXT("sg13g2_fill_8", key="function", halign="middle") => @PLACE(0, 0);
   };
   # @SELECT-INSTANCE(model="sg13g2_fill_8", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_fill_8;
-  $IHP_SG13G2_sg13g2_inv_1 = @DEFINE-SYMBOL {
-    %P0 = (-8, 0) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %O0 = (8, 0) @PIN(terminal="Y", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_inv_1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_inv_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_inv_1;
-  $IHP_SG13G2_sg13g2_inv_16 = @DEFINE-SYMBOL {
-    %P0 = (-8, 0) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %O0 = (8, 0) @PIN(terminal="Y", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_inv_16", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_inv_16", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_inv_16;
-  $IHP_SG13G2_sg13g2_inv_2 = @DEFINE-SYMBOL {
-    %P0 = (-8, 0) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %O0 = (8, 0) @PIN(terminal="Y", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_inv_2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_inv_2", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_inv_2;
-  $IHP_SG13G2_sg13g2_inv_4 = @DEFINE-SYMBOL {
-    %P0 = (-8, 0) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %O0 = (8, 0) @PIN(terminal="Y", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_inv_4", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_inv_4", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_inv_4;
-  $IHP_SG13G2_sg13g2_inv_8 = @DEFINE-SYMBOL {
-    %P0 = (-8, 0) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %O0 = (8, 0) @PIN(terminal="Y", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_inv_8", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_inv_8", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_inv_8;
+  # @SELECT-INSTANCE(model="sg13g2_inv_1", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "vp", "vn"]) $INVERTER_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_inv_16", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "vp", "vn"]) $INVERTER_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_inv_2", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "vp", "vn"]) $INVERTER_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_inv_4", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "vp", "vn"]) $INVERTER_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_inv_8", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "vp", "vn"]) $INVERTER_SUPPLY;
   $IHP_SG13G2_sg13g2_lgcp_1 = @DEFINE-SYMBOL {
     %P0 = (-8, 3) @PIN(terminal="GATE", direction="left");
     @LINE {(-8, 3) (-5, 3)};
@@ -1036,40 +648,8 @@
     ? @TEXT("sg13g2_lgcp_1", key="function", halign="middle") => @PLACE(0, 0);
   };
   # @SELECT-INSTANCE(model="sg13g2_lgcp_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_lgcp_1;
-  $IHP_SG13G2_sg13g2_mux2_1 = @DEFINE-SYMBOL {
-    %P0 = (-8, 6) @PIN(terminal="A0", direction="left");
-    @LINE {(-8, 6) (-5, 6)};
-    %P1 = (-8, 0) @PIN(terminal="A1", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %P2 = (-8, -6) @PIN(terminal="S", direction="left");
-    @LINE {(-8, -6) (-5, -6)};
-    %O0 = (8, 0) @PIN(terminal="X", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_mux2_1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_mux2_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_mux2_1;
-  $IHP_SG13G2_sg13g2_mux2_2 = @DEFINE-SYMBOL {
-    %P0 = (-8, 6) @PIN(terminal="A0", direction="left");
-    @LINE {(-8, 6) (-5, 6)};
-    %P1 = (-8, 0) @PIN(terminal="A1", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %P2 = (-8, -6) @PIN(terminal="S", direction="left");
-    @LINE {(-8, -6) (-5, -6)};
-    %O0 = (8, 0) @PIN(terminal="X", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_mux2_2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_mux2_2", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_mux2_2;
+  # @SELECT-INSTANCE(model="sg13g2_mux2_1", recursive=true) => @SET-SYMBOL(terminals=["y", "i0", "i1", "s", "vp", "vn"]) $MUX_2TO1_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_mux2_2", recursive=true) => @SET-SYMBOL(terminals=["y", "i0", "i1", "s", "vp", "vn"]) $MUX_2TO1_SUPPLY;
   $IHP_SG13G2_sg13g2_mux4_1 = @DEFINE-SYMBOL {
     %P0 = (-8, 15) @PIN(terminal="S0", direction="left");
     @LINE {(-8, 15) (-5, 15)};
@@ -1093,36 +673,8 @@
     ? @TEXT("sg13g2_mux4_1", key="function", halign="middle") => @PLACE(0, 0);
   };
   # @SELECT-INSTANCE(model="sg13g2_mux4_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_mux4_1;
-  $IHP_SG13G2_sg13g2_nand2_1 = @DEFINE-SYMBOL {
-    %P0 = (-8, 3) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 3) (-5, 3)};
-    %P1 = (-8, -3) @PIN(terminal="B", direction="left");
-    @LINE {(-8, -3) (-5, -3)};
-    %O0 = (8, 0) @PIN(terminal="Y", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_nand2_1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_nand2_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_nand2_1;
-  $IHP_SG13G2_sg13g2_nand2_2 = @DEFINE-SYMBOL {
-    %P0 = (-8, 3) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 3) (-5, 3)};
-    %P1 = (-8, -3) @PIN(terminal="B", direction="left");
-    @LINE {(-8, -3) (-5, -3)};
-    %O0 = (8, 0) @PIN(terminal="Y", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_nand2_2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_nand2_2", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_nand2_2;
+  # @SELECT-INSTANCE(model="sg13g2_nand2_1", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "vp", "vn"]) $NAND_2INPUT_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_nand2_2", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "vp", "vn"]) $NAND_2INPUT_SUPPLY;
   $IHP_SG13G2_sg13g2_nand2b_1 = @DEFINE-SYMBOL {
     %P0 = (-8, 3) @PIN(terminal="B", direction="left");
     @LINE {(-8, 3) (-5, 3)};
@@ -1153,23 +705,7 @@
     ? @TEXT("sg13g2_nand2b_2", key="function", halign="middle") => @PLACE(0, 0);
   };
   # @SELECT-INSTANCE(model="sg13g2_nand2b_2", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_nand2b_2;
-  $IHP_SG13G2_sg13g2_nand3_1 = @DEFINE-SYMBOL {
-    %P0 = (-8, 6) @PIN(terminal="B", direction="left");
-    @LINE {(-8, 6) (-5, 6)};
-    %P1 = (-8, 0) @PIN(terminal="C", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %P2 = (-8, -6) @PIN(terminal="A", direction="left");
-    @LINE {(-8, -6) (-5, -6)};
-    %O0 = (8, 0) @PIN(terminal="Y", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_nand3_1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_nand3_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_nand3_1;
+  # @SELECT-INSTANCE(model="sg13g2_nand3_1", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "c", "vp", "vn"]) $NAND_3INPUT_SUPPLY;
   $IHP_SG13G2_sg13g2_nand3b_1 = @DEFINE-SYMBOL {
     %P0 = (-8, 6) @PIN(terminal="B", direction="left");
     @LINE {(-8, 6) (-5, 6)};
@@ -1187,55 +723,9 @@
     ? @TEXT("sg13g2_nand3b_1", key="function", halign="middle") => @PLACE(0, 0);
   };
   # @SELECT-INSTANCE(model="sg13g2_nand3b_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_nand3b_1;
-  $IHP_SG13G2_sg13g2_nand4_1 = @DEFINE-SYMBOL {
-    %P0 = (-8, 9) @PIN(terminal="B", direction="left");
-    @LINE {(-8, 9) (-5, 9)};
-    %P1 = (-8, 3) @PIN(terminal="C", direction="left");
-    @LINE {(-8, 3) (-5, 3)};
-    %P2 = (-8, -3) @PIN(terminal="A", direction="left");
-    @LINE {(-8, -3) (-5, -3)};
-    %P3 = (-8, -9) @PIN(terminal="D", direction="left");
-    @LINE {(-8, -9) (-5, -9)};
-    %O0 = (8, 0) @PIN(terminal="Y", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_nand4_1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_nand4_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_nand4_1;
-  $IHP_SG13G2_sg13g2_nor2_1 = @DEFINE-SYMBOL {
-    %P0 = (-8, 3) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 3) (-5, 3)};
-    %P1 = (-8, -3) @PIN(terminal="B", direction="left");
-    @LINE {(-8, -3) (-5, -3)};
-    %O0 = (8, 0) @PIN(terminal="Y", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_nor2_1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_nor2_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_nor2_1;
-  $IHP_SG13G2_sg13g2_nor2_2 = @DEFINE-SYMBOL {
-    %P0 = (-8, 3) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 3) (-5, 3)};
-    %P1 = (-8, -3) @PIN(terminal="B", direction="left");
-    @LINE {(-8, -3) (-5, -3)};
-    %O0 = (8, 0) @PIN(terminal="Y", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_nor2_2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_nor2_2", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_nor2_2;
+  # @SELECT-INSTANCE(model="sg13g2_nand4_1", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "c", "d", "vp", "vn"]) $NAND_4INPUT_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_nor2_1", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "vp", "vn"]) $NOR_2INPUT_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_nor2_2", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "vp", "vn"]) $NOR_2INPUT_SUPPLY;
   $IHP_SG13G2_sg13g2_nor2b_1 = @DEFINE-SYMBOL {
     %P0 = (-8, 3) @PIN(terminal="A", direction="left");
     @LINE {(-8, 3) (-5, 3)};
@@ -1266,78 +756,10 @@
     ? @TEXT("sg13g2_nor2b_2", key="function", halign="middle") => @PLACE(0, 0);
   };
   # @SELECT-INSTANCE(model="sg13g2_nor2b_2", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_nor2b_2;
-  $IHP_SG13G2_sg13g2_nor3_1 = @DEFINE-SYMBOL {
-    %P0 = (-8, 6) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 6) (-5, 6)};
-    %P1 = (-8, 0) @PIN(terminal="B", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %P2 = (-8, -6) @PIN(terminal="C", direction="left");
-    @LINE {(-8, -6) (-5, -6)};
-    %O0 = (8, 0) @PIN(terminal="Y", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_nor3_1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_nor3_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_nor3_1;
-  $IHP_SG13G2_sg13g2_nor3_2 = @DEFINE-SYMBOL {
-    %P0 = (-8, 6) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 6) (-5, 6)};
-    %P1 = (-8, 0) @PIN(terminal="B", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %P2 = (-8, -6) @PIN(terminal="C", direction="left");
-    @LINE {(-8, -6) (-5, -6)};
-    %O0 = (8, 0) @PIN(terminal="Y", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_nor3_2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_nor3_2", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_nor3_2;
-  $IHP_SG13G2_sg13g2_nor4_1 = @DEFINE-SYMBOL {
-    %P0 = (-8, 9) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 9) (-5, 9)};
-    %P1 = (-8, 3) @PIN(terminal="B", direction="left");
-    @LINE {(-8, 3) (-5, 3)};
-    %P2 = (-8, -3) @PIN(terminal="C", direction="left");
-    @LINE {(-8, -3) (-5, -3)};
-    %P3 = (-8, -9) @PIN(terminal="D", direction="left");
-    @LINE {(-8, -9) (-5, -9)};
-    %O0 = (8, 0) @PIN(terminal="Y", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_nor4_1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_nor4_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_nor4_1;
-  $IHP_SG13G2_sg13g2_nor4_2 = @DEFINE-SYMBOL {
-    %P0 = (-8, 9) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 9) (-5, 9)};
-    %P1 = (-8, 3) @PIN(terminal="B", direction="left");
-    @LINE {(-8, 3) (-5, 3)};
-    %P2 = (-8, -3) @PIN(terminal="C", direction="left");
-    @LINE {(-8, -3) (-5, -3)};
-    %P3 = (-8, -9) @PIN(terminal="D", direction="left");
-    @LINE {(-8, -9) (-5, -9)};
-    %O0 = (8, 0) @PIN(terminal="Y", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_nor4_2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_nor4_2", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_nor4_2;
+  # @SELECT-INSTANCE(model="sg13g2_nor3_1", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "c", "vp", "vn"]) $NOR_3INPUT_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_nor3_2", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "c", "vp", "vn"]) $NOR_3INPUT_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_nor4_1", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "c", "d", "vp", "vn"]) $NOR_4INPUT_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_nor4_2", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "c", "d", "vp", "vn"]) $NOR_4INPUT_SUPPLY;
   $IHP_SG13G2_sg13g2_o21ai_1 = @DEFINE-SYMBOL {
     %P0 = (-8, 6) @PIN(terminal="B1", direction="left");
     @LINE {(-8, 6) (-5, 6)};
@@ -1355,108 +777,12 @@
     ? @TEXT("sg13g2_o21ai_1", key="function", halign="middle") => @PLACE(0, 0);
   };
   # @SELECT-INSTANCE(model="sg13g2_o21ai_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_o21ai_1;
-  $IHP_SG13G2_sg13g2_or2_1 = @DEFINE-SYMBOL {
-    %P0 = (-8, 3) @PIN(terminal="B", direction="left");
-    @LINE {(-8, 3) (-5, 3)};
-    %P1 = (-8, -3) @PIN(terminal="A", direction="left");
-    @LINE {(-8, -3) (-5, -3)};
-    %O0 = (8, 0) @PIN(terminal="X", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_or2_1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_or2_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_or2_1;
-  $IHP_SG13G2_sg13g2_or2_2 = @DEFINE-SYMBOL {
-    %P0 = (-8, 3) @PIN(terminal="B", direction="left");
-    @LINE {(-8, 3) (-5, 3)};
-    %P1 = (-8, -3) @PIN(terminal="A", direction="left");
-    @LINE {(-8, -3) (-5, -3)};
-    %O0 = (8, 0) @PIN(terminal="X", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_or2_2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_or2_2", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_or2_2;
-  $IHP_SG13G2_sg13g2_or3_1 = @DEFINE-SYMBOL {
-    %P0 = (-8, 6) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 6) (-5, 6)};
-    %P1 = (-8, 0) @PIN(terminal="B", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %P2 = (-8, -6) @PIN(terminal="C", direction="left");
-    @LINE {(-8, -6) (-5, -6)};
-    %O0 = (8, 0) @PIN(terminal="X", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_or3_1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_or3_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_or3_1;
-  $IHP_SG13G2_sg13g2_or3_2 = @DEFINE-SYMBOL {
-    %P0 = (-8, 6) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 6) (-5, 6)};
-    %P1 = (-8, 0) @PIN(terminal="B", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %P2 = (-8, -6) @PIN(terminal="C", direction="left");
-    @LINE {(-8, -6) (-5, -6)};
-    %O0 = (8, 0) @PIN(terminal="X", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_or3_2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_or3_2", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_or3_2;
-  $IHP_SG13G2_sg13g2_or4_1 = @DEFINE-SYMBOL {
-    %P0 = (-8, 9) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 9) (-5, 9)};
-    %P1 = (-8, 3) @PIN(terminal="B", direction="left");
-    @LINE {(-8, 3) (-5, 3)};
-    %P2 = (-8, -3) @PIN(terminal="C", direction="left");
-    @LINE {(-8, -3) (-5, -3)};
-    %P3 = (-8, -9) @PIN(terminal="D", direction="left");
-    @LINE {(-8, -9) (-5, -9)};
-    %O0 = (8, 0) @PIN(terminal="X", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_or4_1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_or4_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_or4_1;
-  $IHP_SG13G2_sg13g2_or4_2 = @DEFINE-SYMBOL {
-    %P0 = (-8, 9) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 9) (-5, 9)};
-    %P1 = (-8, 3) @PIN(terminal="B", direction="left");
-    @LINE {(-8, 3) (-5, 3)};
-    %P2 = (-8, -3) @PIN(terminal="C", direction="left");
-    @LINE {(-8, -3) (-5, -3)};
-    %P3 = (-8, -9) @PIN(terminal="D", direction="left");
-    @LINE {(-8, -9) (-5, -9)};
-    %O0 = (8, 0) @PIN(terminal="X", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_or4_2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_or4_2", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_or4_2;
+  # @SELECT-INSTANCE(model="sg13g2_or2_1", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "vp", "vn"]) $OR_2INPUT_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_or2_2", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "vp", "vn"]) $OR_2INPUT_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_or3_1", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "c", "vp", "vn"]) $OR_3INPUT_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_or3_2", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "c", "vp", "vn"]) $OR_3INPUT_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_or4_1", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "c", "d", "vp", "vn"]) $OR_4INPUT_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_or4_2", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "c", "d", "vp", "vn"]) $OR_4INPUT_SUPPLY;
   $IHP_SG13G2_sg13g2_sdfbbp_1 = @DEFINE-SYMBOL {
     %P0 = (-8, 15) @PIN(terminal="RESET_B", direction="left");
     @LINE {(-8, 15) (-5, 15)};
@@ -1510,92 +836,12 @@
     ? @TEXT("sg13g2_slgcp_1", key="function", halign="middle") => @PLACE(0, 0);
   };
   # @SELECT-INSTANCE(model="sg13g2_slgcp_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_slgcp_1;
-  $IHP_SG13G2_sg13g2_tiehi = @DEFINE-SYMBOL {
-    %O0 = (8, 0) @PIN(terminal="L_HI", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_tiehi", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_tiehi", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_tiehi;
-  $IHP_SG13G2_sg13g2_tielo = @DEFINE-SYMBOL {
-    %O0 = (8, 0) @PIN(terminal="L_LO", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_tielo", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_tielo", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_tielo;
-  $IHP_SG13G2_sg13g2_xnor2_1 = @DEFINE-SYMBOL {
-    %P0 = (-8, 3) @PIN(terminal="A", direction="left");
-    @LINE {(-8, 3) (-5, 3)};
-    %P1 = (-8, -3) @PIN(terminal="B", direction="left");
-    @LINE {(-8, -3) (-5, -3)};
-    %O0 = (8, 0) @PIN(terminal="Y", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_xnor2_1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_xnor2_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_xnor2_1;
-  $IHP_SG13G2_sg13g2_xor2_1 = @DEFINE-SYMBOL {
-    %P0 = (-8, 3) @PIN(terminal="B", direction="left");
-    @LINE {(-8, 3) (-5, 3)};
-    %P1 = (-8, -3) @PIN(terminal="A", direction="left");
-    @LINE {(-8, -3) (-5, -3)};
-    %O0 = (8, 0) @PIN(terminal="X", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_xor2_1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_xor2_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_xor2_1;
-  $IHP_SG13G2_sg13g2_dfrbpq_1 = @DEFINE-SYMBOL {
-    %P0 = (-8, 6) @PIN(terminal="RESET_B", direction="left");
-    @LINE {(-8, 6) (-5, 6)};
-    %P1 = (-8, 0) @PIN(terminal="D", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %P2 = (-8, -6) @PIN(terminal="CLK", direction="left");
-    @LINE {(-8, -6) (-5, -6)};
-    %O0 = (8, 0) @PIN(terminal="Q", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_dfrbpq_1", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_dfrbpq_1", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_dfrbpq_1;
-  $IHP_SG13G2_sg13g2_dfrbpq_2 = @DEFINE-SYMBOL {
-    %P0 = (-8, 6) @PIN(terminal="RESET_B", direction="left");
-    @LINE {(-8, 6) (-5, 6)};
-    %P1 = (-8, 0) @PIN(terminal="D", direction="left");
-    @LINE {(-8, 0) (-5, 0)};
-    %P2 = (-8, -6) @PIN(terminal="CLK", direction="left");
-    @LINE {(-8, -6) (-5, -6)};
-    %O0 = (8, 0) @PIN(terminal="Q", direction="right");
-    @LINE {(5, 0) (8, 0)};
-    %VDD = (0, 6) @PIN(terminal="VDD", direction="up");
-    @LINE {(0, 6) (0, 3)};
-    %VSS = (0, -6) @PIN(terminal="VSS", direction="down");
-    @LINE {(0, -6) (0, -3)};
-    @LINE {(-5, 3) (5, 3) (5, -3) (-5, -3) (-5, 3)};
-    ? @TEXT("sg13g2_dfrbpq_2", key="function", halign="middle") => @PLACE(0, 0);
-  };
-  # @SELECT-INSTANCE(model="sg13g2_dfrbpq_2", recursive=true) => @SET-SYMBOL $IHP_SG13G2_sg13g2_dfrbpq_2;
+  # @SELECT-INSTANCE(model="sg13g2_tiehi", recursive=true) => @SET-SYMBOL(terminals=["y", "vp", "vn"]) $TIE_HIGH_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_tielo", recursive=true) => @SET-SYMBOL(terminals=["y", "vp", "vn"]) $TIE_LOW_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_xnor2_1", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "vp", "vn"]) $XNOR_2INPUT_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_xor2_1", recursive=true) => @SET-SYMBOL(terminals=["y", "a", "b", "vp", "vn"]) $XOR_2INPUT_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_dfrbpq_1", recursive=true) => @SET-SYMBOL(terminals=["q", "ck", "d", "rst_n", "vp", "vn"]) $D_FLIP_FLOP_Q_ONLY_RESET_N_SUPPLY;
+  # @SELECT-INSTANCE(model="sg13g2_dfrbpq_2", recursive=true) => @SET-SYMBOL(terminals=["q", "ck", "d", "rst_n", "vp", "vn"]) $D_FLIP_FLOP_Q_ONLY_RESET_N_SUPPLY;
   $IHP_SG13G2_sg13g2_sdfrbp_1 = @DEFINE-SYMBOL {
     %P0 = (-8, 12) @PIN(terminal="RESET_B", direction="left");
     @LINE {(-8, 12) (-5, 12)};

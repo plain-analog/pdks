@@ -1,9 +1,0 @@
-@DEFINE-SYMBOL {
-    %A = (0, 3) @PIN(terminal="A", direction="up");
-    %B = (0, -3) @PIN(terminal="B", direction="down");
-    @LINE {(0, 3) (0, 0.4)};
-    @LINE {(0, -0.4) (0, -3)};
-    @LINE {(-1.25, 0.4) (1.25, 0.4)};
-    @LINE {(-1.25, -0.4) (1.25, -0.4)};
-    ? @TEXT("${name}", key="name", halign="middle") => @PLACE(2.5, 0);
-  };

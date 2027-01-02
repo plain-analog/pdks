@@ -90,9 +90,12 @@ jobs:
 
       - name: Check RNL symbols across all packs
         run: |
+          python -B scripts/test_device_symbols.py
           for pdk in mock180 mock130 mock90 mock65 mock40 mock28 sky130A gf180mcuD ihp_sg13g2; do
-            (cd "$pdk/stdcells" && rnl check symbols.rnl && rnl check example.sp)
-            (cd "$pdk/frontend/symbols" && rnl check symbols.rnl && rnl check example.sp)
+            for folder in "$pdk/stdcells" "$pdk/frontend/symbols"; do
+              rnl check "$folder/symbols.rnl" --path rnl-compat/0.4
+              rnl check "$folder/example.sp" --path rnl-compat/0.4
+            done
           done
 
       - name: Verify imported OpenSTD masks, taps, pin order and timing-corner smoke tests

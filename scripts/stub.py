@@ -80,7 +80,7 @@ def symbols(folder, node):
     source = (folder / "symbols.rnl").read_text(encoding="utf8")
     shapes = dict(re.findall(r"(?ms)^  \$(\w+) = @DEFINE-SYMBOL \{\n(.*?)^  \};", source))
     types = dict(re.findall(r'@DEVICE\(name="\*", model="(\w+)", terminals=\[[^\]]*\], type="(\w+)"\);', source))
-    body, cells = [], []
+    body, cells, imports = [], [], set()
     for item in cat["cells"]:
         name = token(item["symbol"])
         terms = [token(t) for t in item["terminals"]]
@@ -92,15 +92,32 @@ def symbols(folder, node):
             require(all(math.isfinite(pin[k]) for k in ("x", "y")), "Invalid symbol coordinates")
         cells.append(dict(cell=token(item["cell"]), model=token(item["model"]) if item["model"] else "",
                           terminals=terms, symbol=name, pins=pins, selectors=selectors))
-        body.append("  $" + name + " = @DEFINE-SYMBOL {")
-        for line in shapes[name].splitlines():
-            require(DRAW.fullmatch(line.strip()), f"Unsupported symbol record in {name}")
-            body.append("    " + line.strip())
-        body.append("  };")
+        library = item.get("symbol_package", package)
+        target = token(item.get("resolved_symbol", name))
+        roles = [token(t) for t in item.get("symbol_terminals", terms)]
+        require(len(roles) == len(terms) == len(set(roles)), "Invalid symbol pin map")
+        if "resolved_symbol" in item:
+            cells[-1].update(symbol_package=library, resolved_symbol=target, symbol_terminals=roles)
+        if library == package:
+            require(name == target and name in shapes and roles == terms, f"Missing local symbol {name}")
+            body.append("  $" + name + " = @DEFINE-SYMBOL {")
+            for line in shapes[name].splitlines():
+                require(DRAW.fullmatch(line.strip()), f"Unsupported symbol record in {name}")
+                body.append("    " + line.strip())
+            body.append("  };")
+            selection = " $" + name
+        else:
+            require(library in ("rnl-std-basic", "rnl-std-semiconductors", "rnl-std-logic"),
+                    "Unsupported symbol import")
+            imports.add(library)
+            selection = f"(terminals={json.dumps(roles)}) ${target}"
+            if library == "rnl-std-semiconductors":
+                selection += ' => @TEXT("${model}", key="model", size=0.85)'
         for model in selectors:
             kind = f', type="{token(types[model])}"' if model in types else ""
             header.append(f'  @DEVICE(name="*", model="{model}", terminals={json.dumps(terms)}{kind});')
-            body.append(f'  # @SELECT-INSTANCE(model="{model}", recursive=true) => @SET-SYMBOL $' + name + ';')
+            body.append(f'  # @SELECT-INSTANCE(model="{model}", recursive=true) => @SET-SYMBOL{selection};')
+    header.extend(f'  @USE-PACKAGE(name="{lib}", version="0.4");' for lib in sorted(imports))
     catalog = dict(node=node, package=package, version=version, count=len(cells), cells=cells)
     return catalog, "\n".join(header + ["}", "@RNL {"] + body + ["}", ""])
 
@@ -109,7 +126,9 @@ def logic_catalog(node):
     cells = {}
     for part in logic.FUNCTIONS:
         ins, outs = logic.pins(part)
-        cells[part] = dict(ports=logic.ports(part), inputs=ins, outputs=outs)
+        order = logic.ports(part)
+        cells[part] = dict(ports=order, inputs=ins, outputs=outs,
+                           **logic.symbol_binding(part, order, "logic-"+node.lower()))
     return dict(schema="plain-analog-stdcells/1", pdk_id=node, package="logic-"+node.lower(), cells=cells)
 
 
