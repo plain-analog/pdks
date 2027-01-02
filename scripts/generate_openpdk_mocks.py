@@ -15,6 +15,7 @@ import pdk
 import generate_logic
 from openpdk_inputs import CORNERS, LOCK, models
 from interconnect import extra_views, synthetic
+from rnl_support import mos_bulk_rules
 
 NODES = pdk.read_json(SRC / "nodes.json")
 LAYERS = pdk.read_json(SRC / "layers.json")
@@ -72,6 +73,7 @@ def symbols(dest, name):
         positions.append(f"*   #{inst} @PLACE({i%4*14}, {-(i//4)*14});")
     for provider in sorted({c["symbol_package"] for c in cells}):
         header.append(f'  @USE-PACKAGE(name="{provider}", version="0.4");')
+    body.extend(mos_bulk_rules(cells))
     d = dest / "frontend/symbols"
     write(d/"symbols.rnl", "\n".join(header+["}", "@RNL {"]+body+["}"]))
     write(d/"example.sp", "\n".join(example+["* @RNL {"]+positions+["* }", ".end"]))

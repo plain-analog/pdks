@@ -11,6 +11,7 @@ import re
 import tempfile
 
 from . import logic
+from .rnl_support import mos_bulk_rules
 from .stub_tech import Interface, ROOT, VIRTUAL, require
 
 REMOTE = ("models", "callbacks", "drc", "lvs", "pex")
@@ -118,6 +119,7 @@ def symbols(folder, node):
             header.append(f'  @DEVICE(name="*", model="{model}", terminals={json.dumps(terms)}{kind});')
             body.append(f'  # @SELECT-INSTANCE(model="{model}", recursive=true) => @SET-SYMBOL{selection};')
     header.extend(f'  @USE-PACKAGE(name="{lib}", version="0.4");' for lib in sorted(imports))
+    body.extend(mos_bulk_rules(cells))
     catalog = dict(node=node, package=package, version=version, count=len(cells), cells=cells)
     return catalog, "\n".join(header + ["}", "@RNL {"] + body + ["}", ""])
 

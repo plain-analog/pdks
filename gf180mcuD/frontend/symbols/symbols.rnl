@@ -229,4 +229,24 @@
   # @SELECT-INSTANCE(model="rm2", recursive=true) => @SET-SYMBOL(terminals=["n", "p"]) $RESISTOR;
   # @SELECT-INSTANCE(model="rm3", recursive=true) => @SET-SYMBOL(terminals=["n", "p"]) $RESISTOR;
   # @SELECT-INSTANCE(model="sc_diode", recursive=true) => @SET-SYMBOL(terminals=["a", "k"]) $SCHOTTKY_DIODE => @TEXT("${model}", key="model", size=0.85);
+
+  %pdk_bulk_n = $GROUND_NET_SET @UNION;
+  # @SELECT-NET(name="vss", recursive=true) => @ADD-TO %pdk_bulk_n;
+  # @SELECT-NET(name="VSS", recursive=true) => @ADD-TO %pdk_bulk_n;
+  %pdk_bulk_p = $SUPPLY_NET_SET @UNION;
+  # @SELECT-NET(name="vdd", recursive=true) => @ADD-TO %pdk_bulk_p;
+  # @SELECT-NET(name="VDD", recursive=true) => @ADD-TO %pdk_bulk_p;
+  %pdk_bulk_n @SELECT-TERMINAL(model="nfet_03v3", terminal=4, recursive=true) => @SELECT-INSTANCE(terminals=4, recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s"]) $NMOS;
+  %pdk_bulk_n @SELECT-TERMINAL(model="nfet_03v3_dss", terminal=4, recursive=true) => @SELECT-INSTANCE(terminals=4, recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s"]) $NMOS;
+  %pdk_bulk_n @SELECT-TERMINAL(model="nfet_05v0", terminal=4, recursive=true) => @SELECT-INSTANCE(terminals=4, recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s"]) $NMOS;
+  %pdk_bulk_n @SELECT-TERMINAL(model="nfet_06v0", terminal=4, recursive=true) => @SELECT-INSTANCE(terminals=4, recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s"]) $NMOS;
+  %pdk_bulk_n @SELECT-TERMINAL(model="nfet_06v0_dss", terminal=4, recursive=true) => @SELECT-INSTANCE(terminals=4, recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s"]) $NMOS;
+  %pdk_bulk_n @SELECT-TERMINAL(model="nfet_06v0_nvt", terminal=4, recursive=true) => @SELECT-INSTANCE(terminals=4, recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s"]) $NMOS;
+  %pdk_bulk_n @SELECT-TERMINAL(model="nfet_10v0_asym", terminal=4, recursive=true) => @SELECT-INSTANCE(terminals=4, recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s"]) $NMOS;
+  %pdk_bulk_p @SELECT-TERMINAL(model="pfet_03v3", terminal=4, recursive=true) => @SELECT-INSTANCE(terminals=4, recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s"]) $PMOS;
+  %pdk_bulk_p @SELECT-TERMINAL(model="pfet_03v3_dss", terminal=4, recursive=true) => @SELECT-INSTANCE(terminals=4, recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s"]) $PMOS;
+  %pdk_bulk_p @SELECT-TERMINAL(model="pfet_05v0", terminal=4, recursive=true) => @SELECT-INSTANCE(terminals=4, recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s"]) $PMOS;
+  %pdk_bulk_p @SELECT-TERMINAL(model="pfet_06v0", terminal=4, recursive=true) => @SELECT-INSTANCE(terminals=4, recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s"]) $PMOS;
+  %pdk_bulk_p @SELECT-TERMINAL(model="pfet_06v0_dss", terminal=4, recursive=true) => @SELECT-INSTANCE(terminals=4, recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s"]) $PMOS;
+  %pdk_bulk_p @SELECT-TERMINAL(model="pfet_10v0_asym", terminal=4, recursive=true) => @SELECT-INSTANCE(terminals=4, recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s"]) $PMOS;
 }

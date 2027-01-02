@@ -20,9 +20,41 @@ and FILL physical cells retain their local representations. The other
 The resettable flip-flop has only Q and an asynchronous, active-low clear.
 The latch is high-transparent.
 
+## MOS bulk display
+
+For a standard four-terminal MOS in D, G, S, B order, the fourth node
+controls the drawing. The electrical instance always retains all four
+nodes in the original order.
+
+| Family | Show only D, G and S when B is on |
+| --- | --- |
+| NMOS, depletion NMOS, NDMOS | `0`, `vss`, `VSS` or a member of `$GROUND_NET_SET` |
+| PMOS, PDMOS | `vdd`, `VDD` or a member of `$SUPPLY_NET_SET` |
+
+A separate body bias or an opposite rail keeps the fourth pin visible.
+The source may be on any net. A source-to-body tie alone is insufficient.
+For other rail names, declare the nets in the circuit's RNL block:
+
+```spice
+* @RNL {
+*   &avss @ADD-TO $GROUND_NET_SET;
+*   &avdd @ADD-TO $SUPPLY_NET_SET;
+* }
+```
+
+If a drawing wires or labels B explicitly, keep its four-pin symbol with
+a direct assignment, as in the [inverter example](../ihp_sg13g2/frontend/symbols/example.sp).
+Use the matching four-pin symbol from the catalog for other families.
+
+```spice
+* @RNL {
+*   #M1 @SET-SYMBOL(terminals=["d", "g", "s", "b"]) $NMOS_4TERM;
+* }
+```
+
 ## Reading the catalog
 
-In `catalog.json`, `resolved_symbol` is the actual drawing without the dollar
+In `catalog.json`, `resolved_symbol` is the default drawing without the dollar
 prefix. `symbol_package` identifies its provider. The ith name in
 `symbol_terminals` is the graphic pin bound to the ith node in the original
 SPICE or Spectre call. Existing `symbol` and `devices.csv` identifiers are

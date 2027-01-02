@@ -21,4 +21,17 @@
   # @SELECT-INSTANCE(model="pch_hvt", recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s", "b"]) $PMOS_4TERM => @TEXT("${model}", key="model", size=0.85);
   # @SELECT-INSTANCE(model="rpoly", recursive=true) => @SET-SYMBOL(terminals=["p", "n"]) $RESISTOR;
   # @SELECT-INSTANCE(model="mom", recursive=true) => @SET-SYMBOL(terminals=["p", "n"]) $CAPACITOR;
+
+  %pdk_bulk_n = $GROUND_NET_SET @UNION;
+  # @SELECT-NET(name="vss", recursive=true) => @ADD-TO %pdk_bulk_n;
+  # @SELECT-NET(name="VSS", recursive=true) => @ADD-TO %pdk_bulk_n;
+  %pdk_bulk_p = $SUPPLY_NET_SET @UNION;
+  # @SELECT-NET(name="vdd", recursive=true) => @ADD-TO %pdk_bulk_p;
+  # @SELECT-NET(name="VDD", recursive=true) => @ADD-TO %pdk_bulk_p;
+  %pdk_bulk_n @SELECT-TERMINAL(model="nch", terminal=4, recursive=true) => @SELECT-INSTANCE(terminals=4, recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s"]) $NMOS;
+  %pdk_bulk_p @SELECT-TERMINAL(model="pch", terminal=4, recursive=true) => @SELECT-INSTANCE(terminals=4, recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s"]) $PMOS;
+  %pdk_bulk_n @SELECT-TERMINAL(model="nch_lvt", terminal=4, recursive=true) => @SELECT-INSTANCE(terminals=4, recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s"]) $NMOS;
+  %pdk_bulk_p @SELECT-TERMINAL(model="pch_lvt", terminal=4, recursive=true) => @SELECT-INSTANCE(terminals=4, recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s"]) $PMOS;
+  %pdk_bulk_n @SELECT-TERMINAL(model="nch_hvt", terminal=4, recursive=true) => @SELECT-INSTANCE(terminals=4, recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s"]) $NMOS;
+  %pdk_bulk_p @SELECT-TERMINAL(model="pch_hvt", terminal=4, recursive=true) => @SELECT-INSTANCE(terminals=4, recursive=true) => @SET-SYMBOL(terminals=["d", "g", "s"]) $PMOS;
 }

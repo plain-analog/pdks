@@ -7,6 +7,7 @@ M3 x   x     vdd  vdd pch w=6u l=1.2u
 M4 out x     vdd  vdd pch w=6u l=1.2u
 M5 tail vbias vss vss nch w=3u l=1.2u
 * @RNL {
+*   &vss @ADD-TO $GROUND_NET_SET; &vdd @ADD-TO $SUPPLY_NET_SET;
 *   #M1 @PLACE(-10, 0); #M2 @PLACE(10, 0); #M2 @ORIENT("MY");
 *   #M3 @PLACE(-10, 14); #M3 @ORIENT("MY"); #M4 @PLACE(10, 14);
 *   #M5 @PLACE(0, -14);
@@ -21,17 +22,13 @@ M5 tail vbias vss vss nch w=3u l=1.2u
 *   %dot0 = $JUNCTION @ATTACH %xn; %dot0 @PLACE(-10, 8);
 *   %dot1 = $JUNCTION @ATTACH %tail; %dot1 @PLACE(0, -6);
 *   %dot2 = $JUNCTION @ATTACH #M3:G; %dot2 @PLACE(-7, 14);
-*   %tap0 = #M3::b @AS $NET_LABEL_STUB; %tap0::l @PLACE(-10, 14) => @ORIENT("R0");
-*   %tap1 = #M4::b @AS $NET_LABEL_STUB; %tap1::l @PLACE(10, 14) => @ORIENT("R180");
-*   %tap2 = #M1::b @AS $NET_LABEL_STUB; %tap2::l @PLACE(-10, 0) => @ORIENT("R180");
-*   %tap3 = #M2::b @AS $NET_LABEL_STUB; %tap3::l @PLACE(10, 0) => @ORIENT("R0");
-*   %tap4 = #M5::s @AS $NET_LABEL_STUB; %tap4::l @PLACE(0, -16) => @ORIENT("R90");
-*   %tap5 = #M5::b @AS $NET_LABEL_STUB; %tap5::l @PLACE(0, -14) => @ORIENT("R180");
+*   %tap = #M5::s @AS $NET_LABEL_STUB; %tap::l @PLACE(0, -16) => @ORIENT("R90");
 *   &out @WIRE {%output (14, 8)};
 *   $JUNCTION @ATTACH %output => @PLACE(10, 8);
 *   &out @TEXT("${name}", valign="middle") => @PLACE(14.4, 8);
 *   &inp @TEXT("${name}", halign="end", valign="middle") => @PLACE(-13.4, 0);
 *   &inn @TEXT("${name}", valign="middle") => @PLACE(13.4, 0);
 *   &vbias @TEXT("${name}", halign="end", valign="middle") => @PLACE(-3.4, -14);
+*   &vdd @TEXT("${name}", halign="middle", valign="bottom") => @PLACE(0, 16.4);
 * }
 .ends ota
