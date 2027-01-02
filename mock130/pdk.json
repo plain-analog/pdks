@@ -1,7 +1,7 @@
 {
   "schema": "plain-analog-pdk/1",
   "id": "mock130",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "title": "mock130 synthetic teaching CMOS",
   "description": "Placeholder only. Not for tapeout.",
   "license": "MIT",

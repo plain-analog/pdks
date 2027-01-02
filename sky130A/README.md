@@ -8,15 +8,15 @@ See [`devices.csv`](devices.csv) · [`pdk.json`](pdk.json) · [`ORIGIN.md`](ORIG
 
 ## Offline use (recommended)
 
-Download [`sky130A-0.4.0-complete.tar.gz`](https://github.com/plain-analog/pdks/releases/download/v0.4.0/sky130A-0.4.0-complete.tar.gz)
-and verify it against the [release checksums](https://github.com/plain-analog/pdks/releases/download/v0.4.0/SHA256SUMS).
+Download [`sky130A-0.5.0-complete.tar.gz`](https://github.com/plain-analog/pdks/releases/download/v0.5.0/sky130A-0.5.0-complete.tar.gz)
+and verify it against the [release checksums](https://github.com/plain-analog/pdks/releases/download/v0.5.0/SHA256SUMS).
 The complete archive and tools offline bundles containing this version
 include the pinned Apache-2.0 models. No model download is needed.
 Install ngspice, RNL, Laylark and the pa-verify runtime separately if
 you are using the standalone PDK archive.
 
 ~~~sh
-tar -xzf sky130A-0.4.0-complete.tar.gz
+tar -xzf sky130A-0.5.0-complete.tar.gz
 cd sky130A
 ngspice -b smoke.cir
 ~~~

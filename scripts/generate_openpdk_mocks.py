@@ -225,7 +225,7 @@ finger reduction or device matching by tolerance is provided.""")
     drc = [dict(name=k, gds=f"backend/samples/{k}.gds", top_cell=v) for k,v in SAMPLES.items()]
     lvs = [dict(case, reference_netlist=f"backend/laylark/app/{case['name']}.spi",
                 reference_subckt=case["name"]) for case in drc[1:]]
-    write(d/"pdk.json",dict(schema=pdk.SCHEMA_VERSION,id=name,version="0.4.0",
+    write(d/"pdk.json",dict(schema=pdk.SCHEMA_VERSION,id=name,version="0.5.0",
         title=f"{name} synthetic teaching CMOS",description="Placeholder only. Not for tapeout.",
         license="MIT",license_files=["LICENSE","LICENSE.openpdk"],pack_kind="complete",maturity="placeholder",
         process=dict(stack="1P4M",dbu_nm=1,grid_nm=round(1000*node["grid"]),nominal_vdd_v=node["vdd"],
