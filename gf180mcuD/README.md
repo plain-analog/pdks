@@ -8,15 +8,15 @@ See [`devices.csv`](devices.csv) · [`pdk.json`](pdk.json) · [`ORIGIN.md`](ORIG
 
 ## Offline use (recommended)
 
-Download [`gf180mcuD-0.6.0-complete.tar.gz`](https://github.com/plain-analog/pdks/releases/download/v0.6.0/gf180mcuD-0.6.0-complete.tar.gz)
-and verify it against the [release checksums](https://github.com/plain-analog/pdks/releases/download/v0.6.0/SHA256SUMS).
+Download [`gf180mcuD-0.6.1-complete.tar.gz`](https://github.com/plain-analog/pdks/releases/download/v0.6.1/gf180mcuD-0.6.1-complete.tar.gz)
+and verify it against the [release checksums](https://github.com/plain-analog/pdks/releases/download/v0.6.1/SHA256SUMS).
 The complete archive and tools offline bundles containing this version
 include the pinned Apache-2.0 models. No model download is needed.
 Install ngspice, RNL, Laylark and the pa-verify runtime separately if
 you are using the standalone PDK archive.
 
 ~~~sh
-tar -xzf gf180mcuD-0.6.0-complete.tar.gz
+tar -xzf gf180mcuD-0.6.1-complete.tar.gz
 cd gf180mcuD
 ngspice -b smoke.cir
 ~~~

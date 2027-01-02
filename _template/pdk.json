@@ -2,7 +2,7 @@
   "schema": "plain-analog-pdk/1",
   "id": "starter",
   "title": "starter pack",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "license": "MIT",
   "license_files": [
     "LICENSE"
