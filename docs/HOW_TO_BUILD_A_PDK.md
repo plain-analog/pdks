@@ -42,8 +42,10 @@ as editable instructions.
 
 Use [mock180](../mock180/README.md) as a complete example. The same
 [generator](../scripts/generate_openpdk_mocks.py) builds all six packs.
-The checked-in inputs in [scripts/openpdk](../scripts/openpdk) are sufficient
-to regenerate them offline with Python and Laylark. The generator rewrites
+Use the checked-in inputs in [scripts/openpdk](../scripts/openpdk) together
+with the pack's pinned Spectre and native standard-cell files to regenerate
+offline with Python, klayout.db, Laylark and TOA. See the
+[OpenPDK migration guide](OPENPDK_MIGRATION.md) for clean source imports. The generator rewrites
 managed files. Edit shared inputs first and use a clean working copy.
 
 ~~~sh
@@ -56,10 +58,9 @@ python pdk.py check --tools --hashes --json
    minimum dimensions and via enclosures. The shared node data retains
    the public rule tables. The drawing style was converted from the
    common display packets. Keep the upstream MIT notice with every copy.
-2. Define SPICE terminal order and models. The example calculates
-   independent teaching curves from nominal supply and feature scale,
-   varies mobility and threshold across tt, ss and ff, and uses geometric
-   R and C cards. Test the DC bias, low-frequency gain, transient response,
+2. Define SPICE terminal order and models. The example preserves
+   BSIM4 MOS cards across tt, ss, ff, sf and fs, then translates the native
+   resistor and MOM equations into geometric R and C cards. Test the DC bias, low-frequency gain, transient response,
    relative low/high threshold drive and divider voltage at every corner.
    Run `python mock180/frontend/models/verify.py` for the actual readings.
 3. Choose a single unit boundary. The example callback accepts micrometres.

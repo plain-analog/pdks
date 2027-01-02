@@ -1,141 +1,61 @@
-* Synthetic BSIM3v3.3 and geometry R/C. Simulation exercises only.
+* Synthetic BSIM4.8.1 and passives from ted-team/openpdk e1d7db8d3f71ae3455d45586e168eb943d18f28f
+* See LICENSE.openpdk. The MOM W/L convention is documented in README.md.
 .lib tt
-.model nch nmos (level=8 version=3.3.0 tnom=27
-+ tox=3.82426n xj=0.0849837u nch=2e17
-+ vth0=0.282 u0=400 vsat=110000
-+ k1=0.45 k2=-0.02 k3=0 dvt0=0 dvt0w=0 nlx=0
-+ ua=1e-9 ub=1e-18 uc=-5e-11 nfactor=1.3 rdsw=85
-+ pclm=1.2 eta0=0.02 pdiblc1=0.08 pdiblc2=0.005
-+ capmod=2 cgso=2e-10 cgdo=2e-10 cgbo=1e-10 cj=1e-3 cjsw=0 cjswg=0)
-.model pch pmos (level=8 version=3.3.0 tnom=27
-+ tox=3.82426n xj=0.0849837u nch=2e17
-+ vth0=-0.282 u0=170 vsat=110000
-+ k1=0.45 k2=-0.02 k3=0 dvt0=0 dvt0w=0 nlx=0
-+ ua=1e-9 ub=1e-18 uc=-5e-11 nfactor=1.3 rdsw=85
-+ pclm=1.2 eta0=0.02 pdiblc1=0.08 pdiblc2=0.005
-+ capmod=2 cgso=2e-10 cgdo=2e-10 cgbo=1e-10 cj=1e-3 cjsw=0 cjswg=0)
-.model nch_lvt nmos (level=8 version=3.3.0 tnom=27
-+ tox=3.82426n xj=0.0849837u nch=2e17
-+ vth0=0.228 u0=400 vsat=110000
-+ k1=0.45 k2=-0.02 k3=0 dvt0=0 dvt0w=0 nlx=0
-+ ua=1e-9 ub=1e-18 uc=-5e-11 nfactor=1.3 rdsw=85
-+ pclm=1.2 eta0=0.02 pdiblc1=0.08 pdiblc2=0.005
-+ capmod=2 cgso=2e-10 cgdo=2e-10 cgbo=1e-10 cj=1e-3 cjsw=0 cjswg=0)
-.model pch_lvt pmos (level=8 version=3.3.0 tnom=27
-+ tox=3.82426n xj=0.0849837u nch=2e17
-+ vth0=-0.228 u0=170 vsat=110000
-+ k1=0.45 k2=-0.02 k3=0 dvt0=0 dvt0w=0 nlx=0
-+ ua=1e-9 ub=1e-18 uc=-5e-11 nfactor=1.3 rdsw=85
-+ pclm=1.2 eta0=0.02 pdiblc1=0.08 pdiblc2=0.005
-+ capmod=2 cgso=2e-10 cgdo=2e-10 cgbo=1e-10 cj=1e-3 cjsw=0 cjswg=0)
-.model nch_hvt nmos (level=8 version=3.3.0 tnom=27
-+ tox=3.82426n xj=0.0849837u nch=2e17
-+ vth0=0.336 u0=400 vsat=110000
-+ k1=0.45 k2=-0.02 k3=0 dvt0=0 dvt0w=0 nlx=0
-+ ua=1e-9 ub=1e-18 uc=-5e-11 nfactor=1.3 rdsw=85
-+ pclm=1.2 eta0=0.02 pdiblc1=0.08 pdiblc2=0.005
-+ capmod=2 cgso=2e-10 cgdo=2e-10 cgbo=1e-10 cj=1e-3 cjsw=0 cjswg=0)
-.model pch_hvt pmos (level=8 version=3.3.0 tnom=27
-+ tox=3.82426n xj=0.0849837u nch=2e17
-+ vth0=-0.336 u0=170 vsat=110000
-+ k1=0.45 k2=-0.02 k3=0 dvt0=0 dvt0w=0 nlx=0
-+ ua=1e-9 ub=1e-18 uc=-5e-11 nfactor=1.3 rdsw=85
-+ pclm=1.2 eta0=0.02 pdiblc1=0.08 pdiblc2=0.005
-+ capmod=2 cgso=2e-10 cgdo=2e-10 cgbo=1e-10 cj=1e-3 cjsw=0 cjswg=0)
-.model rpoly r (rsh=100 defw=1u tnom=27 tc1=0.001)
+* Synthetic test models only
+.model nch nmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=0.351783 u0=383.915 vsat=77251 ua=4.5e-10 ub=4.57622e-19 rdsw=90 lint=0 voff=-0.106034 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.35197 pvag=0 pdiblc1=0 pdiblc2=0.00270394 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=-0.00181611 delta=0.01 lpe0=0 xj=0.1u cgso=95.0951p cgdo=95.0951p fnoimod=1 tnoimod=0 noia=2.8e+40 noib=1.4e+25 noic=2.8e+08 em=4.1e+07 ef=1 ntnoi=1
+.model pch pmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=-0.324267 u0=128.555 vsat=74170.6 ua=1.15e-09 ub=4.57622e-19 rdsw=90 lint=0 voff=-0.106034 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.35197 pvag=0 pdiblc1=0 pdiblc2=0.00270394 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=0.00346952 delta=0.01 lpe0=0 xj=0.1u cgso=95.0951p cgdo=95.0951p fnoimod=1 tnoimod=0 noia=8.5e+39 noib=4.25e+24 noic=8.5e+07 em=4.1e+07 ef=1 ntnoi=1
+.model nch_lvt nmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=0.271783 u0=383.915 vsat=77251 ua=4.5e-10 ub=4.57622e-19 rdsw=90 lint=0 voff=-0.106034 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.35197 pvag=0 pdiblc1=0 pdiblc2=0.00270394 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=-0.00181611 delta=0.01 lpe0=0 xj=0.1u cgso=95.0951p cgdo=95.0951p fnoimod=1 tnoimod=0 noia=2.8e+40 noib=1.4e+25 noic=2.8e+08 em=4.1e+07 ef=1 ntnoi=1
+.model pch_lvt pmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=-0.244267 u0=128.555 vsat=74170.6 ua=1.15e-09 ub=4.57622e-19 rdsw=90 lint=0 voff=-0.106034 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.35197 pvag=0 pdiblc1=0 pdiblc2=0.00270394 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=0.00346952 delta=0.01 lpe0=0 xj=0.1u cgso=95.0951p cgdo=95.0951p fnoimod=1 tnoimod=0 noia=8.5e+39 noib=4.25e+24 noic=8.5e+07 em=4.1e+07 ef=1 ntnoi=1
+.model nch_hvt nmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=0.431783 u0=383.915 vsat=77251 ua=4.5e-10 ub=4.57622e-19 rdsw=90 lint=0 voff=-0.106034 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.35197 pvag=0 pdiblc1=0 pdiblc2=0.00270394 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=-0.00181611 delta=0.01 lpe0=0 xj=0.1u cgso=95.0951p cgdo=95.0951p fnoimod=1 tnoimod=0 noia=2.8e+40 noib=1.4e+25 noic=2.8e+08 em=4.1e+07 ef=1 ntnoi=1
+.model pch_hvt pmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=-0.404267 u0=128.555 vsat=74170.6 ua=1.15e-09 ub=4.57622e-19 rdsw=90 lint=0 voff=-0.106034 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.35197 pvag=0 pdiblc1=0 pdiblc2=0.00270394 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=0.00346952 delta=0.01 lpe0=0 xj=0.1u cgso=95.0951p cgdo=95.0951p fnoimod=1 tnoimod=0 noia=8.5e+39 noib=4.25e+24 noic=8.5e+07 em=4.1e+07 ef=1 ntnoi=1
+.model rpoly r (rsh=100 defw=1u tnom=27)
 .model mom c (cj=0.0002 cjsw=0 defw=1u tnom=27)
 .endl tt
 
 .lib ss
-.model nch nmos (level=8 version=3.3.0 tnom=27
-+ tox=3.82426n xj=0.0849837u nch=2e17
-+ vth0=0.318 u0=328 vsat=90200
-+ k1=0.45 k2=-0.02 k3=0 dvt0=0 dvt0w=0 nlx=0
-+ ua=1e-9 ub=1e-18 uc=-5e-11 nfactor=1.3 rdsw=85
-+ pclm=1.2 eta0=0.02 pdiblc1=0.08 pdiblc2=0.005
-+ capmod=2 cgso=2e-10 cgdo=2e-10 cgbo=1e-10 cj=1e-3 cjsw=0 cjswg=0)
-.model pch pmos (level=8 version=3.3.0 tnom=27
-+ tox=3.82426n xj=0.0849837u nch=2e17
-+ vth0=-0.318 u0=139.4 vsat=90200
-+ k1=0.45 k2=-0.02 k3=0 dvt0=0 dvt0w=0 nlx=0
-+ ua=1e-9 ub=1e-18 uc=-5e-11 nfactor=1.3 rdsw=85
-+ pclm=1.2 eta0=0.02 pdiblc1=0.08 pdiblc2=0.005
-+ capmod=2 cgso=2e-10 cgdo=2e-10 cgbo=1e-10 cj=1e-3 cjsw=0 cjswg=0)
-.model nch_lvt nmos (level=8 version=3.3.0 tnom=27
-+ tox=3.82426n xj=0.0849837u nch=2e17
-+ vth0=0.264 u0=328 vsat=90200
-+ k1=0.45 k2=-0.02 k3=0 dvt0=0 dvt0w=0 nlx=0
-+ ua=1e-9 ub=1e-18 uc=-5e-11 nfactor=1.3 rdsw=85
-+ pclm=1.2 eta0=0.02 pdiblc1=0.08 pdiblc2=0.005
-+ capmod=2 cgso=2e-10 cgdo=2e-10 cgbo=1e-10 cj=1e-3 cjsw=0 cjswg=0)
-.model pch_lvt pmos (level=8 version=3.3.0 tnom=27
-+ tox=3.82426n xj=0.0849837u nch=2e17
-+ vth0=-0.264 u0=139.4 vsat=90200
-+ k1=0.45 k2=-0.02 k3=0 dvt0=0 dvt0w=0 nlx=0
-+ ua=1e-9 ub=1e-18 uc=-5e-11 nfactor=1.3 rdsw=85
-+ pclm=1.2 eta0=0.02 pdiblc1=0.08 pdiblc2=0.005
-+ capmod=2 cgso=2e-10 cgdo=2e-10 cgbo=1e-10 cj=1e-3 cjsw=0 cjswg=0)
-.model nch_hvt nmos (level=8 version=3.3.0 tnom=27
-+ tox=3.82426n xj=0.0849837u nch=2e17
-+ vth0=0.372 u0=328 vsat=90200
-+ k1=0.45 k2=-0.02 k3=0 dvt0=0 dvt0w=0 nlx=0
-+ ua=1e-9 ub=1e-18 uc=-5e-11 nfactor=1.3 rdsw=85
-+ pclm=1.2 eta0=0.02 pdiblc1=0.08 pdiblc2=0.005
-+ capmod=2 cgso=2e-10 cgdo=2e-10 cgbo=1e-10 cj=1e-3 cjsw=0 cjswg=0)
-.model pch_hvt pmos (level=8 version=3.3.0 tnom=27
-+ tox=3.82426n xj=0.0849837u nch=2e17
-+ vth0=-0.372 u0=139.4 vsat=90200
-+ k1=0.45 k2=-0.02 k3=0 dvt0=0 dvt0w=0 nlx=0
-+ ua=1e-9 ub=1e-18 uc=-5e-11 nfactor=1.3 rdsw=85
-+ pclm=1.2 eta0=0.02 pdiblc1=0.08 pdiblc2=0.005
-+ capmod=2 cgso=2e-10 cgdo=2e-10 cgbo=1e-10 cj=1e-3 cjsw=0 cjswg=0)
-.model rpoly r (rsh=110 defw=1u tnom=27 tc1=0.001)
-.model mom c (cj=0.00022 cjsw=0 defw=1u tnom=27)
+* Synthetic test models only
+.model nch nmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=0.372225 u0=352.838 vsat=73902.4 ua=4.5e-10 ub=5.47559e-19 rdsw=90 lint=0 voff=-0.10584 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.53978 pvag=0 pdiblc1=0 pdiblc2=0.00307956 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=0.000150336 delta=0.01 lpe0=0 xj=0.1u cgso=98.6016p cgdo=98.6016p fnoimod=1 tnoimod=0 noia=2.8e+40 noib=1.4e+25 noic=2.8e+08 em=4.1e+07 ef=1 ntnoi=1
+.model pch pmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=-0.341538 u0=120.985 vsat=72361.8 ua=1.15e-09 ub=5.47559e-19 rdsw=90 lint=0 voff=-0.10584 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.53978 pvag=0 pdiblc1=0 pdiblc2=0.00307956 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=0.00114184 delta=0.01 lpe0=0 xj=0.1u cgso=98.6016p cgdo=98.6016p fnoimod=1 tnoimod=0 noia=8.5e+39 noib=4.25e+24 noic=8.5e+07 em=4.1e+07 ef=1 ntnoi=1
+.model nch_lvt nmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=0.292225 u0=352.838 vsat=73902.4 ua=4.5e-10 ub=5.47559e-19 rdsw=90 lint=0 voff=-0.10584 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.53978 pvag=0 pdiblc1=0 pdiblc2=0.00307956 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=0.000150336 delta=0.01 lpe0=0 xj=0.1u cgso=98.6016p cgdo=98.6016p fnoimod=1 tnoimod=0 noia=2.8e+40 noib=1.4e+25 noic=2.8e+08 em=4.1e+07 ef=1 ntnoi=1
+.model pch_lvt pmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=-0.261538 u0=120.985 vsat=72361.8 ua=1.15e-09 ub=5.47559e-19 rdsw=90 lint=0 voff=-0.10584 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.53978 pvag=0 pdiblc1=0 pdiblc2=0.00307956 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=0.00114184 delta=0.01 lpe0=0 xj=0.1u cgso=98.6016p cgdo=98.6016p fnoimod=1 tnoimod=0 noia=8.5e+39 noib=4.25e+24 noic=8.5e+07 em=4.1e+07 ef=1 ntnoi=1
+.model nch_hvt nmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=0.452225 u0=352.838 vsat=73902.4 ua=4.5e-10 ub=5.47559e-19 rdsw=90 lint=0 voff=-0.10584 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.53978 pvag=0 pdiblc1=0 pdiblc2=0.00307956 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=0.000150336 delta=0.01 lpe0=0 xj=0.1u cgso=98.6016p cgdo=98.6016p fnoimod=1 tnoimod=0 noia=2.8e+40 noib=1.4e+25 noic=2.8e+08 em=4.1e+07 ef=1 ntnoi=1
+.model pch_hvt pmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=-0.421538 u0=120.985 vsat=72361.8 ua=1.15e-09 ub=5.47559e-19 rdsw=90 lint=0 voff=-0.10584 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.53978 pvag=0 pdiblc1=0 pdiblc2=0.00307956 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=0.00114184 delta=0.01 lpe0=0 xj=0.1u cgso=98.6016p cgdo=98.6016p fnoimod=1 tnoimod=0 noia=8.5e+39 noib=4.25e+24 noic=8.5e+07 em=4.1e+07 ef=1 ntnoi=1
+.model rpoly r (rsh=110 defw=1u tnom=27)
+.model mom c (cj=0.0002 cjsw=0 defw=1u tnom=27)
 .endl ss
 
 .lib ff
-.model nch nmos (level=8 version=3.3.0 tnom=27
-+ tox=3.82426n xj=0.0849837u nch=2e17
-+ vth0=0.246 u0=472 vsat=129800
-+ k1=0.45 k2=-0.02 k3=0 dvt0=0 dvt0w=0 nlx=0
-+ ua=1e-9 ub=1e-18 uc=-5e-11 nfactor=1.3 rdsw=85
-+ pclm=1.2 eta0=0.02 pdiblc1=0.08 pdiblc2=0.005
-+ capmod=2 cgso=2e-10 cgdo=2e-10 cgbo=1e-10 cj=1e-3 cjsw=0 cjswg=0)
-.model pch pmos (level=8 version=3.3.0 tnom=27
-+ tox=3.82426n xj=0.0849837u nch=2e17
-+ vth0=-0.246 u0=200.6 vsat=129800
-+ k1=0.45 k2=-0.02 k3=0 dvt0=0 dvt0w=0 nlx=0
-+ ua=1e-9 ub=1e-18 uc=-5e-11 nfactor=1.3 rdsw=85
-+ pclm=1.2 eta0=0.02 pdiblc1=0.08 pdiblc2=0.005
-+ capmod=2 cgso=2e-10 cgdo=2e-10 cgbo=1e-10 cj=1e-3 cjsw=0 cjswg=0)
-.model nch_lvt nmos (level=8 version=3.3.0 tnom=27
-+ tox=3.82426n xj=0.0849837u nch=2e17
-+ vth0=0.192 u0=472 vsat=129800
-+ k1=0.45 k2=-0.02 k3=0 dvt0=0 dvt0w=0 nlx=0
-+ ua=1e-9 ub=1e-18 uc=-5e-11 nfactor=1.3 rdsw=85
-+ pclm=1.2 eta0=0.02 pdiblc1=0.08 pdiblc2=0.005
-+ capmod=2 cgso=2e-10 cgdo=2e-10 cgbo=1e-10 cj=1e-3 cjsw=0 cjswg=0)
-.model pch_lvt pmos (level=8 version=3.3.0 tnom=27
-+ tox=3.82426n xj=0.0849837u nch=2e17
-+ vth0=-0.192 u0=200.6 vsat=129800
-+ k1=0.45 k2=-0.02 k3=0 dvt0=0 dvt0w=0 nlx=0
-+ ua=1e-9 ub=1e-18 uc=-5e-11 nfactor=1.3 rdsw=85
-+ pclm=1.2 eta0=0.02 pdiblc1=0.08 pdiblc2=0.005
-+ capmod=2 cgso=2e-10 cgdo=2e-10 cgbo=1e-10 cj=1e-3 cjsw=0 cjswg=0)
-.model nch_hvt nmos (level=8 version=3.3.0 tnom=27
-+ tox=3.82426n xj=0.0849837u nch=2e17
-+ vth0=0.3 u0=472 vsat=129800
-+ k1=0.45 k2=-0.02 k3=0 dvt0=0 dvt0w=0 nlx=0
-+ ua=1e-9 ub=1e-18 uc=-5e-11 nfactor=1.3 rdsw=85
-+ pclm=1.2 eta0=0.02 pdiblc1=0.08 pdiblc2=0.005
-+ capmod=2 cgso=2e-10 cgdo=2e-10 cgbo=1e-10 cj=1e-3 cjsw=0 cjswg=0)
-.model pch_hvt pmos (level=8 version=3.3.0 tnom=27
-+ tox=3.82426n xj=0.0849837u nch=2e17
-+ vth0=-0.3 u0=200.6 vsat=129800
-+ k1=0.45 k2=-0.02 k3=0 dvt0=0 dvt0w=0 nlx=0
-+ ua=1e-9 ub=1e-18 uc=-5e-11 nfactor=1.3 rdsw=85
-+ pclm=1.2 eta0=0.02 pdiblc1=0.08 pdiblc2=0.005
-+ capmod=2 cgso=2e-10 cgdo=2e-10 cgbo=1e-10 cj=1e-3 cjsw=0 cjswg=0)
-.model rpoly r (rsh=90 defw=1u tnom=27 tc1=0.001)
-.model mom c (cj=0.00018 cjsw=0 defw=1u tnom=27)
+* Synthetic test models only
+.model nch nmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=0.349965 u0=468.726 vsat=71740 ua=4.5e-10 ub=3.92158e-19 rdsw=90 lint=0 voff=-0.12714 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.23316 pvag=0 pdiblc1=0 pdiblc2=0.00246631 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=-0.00542047 delta=0.01 lpe0=0 xj=0.1u cgso=88.6423p cgdo=88.6423p fnoimod=1 tnoimod=0 noia=2.8e+40 noib=1.4e+25 noic=2.8e+08 em=4.1e+07 ef=1 ntnoi=1
+.model pch pmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=-0.306419 u0=127.26 vsat=85137.8 ua=1.15e-09 ub=3.92158e-19 rdsw=90 lint=0 voff=-0.12714 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.23316 pvag=0 pdiblc1=0 pdiblc2=0.00246631 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=0.00749892 delta=0.01 lpe0=0 xj=0.1u cgso=88.6423p cgdo=88.6423p fnoimod=1 tnoimod=0 noia=8.5e+39 noib=4.25e+24 noic=8.5e+07 em=4.1e+07 ef=1 ntnoi=1
+.model nch_lvt nmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=0.269965 u0=468.726 vsat=71740 ua=4.5e-10 ub=3.92158e-19 rdsw=90 lint=0 voff=-0.12714 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.23316 pvag=0 pdiblc1=0 pdiblc2=0.00246631 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=-0.00542047 delta=0.01 lpe0=0 xj=0.1u cgso=88.6423p cgdo=88.6423p fnoimod=1 tnoimod=0 noia=2.8e+40 noib=1.4e+25 noic=2.8e+08 em=4.1e+07 ef=1 ntnoi=1
+.model pch_lvt pmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=-0.226419 u0=127.26 vsat=85137.8 ua=1.15e-09 ub=3.92158e-19 rdsw=90 lint=0 voff=-0.12714 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.23316 pvag=0 pdiblc1=0 pdiblc2=0.00246631 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=0.00749892 delta=0.01 lpe0=0 xj=0.1u cgso=88.6423p cgdo=88.6423p fnoimod=1 tnoimod=0 noia=8.5e+39 noib=4.25e+24 noic=8.5e+07 em=4.1e+07 ef=1 ntnoi=1
+.model nch_hvt nmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=0.429965 u0=468.726 vsat=71740 ua=4.5e-10 ub=3.92158e-19 rdsw=90 lint=0 voff=-0.12714 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.23316 pvag=0 pdiblc1=0 pdiblc2=0.00246631 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=-0.00542047 delta=0.01 lpe0=0 xj=0.1u cgso=88.6423p cgdo=88.6423p fnoimod=1 tnoimod=0 noia=2.8e+40 noib=1.4e+25 noic=2.8e+08 em=4.1e+07 ef=1 ntnoi=1
+.model pch_hvt pmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=-0.386419 u0=127.26 vsat=85137.8 ua=1.15e-09 ub=3.92158e-19 rdsw=90 lint=0 voff=-0.12714 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.23316 pvag=0 pdiblc1=0 pdiblc2=0.00246631 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=0.00749892 delta=0.01 lpe0=0 xj=0.1u cgso=88.6423p cgdo=88.6423p fnoimod=1 tnoimod=0 noia=8.5e+39 noib=4.25e+24 noic=8.5e+07 em=4.1e+07 ef=1 ntnoi=1
+.model rpoly r (rsh=90 defw=1u tnom=27)
+.model mom c (cj=0.0002 cjsw=0 defw=1u tnom=27)
 .endl ff
+
+.lib sf
+* Synthetic test models only
+.model nch nmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=0.372225 u0=352.838 vsat=73902.4 ua=4.5e-10 ub=5.47559e-19 rdsw=90 lint=0 voff=-0.10584 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.53978 pvag=0 pdiblc1=0 pdiblc2=0.00307956 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=0.000150336 delta=0.01 lpe0=0 xj=0.1u cgso=95.0951p cgdo=95.0951p fnoimod=1 tnoimod=0 noia=2.8e+40 noib=1.4e+25 noic=2.8e+08 em=4.1e+07 ef=1 ntnoi=1
+.model pch pmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=-0.306419 u0=127.26 vsat=85137.8 ua=1.15e-09 ub=3.92158e-19 rdsw=90 lint=0 voff=-0.12714 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.23316 pvag=0 pdiblc1=0 pdiblc2=0.00246631 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=0.00749892 delta=0.01 lpe0=0 xj=0.1u cgso=95.0951p cgdo=95.0951p fnoimod=1 tnoimod=0 noia=8.5e+39 noib=4.25e+24 noic=8.5e+07 em=4.1e+07 ef=1 ntnoi=1
+.model nch_lvt nmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=0.292225 u0=352.838 vsat=73902.4 ua=4.5e-10 ub=5.47559e-19 rdsw=90 lint=0 voff=-0.10584 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.53978 pvag=0 pdiblc1=0 pdiblc2=0.00307956 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=0.000150336 delta=0.01 lpe0=0 xj=0.1u cgso=95.0951p cgdo=95.0951p fnoimod=1 tnoimod=0 noia=2.8e+40 noib=1.4e+25 noic=2.8e+08 em=4.1e+07 ef=1 ntnoi=1
+.model pch_lvt pmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=-0.226419 u0=127.26 vsat=85137.8 ua=1.15e-09 ub=3.92158e-19 rdsw=90 lint=0 voff=-0.12714 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.23316 pvag=0 pdiblc1=0 pdiblc2=0.00246631 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=0.00749892 delta=0.01 lpe0=0 xj=0.1u cgso=95.0951p cgdo=95.0951p fnoimod=1 tnoimod=0 noia=8.5e+39 noib=4.25e+24 noic=8.5e+07 em=4.1e+07 ef=1 ntnoi=1
+.model nch_hvt nmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=0.452225 u0=352.838 vsat=73902.4 ua=4.5e-10 ub=5.47559e-19 rdsw=90 lint=0 voff=-0.10584 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.53978 pvag=0 pdiblc1=0 pdiblc2=0.00307956 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=0.000150336 delta=0.01 lpe0=0 xj=0.1u cgso=95.0951p cgdo=95.0951p fnoimod=1 tnoimod=0 noia=2.8e+40 noib=1.4e+25 noic=2.8e+08 em=4.1e+07 ef=1 ntnoi=1
+.model pch_hvt pmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=-0.386419 u0=127.26 vsat=85137.8 ua=1.15e-09 ub=3.92158e-19 rdsw=90 lint=0 voff=-0.12714 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.23316 pvag=0 pdiblc1=0 pdiblc2=0.00246631 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=0.00749892 delta=0.01 lpe0=0 xj=0.1u cgso=95.0951p cgdo=95.0951p fnoimod=1 tnoimod=0 noia=8.5e+39 noib=4.25e+24 noic=8.5e+07 em=4.1e+07 ef=1 ntnoi=1
+.model rpoly r (rsh=100 defw=1u tnom=27)
+.model mom c (cj=0.0002 cjsw=0 defw=1u tnom=27)
+.endl sf
+
+.lib fs
+* Synthetic test models only
+.model nch nmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=0.349965 u0=468.726 vsat=71740 ua=4.5e-10 ub=3.92158e-19 rdsw=90 lint=0 voff=-0.12714 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.23316 pvag=0 pdiblc1=0 pdiblc2=0.00246631 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=-0.00542047 delta=0.01 lpe0=0 xj=0.1u cgso=95.0951p cgdo=95.0951p fnoimod=1 tnoimod=0 noia=2.8e+40 noib=1.4e+25 noic=2.8e+08 em=4.1e+07 ef=1 ntnoi=1
+.model pch pmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=-0.341538 u0=120.985 vsat=72361.8 ua=1.15e-09 ub=5.47559e-19 rdsw=90 lint=0 voff=-0.10584 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.53978 pvag=0 pdiblc1=0 pdiblc2=0.00307956 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=0.00114184 delta=0.01 lpe0=0 xj=0.1u cgso=95.0951p cgdo=95.0951p fnoimod=1 tnoimod=0 noia=8.5e+39 noib=4.25e+24 noic=8.5e+07 em=4.1e+07 ef=1 ntnoi=1
+.model nch_lvt nmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=0.269965 u0=468.726 vsat=71740 ua=4.5e-10 ub=3.92158e-19 rdsw=90 lint=0 voff=-0.12714 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.23316 pvag=0 pdiblc1=0 pdiblc2=0.00246631 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=-0.00542047 delta=0.01 lpe0=0 xj=0.1u cgso=95.0951p cgdo=95.0951p fnoimod=1 tnoimod=0 noia=2.8e+40 noib=1.4e+25 noic=2.8e+08 em=4.1e+07 ef=1 ntnoi=1
+.model pch_lvt pmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=-0.261538 u0=120.985 vsat=72361.8 ua=1.15e-09 ub=5.47559e-19 rdsw=90 lint=0 voff=-0.10584 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.53978 pvag=0 pdiblc1=0 pdiblc2=0.00307956 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=0.00114184 delta=0.01 lpe0=0 xj=0.1u cgso=95.0951p cgdo=95.0951p fnoimod=1 tnoimod=0 noia=8.5e+39 noib=4.25e+24 noic=8.5e+07 em=4.1e+07 ef=1 ntnoi=1
+.model nch_hvt nmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=0.429965 u0=468.726 vsat=71740 ua=4.5e-10 ub=3.92158e-19 rdsw=90 lint=0 voff=-0.12714 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.23316 pvag=0 pdiblc1=0 pdiblc2=0.00246631 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=-0.00542047 delta=0.01 lpe0=0 xj=0.1u cgso=95.0951p cgdo=95.0951p fnoimod=1 tnoimod=0 noia=2.8e+40 noib=1.4e+25 noic=2.8e+08 em=4.1e+07 ef=1 ntnoi=1
+.model pch_hvt pmos level=54 version=4.8.1 toxe=2.7n tnom=27 vth0=-0.421538 u0=120.985 vsat=72361.8 ua=1.15e-09 ub=5.47559e-19 rdsw=90 lint=0 voff=-0.10584 nfactor=1.8 eta0=0.01 dsub=1.4 pclm=1.53978 pvag=0 pdiblc1=0 pdiblc2=0.00307956 k1=0.5 k2=-0.02 dvt0=0 dvt0w=0 k3=0 w0=2u lvth0=0.00114184 delta=0.01 lpe0=0 xj=0.1u cgso=95.0951p cgdo=95.0951p fnoimod=1 tnoimod=0 noia=8.5e+39 noib=4.25e+24 noic=8.5e+07 em=4.1e+07 ef=1 ntnoi=1
+.model rpoly r (rsh=100 defw=1u tnom=27)
+.model mom c (cj=0.0002 cjsw=0 defw=1u tnom=27)
+.endl fs

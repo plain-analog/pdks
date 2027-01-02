@@ -22,10 +22,13 @@ RPL pl 0 5k
 RPH ph 0 5k
 .control
 op
+print @r1[resistance] @c1[capacitance]
 print v(output) v(rc) v(nl) v(nh) v(pl) v(ph) i(vdd)
 ac dec 10 1k 1g
 let gain = mag(v(output))
 meas ac gain_1k find gain at=1k
+noise v(output) VP dec 5 1k 10meg
+print onoise_total inoise_total
 tran 0.1n 40n
 meas tran peak max v(output)
 meas tran low min v(output)

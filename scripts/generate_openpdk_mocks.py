@@ -14,6 +14,7 @@ SRC = ROOT / "scripts/openpdk"
 sys.path.insert(0, str(ROOT))
 import pdk
 import generate_logic
+from openpdk_inputs import CORNERS, LOCK, models
 from interconnect import extra_views, synthetic
 
 NODES = pdk.read_json(SRC / "nodes.json")
@@ -21,7 +22,7 @@ LAYERS = pdk.read_json(SRC / "layers.json")
 DEVICES = {pol + "ch" + vt: pol + "mos" for vt in ("", "_lvt", "_hvt") for pol in "np"}
 DEVICES.update(rpoly="res", mom="cap")
 SAMPLES = {"main": "devices", "ota": "ota", "rc": "rc"}
-REV = "ae7bd2d86f2cc6803fd210ce6a4a7c18d21b459b"
+REV = LOCK["openpdk"]
 
 
 def write(path, data):
@@ -33,36 +34,6 @@ def write(path, data):
 
 def source(name):
     return (SRC / name).read_text(encoding="utf8")
-
-
-def models(node):
-    # Independent teaching curves. Tox and junction depth scale smoothly,
-    # and TT threshold tracks supply. Disable geometry-dependent Vth rolloff.
-    vdd = node["vdd"]
-    scale = (node["d"]["po_w"] / 0.18) ** 0.5
-    lines = ["* Synthetic BSIM3v3.3 and geometry R/C. Simulation exercises only."]
-    for corner, speed, shift in (("tt", 1, 0), ("ss", 0.82, 0.03), ("ff", 1.18, -0.03)):
-        lines.append(f".lib {corner}")
-        for name, family in DEVICES.items():
-            if family not in ("nmos", "pmos"):
-                continue
-            n = family == "nmos"
-            vt = -0.045 if name.endswith("_lvt") else 0.045 if name.endswith("_hvt") else 0
-            threshold = (0.235 + shift + vt) * vdd * (1 if n else -1)
-            lines.extend([
-                f".model {name} {family} (level=8 version=3.3.0 tnom=27",
-                f"+ tox={4.5*scale:.6g}n xj={0.1*scale:.6g}u nch=2e17",
-                f"+ vth0={threshold:.6g} u0={(400 if n else 170)*speed:.6g} vsat={1.1e5*speed:.6g}",
-                "+ k1=0.45 k2=-0.02 k3=0 dvt0=0 dvt0w=0 nlx=0",
-                "+ ua=1e-9 ub=1e-18 uc=-5e-11 nfactor=1.3 rdsw=85",
-                "+ pclm=1.2 eta0=0.02 pdiblc1=0.08 pdiblc2=0.005",
-                "+ capmod=2 cgso=2e-10 cgdo=2e-10 cgbo=1e-10 cj=1e-3 cjsw=0 cjswg=0)",
-            ])
-        rc = {"tt": 1, "ss": 1.1, "ff": 0.9}[corner]
-        lines.extend([f".model rpoly r (rsh={100*rc:g} defw=1u tnom=27 tc1=0.001)",
-                      f".model mom c (cj={2e-4*rc:g} cjsw=0 defw=1u tnom=27)",
-                      f".endl {corner}", ""])
-    return "\n".join(lines)
 
 
 def symbols(dest, name):
@@ -160,7 +131,7 @@ class Tech(Devices):
     return result
 
 
-def generate(name, node):
+def generate(name, node, openpdk=None, openstd=None):
     d = ROOT/name
     process = dict(id=name, layers=LAYERS, **node)
     write(d/"process.json", process)
@@ -173,13 +144,19 @@ and its MIT SDK supply the layer pairs, display packets, rule table, nominal sup
 The shared implementation ports the layout equations into Laylark and adds
 explicit body access, tap generation, routing and connectivity.
 
-PlainAnalog supplies independent synthetic BSIM3 curves, the R/C mapping,
-standard cells, RC estimates, symbols, callbacks and limited physical checks under LICENSE.
-The ngspice parameters are teaching choices, not the upstream transistor cards.
+The upstream Spectre files in frontend/models/spectre are preserved with LF line endings.
+The ngspice library embeds the five BSIM4.8.1 corners and translates the passive
+equations to geometric R/C primitives. The metal stack follows the OpenPDK SDK.
+
+[OpenSTD](https://github.com/ted-team/OpenSTD/tree/{LOCK["OpenSTD"]}/stdcells/{name})
+supplies the BWP12T masters, LEF, Verilog, expanded CDL and Liberty files under
+the same MIT notice (LICENSE.openpdk). The native CDL is named cells.sp.
+PlainAnalog supplies the portable aliases, symbols, layout wrappers, callbacks,
+poly RC estimates and limited checks under LICENSE.
 No measurements or manufacturing qualification are implied.
 """)
     models_dir = d/"frontend/models"
-    write(models_dir/"models.lib", models(node))
+    write(models_dir/"models.lib", models(d, node, openpdk))
     write(models_dir/"smoke.cir", source("smoke.cir").replace("@VDD@",str(node["vdd"])))
     write(models_dir/"verify.py", source("verify.py"))
     write(d/"frontend/callbacks/callback.py", source("callback.py"))
@@ -196,8 +173,14 @@ subset, without density, antenna, pattern checks or signoff coverage.""")
     write(d/"verification/lvs/README.md", """# LVS scope
 
 The headless runner flattens GDS in memory, builds conductor islands, attaches
-metal text ports, connects overlapping cuts and well taps, and compares a
+metal, gate poly, well and substrate text ports, connects physical cuts and
+well taps, and compares a
 bijection of extracted and reference nets. MOS source and drain may exchange.
+Use GDS texttype 0, 1 or 2 on metals, 2 (PO), 5 (NW) or 250 (PSUB).
+Place text inside the intended conductor. A substrate label identifies the
+local implicit P region. It does not create a physical tap. Explicit top
+labels take precedence over instance-local labels. On flat portable cells
+the public texttype 0 alias takes precedence at the same location.
 Supported inputs are small flat subcircuits with one device per line,
 literal w/l, vertical single-finger MOS (four terminals), horizontal rpoly
 and regular rectangular MOM combs. See the rc example for the equivalent
@@ -205,12 +188,14 @@ width and length of a comb. No general SPICE elaboration, parasitics,
 finger reduction or device matching by tolerance is provided.""")
     write(d/"verification/pex/README.md", source("pex.md"))
     write(d/"verification/pex/stack.json", synthetic(process))
-    generate_logic.generate(name)
+    libs = generate_logic.generate(name, openstd)
     def cap(tool, entries, notes, status="ready", **fields):
         return dict(status=status, tool=tool, entries=entries, notes=notes, **fields)
     caps = dict(
         models=cap("ngspice", ["frontend/models/"+k for k in ("models.lib","smoke.cir","verify.py")],
-                   "Synthetic BSIM3v3.3 and geometric R/C. Nominal circuit tests only.", corners=["tt","ss","ff"]),
+                   "OpenPDK BSIM4.8.1 and geometric R/C. Five ngspice sections. Spectre MC supplied separately.",
+                   corners=list(CORNERS), mos_model="BSIM4.8.1",
+                   spectre=dict(entry="frontend/models/spectre/toplevel.scs", sections=[*CORNERS, "mc"])),
         callbacks=cap("Python 3.9+", ["frontend/callbacks/callback.py","process.json"],
                       "Standard library sizing and grid checks for all eight entries."),
         symbols=cap("RNL 0.4", ["frontend/symbols/"+k for k in ("symbols.rnl","catalog.json","example.sp")],
@@ -226,6 +211,17 @@ finger reduction or device matching by tolerance is provided.""")
                 "Flat single-finger MOS, rectangular poly resistors and regular combs with literal W/L.",
                 runner="python", script="verification/run_klayout.py"),
         **extra_views())
+    caps["models"]["entries"].append(caps["models"]["spectre"]["entry"])
+    native = "stdcells/native/"
+    caps["stdcells"]["native"] = dict(
+        family="BWP12T", cell_count=82, catalog=native+"catalog.json",
+        laylark_entry=native+"cells.lyk", method="native",
+        liberty={corner: native+item["path"] for corner, item in libs.items()})
+    caps["stdcells"]["entries"].extend(native+f for f in (
+        "catalog.json", "cells.sp", "cells.v", "cells.gds", "cells.lef", "symbols.rnl",
+        "example.sp", "cells.lyk", "eval-config.json"))
+    caps["stdcells"]["entries"].extend(caps["stdcells"]["native"]["liberty"].values())
+    caps["stdcells"]["notes"] = "21 portable aliases over 82 OpenSTD cells. Native rows require TAPCELL."
     drc = [dict(name=k, gds=f"backend/samples/{k}.gds", top_cell=v) for k,v in SAMPLES.items()]
     lvs = [dict(case, reference_netlist=f"backend/laylark/app/{case['name']}.spi",
                 reference_subckt=case["name"]) for case in drc[1:]]
@@ -245,8 +241,10 @@ finger reduction or device matching by tolerance is provided.""")
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("names", nargs="*", help="node identifiers, default all six")
+    parser.add_argument("--openpdk", type=Path, help="Read the pinned OpenPDK checkout instead of shipped cards")
+    parser.add_argument("--openstd", type=Path, help="Read the pinned OpenSTD checkout instead of native views")
     args = parser.parse_args()
     for key in args.names or NODES:
         if key not in NODES:
             parser.error(f"unknown identifier {key}")
-        generate(key, NODES[key])
+        generate(key, NODES[key], args.openpdk, args.openstd)

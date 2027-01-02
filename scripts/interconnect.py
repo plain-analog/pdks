@@ -27,18 +27,19 @@ def synthetic(spec):
     node, gds = spec["id"], spec["layers"]
     scale = (180 / int(node[4:])) ** 0.5
     names = ["PO", "M1", "M2", "M3", "M4"]
-    layers = []
-    for i, name in enumerate(names):
+    # OpenPDK sdk/connectivity.py and sdk/calibre.py. Only the poly and
+    # contact extension retains PA's synthetic node scaling.
+    spacing = spec["rules"]["PO.S"][-1]
+    layers = [("PO", gds["PO"], gds["PO"], round(9*scale, 6), round(.102*scale, 6),
+               .05, round(.055*scale**.5, 6), spacing, round(spacing*12, 6))]
+    for name, sheet, area in zip(names[1:], (2, 1, .8, .4), (.5, .3, .25, .2)):
         spacing = spec["rules"][name + ".S"][-1]
-        layers.append((name, gds[name], gds[name],
-                       round([9, .085, .080, .055, .034][i] * scale, 6),
-                       round([.102, .031, .018, .011, .007][i] * scale, 6),
-                       [.050, .037, .034, .031, .030][i],
-                       round([.055, .072, .078, .09, .103][i] * scale**.5, 6),
-                       spacing, round(spacing * 12, 6)))
-    cuts = [(name, gds[name], round(r * scale, 6))
-            for name, r in zip(("CT", "V1", "V2", "V3"), (8, 4.5, 3.2, 2.1))]
-    overlaps = [(names[i], names[j], round(.049 * scale / (j-i), 6))
+        # pa-verify scales the lateral coefficient by min_space / gap.
+        layers.append((name, gds[name], gds[name], sheet, area, 0,
+                       round(.05/spacing, 10), spacing, 5))
+    cuts = [(name, gds[name], round(8*scale, 6) if name == "CT" else 1)
+            for name in ("CT", "V1", "V2", "V3")]
+    overlaps = [(names[i], names[j], .1 if i else round(.049*scale/j, 6))
                 for i, j in combinations(range(5), 2)]
     data = stack(node, layers, cuts, overlaps, gds["OD"], "synthetic-scaled")
     # Each MOM can use any contiguous metal range, including M1 alone.

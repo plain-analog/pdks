@@ -19,23 +19,46 @@ def require(ok, message):
         raise ValueError(message)
 
 
+def port_labels(layout, cell):
+    # Read labels on the selected top. A native BWP12T master uses texttype
+    # 2. A portable wrapper can supply a public alias at the same point.
+    labels = {}
+    ports = {k: LAYERS[k][0] for k in (*METALS, "PO", "NW")}
+    ports["PSUB"] = 250
+    primary = set()
+    for key, number in ports.items():
+        for purpose in (0, 1, 2):
+            idx = layout.find_layer(number, purpose)
+            if idx is None:
+                continue
+            for shape in cell.shapes(idx).each():
+                if not shape.is_text():
+                    continue
+                t = shape.text
+                spot = ("POLY" if key == "PO" else key, t.x, t.y)
+                if purpose == 0:
+                    primary.add(spot)
+                elif spot in primary:
+                    continue
+                labels.setdefault(t.string.lower(), []).append(spot)
+    return labels
+
+
 def geometry(path, top):
     layout = db.Layout()
     layout.read(str(path))
     cell = layout.cell(top) if top else layout.top_cell()
     require(cell is not None and abs(layout.dbu - 0.001) < 1e-10, "missing top or non-nm database")
+    labels = port_labels(layout, cell)
     cell.flatten(True)
-    flat, labels = {}, {}
+    if not labels:
+        labels = port_labels(layout, cell)
+    flat = {}
     for key, ld in LAYERS.items():
         shapes = cell.shapes(layout.layer(*ld))
         region = db.Region(shapes)
         region.min_coherence = True
         flat[key] = region.merged()
-        if key in METALS:
-            for obj in shapes.each():
-                if obj.is_text():
-                    text = obj.text
-                    labels.setdefault(text.string.lower(), []).append((key, text.x, text.y))
     require(any(not v.is_empty() for v in flat.values()), "no supported geometry")
     flat["PSUB"] = db.Region(cell.bbox().enlarged(1000)) - flat["NW"]
     return cell.name, flat, labels
@@ -261,6 +284,37 @@ def lvs(gds, top, path, subckt):
                 schematic_devices=len(reference), extracted_devices=len(layout))
 
 
+def check_four_terminal(samples, tmp):
+    """Exercise the six actual gallery MOS masters without adding body straps."""
+    src = db.Layout()
+    src.read(str(samples/"main.gds"))
+    instances = sorted((i for i in src.cell("devices").each_inst()
+                        if i.cell.name.startswith("MOS_")), key=lambda i: i.trans.disp.x)
+    devices = ("nch", "nch_lvt", "nch_hvt", "pch", "pch_lvt", "pch_hvt")
+    require(len(instances) == len(devices), "incomplete MOS gallery")
+    tests = {}
+    for j, (inst, model) in enumerate(zip(instances, devices)):
+        layout = db.Layout()
+        layout.dbu = src.dbu
+        top = layout.create_cell("UNIT")
+        top.copy_tree(inst.cell)
+        sd = sorted((s.bbox() for s in top.shapes(layout.layer(*LAYERS["M1"])).each()),
+                    key=lambda b: b.left)
+        poly = top.bbox(layout.layer(*LAYERS["PO"]))
+        for key, num, at in (("S", 10, sd[0].center()), ("D", 10, sd[1].center()),
+                             ("G", 2, poly.center()), ("B", 5 if j >= 3 else 250, poly.center())):
+            top.shapes(layout.layer(num, j % 3)).insert(db.Text(key, db.Trans(at)))
+        file, netlist = tmp/"unit.gds", tmp/"unit.spi"
+        layout.write(str(file))
+        card = (f".subckt unit d g s b\nM1 d g s b {model} w=1u "
+                f"l={SPEC['d']['default_l']}u\n.ends unit\n")
+        netlist.write_text(card, encoding="ascii")
+        tests[model+"_dgsb"] = lvs(file, "UNIT", netlist, "unit")["ok"]
+        netlist.write_text(card.replace("M1 d g s b", "M1 d b s g"), encoding="ascii")
+        tests[model+"_gate_body_swap"] = not lvs(file, "UNIT", netlist, "unit")["ok"]
+    return tests
+
+
 def self_test():
     gds = ROOT/"backend/samples"
     app = ROOT/"backend/laylark/app"
@@ -268,6 +322,7 @@ def self_test():
     for k in ("ota","rc"):
         cases[k+"_lvs"] = lvs(gds/(k+".gds"), k, app/(k+".spi"), k)["ok"]
     with tempfile.TemporaryDirectory() as tmp:
+        cases.update(check_four_terminal(gds, Path(tmp)))
         bad = Path(tmp)/"bad.spi"
         for kind, case, old, new in (("mos_geometry","ota","w=3u","w=5u"),
                                      ("mos_gate","ota","inn   tail","vbias tail"),

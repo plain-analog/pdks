@@ -28,12 +28,12 @@
         10,
         0
       ],
-      "r_sheet_ohm_sq": 0.141449,
-      "c_area_fF_um2": 0.051587,
-      "c_fringe_fF_um": 0.037,
-      "c_lateral_fF_um_at_min_s": 0.09288,
+      "r_sheet_ohm_sq": 2,
+      "c_area_fF_um2": 0.5,
+      "c_fringe_fF_um": 0,
+      "c_lateral_fF_um_at_min_s": 0.5555555556,
       "min_space_um": 0.09,
-      "max_coupling_dist_um": 1.08,
+      "max_coupling_dist_um": 5,
       "label_gds": [
         10,
         0
@@ -45,12 +45,12 @@
         12,
         0
       ],
-      "r_sheet_ohm_sq": 0.133128,
-      "c_area_fF_um2": 0.029954,
-      "c_fringe_fF_um": 0.034,
-      "c_lateral_fF_um_at_min_s": 0.10062,
+      "r_sheet_ohm_sq": 1,
+      "c_area_fF_um2": 0.3,
+      "c_fringe_fF_um": 0,
+      "c_lateral_fF_um_at_min_s": 0.5,
       "min_space_um": 0.1,
-      "max_coupling_dist_um": 1.2,
+      "max_coupling_dist_um": 5,
       "label_gds": [
         12,
         0
@@ -62,12 +62,12 @@
         14,
         0
       ],
-      "r_sheet_ohm_sq": 0.091526,
-      "c_area_fF_um2": 0.018305,
-      "c_fringe_fF_um": 0.031,
-      "c_lateral_fF_um_at_min_s": 0.1161,
+      "r_sheet_ohm_sq": 0.8,
+      "c_area_fF_um2": 0.25,
+      "c_fringe_fF_um": 0,
+      "c_lateral_fF_um_at_min_s": 0.5,
       "min_space_um": 0.1,
-      "max_coupling_dist_um": 1.2,
+      "max_coupling_dist_um": 5,
       "label_gds": [
         14,
         0
@@ -79,12 +79,12 @@
         16,
         0
       ],
-      "r_sheet_ohm_sq": 0.056579,
-      "c_area_fF_um2": 0.011649,
-      "c_fringe_fF_um": 0.03,
-      "c_lateral_fF_um_at_min_s": 0.13287,
+      "r_sheet_ohm_sq": 0.4,
+      "c_area_fF_um2": 0.2,
+      "c_fringe_fF_um": 0,
+      "c_lateral_fF_um_at_min_s": 0.25,
       "min_space_um": 0.2,
-      "max_coupling_dist_um": 2.4,
+      "max_coupling_dist_um": 5,
       "label_gds": [
         16,
         0
@@ -110,7 +110,7 @@
       ],
       "lower": "M1",
       "upper": "M2",
-      "r_via_ohm": 7.488453
+      "r_via_ohm": 1
     },
     {
       "name": "V2",
@@ -120,7 +120,7 @@
       ],
       "lower": "M2",
       "upper": "M3",
-      "r_via_ohm": 5.325122
+      "r_via_ohm": 1
     },
     {
       "name": "V3",
@@ -130,7 +130,7 @@
       ],
       "lower": "M3",
       "upper": "M4",
-      "r_via_ohm": 3.494611
+      "r_via_ohm": 1
     }
   ],
   "overlaps": [
@@ -157,32 +157,32 @@
     {
       "lower": "M1",
       "upper": "M2",
-      "c_overlap_fF_um2": 0.081541
+      "c_overlap_fF_um2": 0.1
     },
     {
       "lower": "M1",
       "upper": "M3",
-      "c_overlap_fF_um2": 0.04077
+      "c_overlap_fF_um2": 0.1
     },
     {
       "lower": "M1",
       "upper": "M4",
-      "c_overlap_fF_um2": 0.02718
+      "c_overlap_fF_um2": 0.1
     },
     {
       "lower": "M2",
       "upper": "M3",
-      "c_overlap_fF_um2": 0.081541
+      "c_overlap_fF_um2": 0.1
     },
     {
       "lower": "M2",
       "upper": "M4",
-      "c_overlap_fF_um2": 0.04077
+      "c_overlap_fF_um2": 0.1
     },
     {
       "lower": "M3",
       "upper": "M4",
-      "c_overlap_fF_um2": 0.081541
+      "c_overlap_fF_um2": 0.1
     }
   ],
   "exclude_device_regions": [

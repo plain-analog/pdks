@@ -26,6 +26,19 @@ class CallbackTests(unittest.TestCase):
         self.assertEqual(self.invoke("mock180", "solve", "--cell", "nch", "--set", "nf=0",
                                      ok=False)["status"], "error")
 
+    def test_mock_passives(self):
+        for folder in ROOT.glob("mock[0-9]*"):
+            node = folder.name
+            width = pdk.read_json(folder / "process.json")["d"]["mom_fw"]
+            mom = self.invoke(node, "solve", "--cell", "mom", "--set", "l=4", "--set", "m=6",
+                              "--set", "botLayer=1", "--set", "topLayer=3")["result"]
+            self.assertEqual(mom["derived"]["spectre_params"], dict(l_um=4, nfinger=6, nlayer=3))
+            self.assertAlmostEqual(mom["derived"]["c_nom_ff"], .2 * 3 * 5 * (4-width))
+            self.assertEqual(mom["spice_um"], dict(w=15, l=round(4-width, 6)))
+            rp = self.invoke(node, "solve", "--cell", "rpoly")["result"]
+            self.assertEqual(rp["derived"]["r_ohm_by_corner"],
+                             dict(tt=400, ss=440, ff=360, sf=400, fs=400))
+
     def test_all_packs(self):
         for node, path in pdk.discover_pdks().items():
             manifest = pdk.read_json(path / "pdk.json")

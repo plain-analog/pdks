@@ -49,12 +49,15 @@ def solve_cell(cell, pairs=()):
             raise ValueError("resistor below minimum")
         spice = dict(values)
         derived["r_nom_ohm"] = 100 * length / values["w"]
+        derived["r_ohm_by_corner"] = {k: r * length / values["w"] for k, r in
+                                       (("tt", 100), ("ss", 110), ("ff", 90), ("sf", 100), ("fs", 100))}
     elif cell == "mom":
         layers = values["topLayer"] - values["botLayer"] + 1
         if layers < 1 or values["m"] < 2 or length <= D["mom_fw"]:
             raise ValueError("invalid comb or metal range")
         spice = dict(w=layers * (values["m"] - 1), l=round(length - D["mom_fw"], 6))
         derived["c_nom_ff"] = 0.2 * spice["w"] * spice["l"]
+        derived["spectre_params"] = dict(l_um=length, nfinger=values["m"], nlayer=layers)
     else:
         nf = values["nf"]
         finger = float(snap(Decimal(str(values["w"])) / nf))

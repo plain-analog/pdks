@@ -95,6 +95,12 @@ jobs:
             (cd "$pdk/frontend/symbols" && rnl check symbols.rnl && rnl check example.sp)
           done
 
+      - name: Verify imported OpenSTD masks, taps, pin order and timing-corner smoke tests
+        run: |
+          python -B scripts/test_openstd.py
+          python -B scripts/verify_logic.py mock180 mock130 mock90 mock65 mock40 mock28
+          python -B scripts/test_pex.py
+
       - name: Exercise models, physical checks and independent archives
         run: |
           for pdk in mock180 mock130 mock90 mock65 mock40 mock28; do

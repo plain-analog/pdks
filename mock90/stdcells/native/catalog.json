@@ -1,0 +1,1981 @@
+{
+  "schema": "plain-analog-stdcells/1",
+  "pdk_id": "mock90",
+  "package": "logic-mock90-bwp12t",
+  "source": "8a67aa54d3de15eaacd08193fe5b77bceecad835",
+  "liberty": {
+    "ff": {
+      "path": "lib/mock90_bwp12t_ff_1p32v_m40c.lib",
+      "voltage_v": 1.32,
+      "temperature_c": -40.0
+    },
+    "ss": {
+      "path": "lib/mock90_bwp12t_ss_1p08v_125c.lib",
+      "voltage_v": 1.08,
+      "temperature_c": 125.0
+    },
+    "tt": {
+      "path": "lib/mock90_bwp12t_tt_1p20v_25c.lib",
+      "voltage_v": 1.2,
+      "temperature_c": 25.0
+    }
+  },
+  "cells": {
+    "FILL1": {
+      "ports": [
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [],
+      "outputs": [],
+      "width_um": 0.4,
+      "height_um": 4.32,
+      "devices": 0,
+      "accesses": 2,
+      "gds": "cells.gds",
+      "master": "FILL1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "FILL2": {
+      "ports": [
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [],
+      "outputs": [],
+      "width_um": 0.8,
+      "height_um": 4.32,
+      "devices": 0,
+      "accesses": 2,
+      "gds": "cells.gds",
+      "master": "FILL2",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "FILL4": {
+      "ports": [
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [],
+      "outputs": [],
+      "width_um": 1.6,
+      "height_um": 4.32,
+      "devices": 0,
+      "accesses": 2,
+      "gds": "cells.gds",
+      "master": "FILL4",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "FILL8": {
+      "ports": [
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [],
+      "outputs": [],
+      "width_um": 3.2,
+      "height_um": 4.32,
+      "devices": 0,
+      "accesses": 2,
+      "gds": "cells.gds",
+      "master": "FILL8",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "FILL16": {
+      "ports": [
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [],
+      "outputs": [],
+      "width_um": 6.4,
+      "height_um": 4.32,
+      "devices": 0,
+      "accesses": 2,
+      "gds": "cells.gds",
+      "master": "FILL16",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "DCAP4": {
+      "ports": [
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [],
+      "outputs": [],
+      "width_um": 1.6,
+      "height_um": 4.32,
+      "devices": 4,
+      "accesses": 13,
+      "gds": "cells.gds",
+      "master": "DCAP4",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "DCAP8": {
+      "ports": [
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [],
+      "outputs": [],
+      "width_um": 3.2,
+      "height_um": 4.32,
+      "devices": 12,
+      "accesses": 21,
+      "gds": "cells.gds",
+      "master": "DCAP8",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "TAPCELL": {
+      "ports": [
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [],
+      "outputs": [],
+      "width_um": 1.2,
+      "height_um": 4.32,
+      "devices": 0,
+      "accesses": 4,
+      "gds": "cells.gds",
+      "master": "TAPCELL",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "TIEH": {
+      "ports": [
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 1.2,
+      "height_um": 4.32,
+      "devices": 2,
+      "accesses": 5,
+      "gds": "cells.gds",
+      "master": "TIEH",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "TIEL": {
+      "ports": [
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 1.2,
+      "height_um": 4.32,
+      "devices": 2,
+      "accesses": 5,
+      "gds": "cells.gds",
+      "master": "TIEL",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "INVD1": {
+      "ports": [
+        "I",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "I"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 1.2,
+      "height_um": 4.32,
+      "devices": 2,
+      "accesses": 10,
+      "gds": "cells.gds",
+      "master": "INVD1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "INVD2": {
+      "ports": [
+        "I",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "I"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 1.6,
+      "height_um": 4.32,
+      "devices": 4,
+      "accesses": 12,
+      "gds": "cells.gds",
+      "master": "INVD2",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "INVD4": {
+      "ports": [
+        "I",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "I"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 2.4,
+      "height_um": 4.32,
+      "devices": 8,
+      "accesses": 16,
+      "gds": "cells.gds",
+      "master": "INVD4",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "INVD8": {
+      "ports": [
+        "I",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "I"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 4.0,
+      "height_um": 4.32,
+      "devices": 16,
+      "accesses": 24,
+      "gds": "cells.gds",
+      "master": "INVD8",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "CKND1": {
+      "ports": [
+        "I",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "I"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 1.2,
+      "height_um": 4.32,
+      "devices": 2,
+      "accesses": 10,
+      "gds": "cells.gds",
+      "master": "CKND1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "CKND2": {
+      "ports": [
+        "I",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "I"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 1.6,
+      "height_um": 4.32,
+      "devices": 4,
+      "accesses": 12,
+      "gds": "cells.gds",
+      "master": "CKND2",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "CKND4": {
+      "ports": [
+        "I",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "I"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 2.4,
+      "height_um": 4.32,
+      "devices": 8,
+      "accesses": 16,
+      "gds": "cells.gds",
+      "master": "CKND4",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "BUFFD1": {
+      "ports": [
+        "I",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "I"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 1.6,
+      "height_um": 4.32,
+      "devices": 4,
+      "accesses": 9,
+      "gds": "cells.gds",
+      "master": "BUFFD1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "BUFFD2": {
+      "ports": [
+        "I",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "I"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 2.0,
+      "height_um": 4.32,
+      "devices": 6,
+      "accesses": 12,
+      "gds": "cells.gds",
+      "master": "BUFFD2",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "BUFFD4": {
+      "ports": [
+        "I",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "I"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 3.2,
+      "height_um": 4.32,
+      "devices": 12,
+      "accesses": 18,
+      "gds": "cells.gds",
+      "master": "BUFFD4",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "BUFFD8": {
+      "ports": [
+        "I",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "I"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 4.8,
+      "height_um": 4.32,
+      "devices": 20,
+      "accesses": 26,
+      "gds": "cells.gds",
+      "master": "BUFFD8",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "CKBD2": {
+      "ports": [
+        "I",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "I"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 2.0,
+      "height_um": 4.32,
+      "devices": 6,
+      "accesses": 12,
+      "gds": "cells.gds",
+      "master": "CKBD2",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "CKBD4": {
+      "ports": [
+        "I",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "I"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 3.2,
+      "height_um": 4.32,
+      "devices": 12,
+      "accesses": 18,
+      "gds": "cells.gds",
+      "master": "CKBD4",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "CKBD8": {
+      "ports": [
+        "I",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "I"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 4.8,
+      "height_um": 4.32,
+      "devices": 20,
+      "accesses": 26,
+      "gds": "cells.gds",
+      "master": "CKBD8",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "CKLNQD1": {
+      "ports": [
+        "TE",
+        "E",
+        "CP",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "TE",
+        "E",
+        "CP"
+      ],
+      "outputs": [
+        "Q"
+      ],
+      "width_um": 6.0,
+      "height_um": 4.32,
+      "devices": 22,
+      "accesses": 24,
+      "gds": "cells.gds",
+      "master": "CKLNQD1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "CKLNQD2": {
+      "ports": [
+        "TE",
+        "E",
+        "CP",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "TE",
+        "E",
+        "CP"
+      ],
+      "outputs": [
+        "Q"
+      ],
+      "width_um": 6.4,
+      "height_um": 4.32,
+      "devices": 24,
+      "accesses": 26,
+      "gds": "cells.gds",
+      "master": "CKLNQD2",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "DLY1D1": {
+      "ports": [
+        "I",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "I"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 2.8,
+      "height_um": 4.32,
+      "devices": 8,
+      "accesses": 12,
+      "gds": "cells.gds",
+      "master": "DLY1D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "DLY2D1": {
+      "ports": [
+        "I",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "I"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 4.0,
+      "height_um": 4.32,
+      "devices": 12,
+      "accesses": 14,
+      "gds": "cells.gds",
+      "master": "DLY2D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "DLY4D1": {
+      "ports": [
+        "I",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "I"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 5.2,
+      "height_um": 4.32,
+      "devices": 16,
+      "accesses": 14,
+      "gds": "cells.gds",
+      "master": "DLY4D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "ND2D1": {
+      "ports": [
+        "A1",
+        "A2",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 1.6,
+      "height_um": 4.32,
+      "devices": 4,
+      "accesses": 12,
+      "gds": "cells.gds",
+      "master": "ND2D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "ND2D2": {
+      "ports": [
+        "A1",
+        "A2",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 2.4,
+      "height_um": 4.32,
+      "devices": 8,
+      "accesses": 14,
+      "gds": "cells.gds",
+      "master": "ND2D2",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "ND2D4": {
+      "ports": [
+        "A1",
+        "A2",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 4.0,
+      "height_um": 4.32,
+      "devices": 16,
+      "accesses": 20,
+      "gds": "cells.gds",
+      "master": "ND2D4",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "ND3D1": {
+      "ports": [
+        "A1",
+        "A2",
+        "A3",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 2.0,
+      "height_um": 4.32,
+      "devices": 6,
+      "accesses": 14,
+      "gds": "cells.gds",
+      "master": "ND3D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "ND4D1": {
+      "ports": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 2.4,
+      "height_um": 4.32,
+      "devices": 8,
+      "accesses": 16,
+      "gds": "cells.gds",
+      "master": "ND4D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "NR2D1": {
+      "ports": [
+        "A1",
+        "A2",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 1.6,
+      "height_um": 4.32,
+      "devices": 4,
+      "accesses": 12,
+      "gds": "cells.gds",
+      "master": "NR2D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "NR2D2": {
+      "ports": [
+        "A1",
+        "A2",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 2.4,
+      "height_um": 4.32,
+      "devices": 8,
+      "accesses": 14,
+      "gds": "cells.gds",
+      "master": "NR2D2",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "NR2D4": {
+      "ports": [
+        "A1",
+        "A2",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 4.0,
+      "height_um": 4.32,
+      "devices": 16,
+      "accesses": 22,
+      "gds": "cells.gds",
+      "master": "NR2D4",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "NR3D1": {
+      "ports": [
+        "A1",
+        "A2",
+        "A3",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 2.0,
+      "height_um": 4.32,
+      "devices": 6,
+      "accesses": 16,
+      "gds": "cells.gds",
+      "master": "NR3D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "NR4D1": {
+      "ports": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 2.4,
+      "height_um": 4.32,
+      "devices": 8,
+      "accesses": 16,
+      "gds": "cells.gds",
+      "master": "NR4D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "AN2D1": {
+      "ports": [
+        "A1",
+        "A2",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 2.0,
+      "height_um": 4.32,
+      "devices": 6,
+      "accesses": 11,
+      "gds": "cells.gds",
+      "master": "AN2D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "AN2D2": {
+      "ports": [
+        "A1",
+        "A2",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 2.8,
+      "height_um": 4.32,
+      "devices": 8,
+      "accesses": 16,
+      "gds": "cells.gds",
+      "master": "AN2D2",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "AN2D4": {
+      "ports": [
+        "A1",
+        "A2",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 3.6,
+      "height_um": 4.32,
+      "devices": 12,
+      "accesses": 20,
+      "gds": "cells.gds",
+      "master": "AN2D4",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "AN3D1": {
+      "ports": [
+        "A1",
+        "A2",
+        "A3",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 2.8,
+      "height_um": 4.32,
+      "devices": 8,
+      "accesses": 15,
+      "gds": "cells.gds",
+      "master": "AN3D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "AN4D1": {
+      "ports": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 3.2,
+      "height_um": 4.32,
+      "devices": 10,
+      "accesses": 17,
+      "gds": "cells.gds",
+      "master": "AN4D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "OR2D1": {
+      "ports": [
+        "A1",
+        "A2",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 2.0,
+      "height_um": 4.32,
+      "devices": 6,
+      "accesses": 11,
+      "gds": "cells.gds",
+      "master": "OR2D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "OR2D2": {
+      "ports": [
+        "A1",
+        "A2",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 2.8,
+      "height_um": 4.32,
+      "devices": 8,
+      "accesses": 16,
+      "gds": "cells.gds",
+      "master": "OR2D2",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "OR2D4": {
+      "ports": [
+        "A1",
+        "A2",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 3.6,
+      "height_um": 4.32,
+      "devices": 12,
+      "accesses": 20,
+      "gds": "cells.gds",
+      "master": "OR2D4",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "OR3D1": {
+      "ports": [
+        "A1",
+        "A2",
+        "A3",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 2.8,
+      "height_um": 4.32,
+      "devices": 8,
+      "accesses": 15,
+      "gds": "cells.gds",
+      "master": "OR3D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "OR4D1": {
+      "ports": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 3.2,
+      "height_um": 4.32,
+      "devices": 10,
+      "accesses": 17,
+      "gds": "cells.gds",
+      "master": "OR4D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "IND2D1": {
+      "ports": [
+        "A1",
+        "B1",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "B1"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 2.0,
+      "height_um": 4.32,
+      "devices": 6,
+      "accesses": 11,
+      "gds": "cells.gds",
+      "master": "IND2D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "INR2D1": {
+      "ports": [
+        "A1",
+        "B1",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "B1"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 2.0,
+      "height_um": 4.32,
+      "devices": 6,
+      "accesses": 12,
+      "gds": "cells.gds",
+      "master": "INR2D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "AOI21D1": {
+      "ports": [
+        "A1",
+        "A2",
+        "B",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2",
+        "B"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 2.0,
+      "height_um": 4.32,
+      "devices": 6,
+      "accesses": 13,
+      "gds": "cells.gds",
+      "master": "AOI21D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "AOI22D1": {
+      "ports": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 2.4,
+      "height_um": 4.32,
+      "devices": 8,
+      "accesses": 14,
+      "gds": "cells.gds",
+      "master": "AOI22D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "AOI211D1": {
+      "ports": [
+        "A1",
+        "A2",
+        "B",
+        "C",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2",
+        "B",
+        "C"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 2.4,
+      "height_um": 4.32,
+      "devices": 8,
+      "accesses": 17,
+      "gds": "cells.gds",
+      "master": "AOI211D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "OAI21D1": {
+      "ports": [
+        "A1",
+        "A2",
+        "B",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2",
+        "B"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 2.0,
+      "height_um": 4.32,
+      "devices": 6,
+      "accesses": 13,
+      "gds": "cells.gds",
+      "master": "OAI21D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "OAI22D1": {
+      "ports": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 2.4,
+      "height_um": 4.32,
+      "devices": 8,
+      "accesses": 14,
+      "gds": "cells.gds",
+      "master": "OAI22D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "OAI211D1": {
+      "ports": [
+        "A1",
+        "A2",
+        "B",
+        "C",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2",
+        "B",
+        "C"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 2.4,
+      "height_um": 4.32,
+      "devices": 8,
+      "accesses": 15,
+      "gds": "cells.gds",
+      "master": "OAI211D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "AO21D1": {
+      "ports": [
+        "A1",
+        "A2",
+        "B",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2",
+        "B"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 2.8,
+      "height_um": 4.32,
+      "devices": 8,
+      "accesses": 15,
+      "gds": "cells.gds",
+      "master": "AO21D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "OA21D1": {
+      "ports": [
+        "A1",
+        "A2",
+        "B",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2",
+        "B"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 2.8,
+      "height_um": 4.32,
+      "devices": 8,
+      "accesses": 15,
+      "gds": "cells.gds",
+      "master": "OA21D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "XOR2D1": {
+      "ports": [
+        "A1",
+        "A2",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 4.0,
+      "height_um": 4.32,
+      "devices": 12,
+      "accesses": 15,
+      "gds": "cells.gds",
+      "master": "XOR2D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "XOR2D2": {
+      "ports": [
+        "A1",
+        "A2",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 4.4,
+      "height_um": 4.32,
+      "devices": 14,
+      "accesses": 18,
+      "gds": "cells.gds",
+      "master": "XOR2D2",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "XNOR2D1": {
+      "ports": [
+        "A1",
+        "A2",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 4.0,
+      "height_um": 4.32,
+      "devices": 12,
+      "accesses": 13,
+      "gds": "cells.gds",
+      "master": "XNOR2D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "MUX2D1": {
+      "ports": [
+        "I0",
+        "I1",
+        "S",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "I0",
+        "I1",
+        "S"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 4.0,
+      "height_um": 4.32,
+      "devices": 12,
+      "accesses": 16,
+      "gds": "cells.gds",
+      "master": "MUX2D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "MUX2D2": {
+      "ports": [
+        "I0",
+        "I1",
+        "S",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "I0",
+        "I1",
+        "S"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 4.4,
+      "height_um": 4.32,
+      "devices": 14,
+      "accesses": 16,
+      "gds": "cells.gds",
+      "master": "MUX2D2",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "MUX2ND1": {
+      "ports": [
+        "I0",
+        "I1",
+        "S",
+        "ZN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "I0",
+        "I1",
+        "S"
+      ],
+      "outputs": [
+        "ZN"
+      ],
+      "width_um": 2.8,
+      "height_um": 4.32,
+      "devices": 10,
+      "accesses": 26,
+      "gds": "cells.gds",
+      "master": "MUX2ND1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "XOR3D1": {
+      "ports": [
+        "A1",
+        "A2",
+        "A3",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 7.2,
+      "height_um": 4.32,
+      "devices": 22,
+      "accesses": 20,
+      "gds": "cells.gds",
+      "master": "XOR3D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "MUX4D1": {
+      "ports": [
+        "I0",
+        "I1",
+        "I2",
+        "I3",
+        "S0",
+        "S1",
+        "Z",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "I0",
+        "I1",
+        "I2",
+        "I3",
+        "S0",
+        "S1"
+      ],
+      "outputs": [
+        "Z"
+      ],
+      "width_um": 8.0,
+      "height_um": 4.32,
+      "devices": 22,
+      "accesses": 42,
+      "gds": "cells.gds",
+      "master": "MUX4D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "HA1D1": {
+      "ports": [
+        "A",
+        "B",
+        "S",
+        "CO",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "S",
+        "CO"
+      ],
+      "width_um": 4.0,
+      "height_um": 4.32,
+      "devices": 14,
+      "accesses": 19,
+      "gds": "cells.gds",
+      "master": "HA1D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "FA1D1": {
+      "ports": [
+        "A",
+        "B",
+        "CI",
+        "S",
+        "CO",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A",
+        "B",
+        "CI"
+      ],
+      "outputs": [
+        "S",
+        "CO"
+      ],
+      "width_um": 6.8,
+      "height_um": 4.32,
+      "devices": 28,
+      "accesses": 39,
+      "gds": "cells.gds",
+      "master": "FA1D1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "DFQD1": {
+      "ports": [
+        "D",
+        "CP",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "D",
+        "CP"
+      ],
+      "outputs": [
+        "Q"
+      ],
+      "width_um": 6.0,
+      "height_um": 4.32,
+      "devices": 24,
+      "accesses": 19,
+      "gds": "cells.gds",
+      "master": "DFQD1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "DFQD2": {
+      "ports": [
+        "D",
+        "CP",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "D",
+        "CP"
+      ],
+      "outputs": [
+        "Q"
+      ],
+      "width_um": 6.0,
+      "height_um": 4.32,
+      "devices": 26,
+      "accesses": 17,
+      "gds": "cells.gds",
+      "master": "DFQD2",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "DFQD4": {
+      "ports": [
+        "D",
+        "CP",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "D",
+        "CP"
+      ],
+      "outputs": [
+        "Q"
+      ],
+      "width_um": 7.2,
+      "height_um": 4.32,
+      "devices": 30,
+      "accesses": 27,
+      "gds": "cells.gds",
+      "master": "DFQD4",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "DFCNQD1": {
+      "ports": [
+        "D",
+        "CP",
+        "CDN",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "D",
+        "CP",
+        "CDN"
+      ],
+      "outputs": [
+        "Q"
+      ],
+      "width_um": 7.2,
+      "height_um": 4.32,
+      "devices": 28,
+      "accesses": 26,
+      "gds": "cells.gds",
+      "master": "DFCNQD1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "DFCNQD2": {
+      "ports": [
+        "D",
+        "CP",
+        "CDN",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "D",
+        "CP",
+        "CDN"
+      ],
+      "outputs": [
+        "Q"
+      ],
+      "width_um": 7.6,
+      "height_um": 4.32,
+      "devices": 30,
+      "accesses": 30,
+      "gds": "cells.gds",
+      "master": "DFCNQD2",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "DFCNQD4": {
+      "ports": [
+        "D",
+        "CP",
+        "CDN",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "D",
+        "CP",
+        "CDN"
+      ],
+      "outputs": [
+        "Q"
+      ],
+      "width_um": 8.4,
+      "height_um": 4.32,
+      "devices": 34,
+      "accesses": 34,
+      "gds": "cells.gds",
+      "master": "DFCNQD4",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "DFCSNQD1": {
+      "ports": [
+        "D",
+        "CP",
+        "CDN",
+        "SDN",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "D",
+        "CP",
+        "CDN",
+        "SDN"
+      ],
+      "outputs": [
+        "Q"
+      ],
+      "width_um": 8.8,
+      "height_um": 4.32,
+      "devices": 32,
+      "accesses": 32,
+      "gds": "cells.gds",
+      "master": "DFCSNQD1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "DFNCNQD1": {
+      "ports": [
+        "D",
+        "CPN",
+        "CDN",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "D",
+        "CPN",
+        "CDN"
+      ],
+      "outputs": [
+        "Q"
+      ],
+      "width_um": 7.2,
+      "height_um": 4.32,
+      "devices": 28,
+      "accesses": 26,
+      "gds": "cells.gds",
+      "master": "DFNCNQD1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "EDFCNQD1": {
+      "ports": [
+        "D",
+        "E",
+        "CP",
+        "CDN",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "D",
+        "E",
+        "CP",
+        "CDN"
+      ],
+      "outputs": [
+        "Q"
+      ],
+      "width_um": 10.8,
+      "height_um": 4.32,
+      "devices": 37,
+      "accesses": 40,
+      "gds": "cells.gds",
+      "master": "EDFCNQD1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "DFCND1": {
+      "ports": [
+        "D",
+        "CP",
+        "CDN",
+        "Q",
+        "QN",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "D",
+        "CP",
+        "CDN"
+      ],
+      "outputs": [
+        "Q",
+        "QN"
+      ],
+      "width_um": 7.6,
+      "height_um": 4.32,
+      "devices": 30,
+      "accesses": 31,
+      "gds": "cells.gds",
+      "master": "DFCND1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "DFSNQD1": {
+      "ports": [
+        "D",
+        "CP",
+        "SDN",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "D",
+        "CP",
+        "SDN"
+      ],
+      "outputs": [
+        "Q"
+      ],
+      "width_um": 8.0,
+      "height_um": 4.32,
+      "devices": 28,
+      "accesses": 24,
+      "gds": "cells.gds",
+      "master": "DFSNQD1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "LHQD1": {
+      "ports": [
+        "D",
+        "E",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "D",
+        "E"
+      ],
+      "outputs": [
+        "Q"
+      ],
+      "width_um": 4.0,
+      "height_um": 4.32,
+      "devices": 14,
+      "accesses": 20,
+      "gds": "cells.gds",
+      "master": "LHQD1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    },
+    "LNQD1": {
+      "ports": [
+        "D",
+        "EN",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "D",
+        "EN"
+      ],
+      "outputs": [
+        "Q"
+      ],
+      "width_um": 4.0,
+      "height_um": 4.32,
+      "devices": 14,
+      "accesses": 17,
+      "gds": "cells.gds",
+      "master": "LNQD1",
+      "lef": "cells.lef",
+      "cdl": "cells.sp"
+    }
+  }
+}

@@ -2,6 +2,7 @@
   "schema": "plain-analog-stdcells/1",
   "pdk_id": "mock90",
   "package": "logic-mock90",
+  "native_catalog": "native/catalog.json",
   "cells": {
     "INV_X1": {
       "ports": [
@@ -16,11 +17,18 @@
       "outputs": [
         "Y"
       ],
-      "width_um": 5.28,
-      "height_um": 24.96,
+      "width_um": 2.4,
+      "height_um": 4.32,
       "devices": 2,
       "gds": "gds/INV_X1.gds",
-      "master": "INV_X1"
+      "master": "INV_X1",
+      "native_master": "INVD1",
+      "pin_aliases": {
+        "I": "A",
+        "ZN": "Y",
+        "VDD": "VDD",
+        "VSS": "VSS"
+      }
     },
     "INV_X2": {
       "ports": [
@@ -35,11 +43,18 @@
       "outputs": [
         "Y"
       ],
-      "width_um": 5.28,
-      "height_um": 24.96,
-      "devices": 2,
+      "width_um": 2.8,
+      "height_um": 4.32,
+      "devices": 4,
       "gds": "gds/INV_X2.gds",
-      "master": "INV_X2"
+      "master": "INV_X2",
+      "native_master": "INVD2",
+      "pin_aliases": {
+        "I": "A",
+        "ZN": "Y",
+        "VDD": "VDD",
+        "VSS": "VSS"
+      }
     },
     "INV_X4": {
       "ports": [
@@ -54,11 +69,18 @@
       "outputs": [
         "Y"
       ],
-      "width_um": 5.28,
-      "height_um": 24.96,
-      "devices": 2,
+      "width_um": 3.6,
+      "height_um": 4.32,
+      "devices": 8,
       "gds": "gds/INV_X4.gds",
-      "master": "INV_X4"
+      "master": "INV_X4",
+      "native_master": "INVD4",
+      "pin_aliases": {
+        "I": "A",
+        "ZN": "Y",
+        "VDD": "VDD",
+        "VSS": "VSS"
+      }
     },
     "BUF_X1": {
       "ports": [
@@ -73,11 +95,18 @@
       "outputs": [
         "Y"
       ],
-      "width_um": 8.16,
-      "height_um": 24.96,
+      "width_um": 2.8,
+      "height_um": 4.32,
       "devices": 4,
       "gds": "gds/BUF_X1.gds",
-      "master": "BUF_X1"
+      "master": "BUF_X1",
+      "native_master": "BUFFD1",
+      "pin_aliases": {
+        "I": "A",
+        "Z": "Y",
+        "VDD": "VDD",
+        "VSS": "VSS"
+      }
     },
     "BUF_X2": {
       "ports": [
@@ -92,11 +121,18 @@
       "outputs": [
         "Y"
       ],
-      "width_um": 8.16,
-      "height_um": 24.96,
-      "devices": 4,
+      "width_um": 3.2,
+      "height_um": 4.32,
+      "devices": 6,
       "gds": "gds/BUF_X2.gds",
-      "master": "BUF_X2"
+      "master": "BUF_X2",
+      "native_master": "BUFFD2",
+      "pin_aliases": {
+        "I": "A",
+        "Z": "Y",
+        "VDD": "VDD",
+        "VSS": "VSS"
+      }
     },
     "NAND2": {
       "ports": [
@@ -113,11 +149,19 @@
       "outputs": [
         "Y"
       ],
-      "width_um": 8.16,
-      "height_um": 24.96,
+      "width_um": 2.8,
+      "height_um": 4.32,
       "devices": 4,
       "gds": "gds/NAND2.gds",
-      "master": "NAND2"
+      "master": "NAND2",
+      "native_master": "ND2D1",
+      "pin_aliases": {
+        "A1": "A",
+        "A2": "B",
+        "ZN": "Y",
+        "VDD": "VDD",
+        "VSS": "VSS"
+      }
     },
     "NAND3": {
       "ports": [
@@ -136,11 +180,20 @@
       "outputs": [
         "Y"
       ],
-      "width_um": 11.04,
-      "height_um": 24.96,
+      "width_um": 3.2,
+      "height_um": 4.32,
       "devices": 6,
       "gds": "gds/NAND3.gds",
-      "master": "NAND3"
+      "master": "NAND3",
+      "native_master": "ND3D1",
+      "pin_aliases": {
+        "A1": "A",
+        "A2": "B",
+        "A3": "C",
+        "ZN": "Y",
+        "VDD": "VDD",
+        "VSS": "VSS"
+      }
     },
     "NOR2": {
       "ports": [
@@ -157,11 +210,19 @@
       "outputs": [
         "Y"
       ],
-      "width_um": 8.16,
-      "height_um": 24.96,
+      "width_um": 2.8,
+      "height_um": 4.32,
       "devices": 4,
       "gds": "gds/NOR2.gds",
-      "master": "NOR2"
+      "master": "NOR2",
+      "native_master": "NR2D1",
+      "pin_aliases": {
+        "A1": "A",
+        "A2": "B",
+        "ZN": "Y",
+        "VDD": "VDD",
+        "VSS": "VSS"
+      }
     },
     "NOR3": {
       "ports": [
@@ -180,11 +241,20 @@
       "outputs": [
         "Y"
       ],
-      "width_um": 11.04,
-      "height_um": 24.96,
+      "width_um": 3.2,
+      "height_um": 4.32,
       "devices": 6,
       "gds": "gds/NOR3.gds",
-      "master": "NOR3"
+      "master": "NOR3",
+      "native_master": "NR3D1",
+      "pin_aliases": {
+        "A1": "A",
+        "A2": "B",
+        "A3": "C",
+        "ZN": "Y",
+        "VDD": "VDD",
+        "VSS": "VSS"
+      }
     },
     "AND2": {
       "ports": [
@@ -201,11 +271,19 @@
       "outputs": [
         "Y"
       ],
-      "width_um": 11.04,
-      "height_um": 24.96,
+      "width_um": 3.2,
+      "height_um": 4.32,
       "devices": 6,
       "gds": "gds/AND2.gds",
-      "master": "AND2"
+      "master": "AND2",
+      "native_master": "AN2D1",
+      "pin_aliases": {
+        "A1": "A",
+        "A2": "B",
+        "Z": "Y",
+        "VDD": "VDD",
+        "VSS": "VSS"
+      }
     },
     "OR2": {
       "ports": [
@@ -222,11 +300,19 @@
       "outputs": [
         "Y"
       ],
-      "width_um": 11.04,
-      "height_um": 24.96,
+      "width_um": 3.2,
+      "height_um": 4.32,
       "devices": 6,
       "gds": "gds/OR2.gds",
-      "master": "OR2"
+      "master": "OR2",
+      "native_master": "OR2D1",
+      "pin_aliases": {
+        "A1": "A",
+        "A2": "B",
+        "Z": "Y",
+        "VDD": "VDD",
+        "VSS": "VSS"
+      }
     },
     "XOR2": {
       "ports": [
@@ -243,11 +329,19 @@
       "outputs": [
         "Y"
       ],
-      "width_um": 25.44,
-      "height_um": 24.96,
-      "devices": 16,
+      "width_um": 5.2,
+      "height_um": 4.32,
+      "devices": 12,
       "gds": "gds/XOR2.gds",
-      "master": "XOR2"
+      "master": "XOR2",
+      "native_master": "XOR2D1",
+      "pin_aliases": {
+        "A1": "A",
+        "A2": "B",
+        "Z": "Y",
+        "VDD": "VDD",
+        "VSS": "VSS"
+      }
     },
     "XNOR2": {
       "ports": [
@@ -264,11 +358,19 @@
       "outputs": [
         "Y"
       ],
-      "width_um": 28.32,
-      "height_um": 24.96,
-      "devices": 18,
+      "width_um": 5.2,
+      "height_um": 4.32,
+      "devices": 12,
       "gds": "gds/XNOR2.gds",
-      "master": "XNOR2"
+      "master": "XNOR2",
+      "native_master": "XNOR2D1",
+      "pin_aliases": {
+        "A1": "A",
+        "A2": "B",
+        "ZN": "Y",
+        "VDD": "VDD",
+        "VSS": "VSS"
+      }
     },
     "MUX2": {
       "ports": [
@@ -287,11 +389,20 @@
       "outputs": [
         "Y"
       ],
-      "width_um": 22.56,
-      "height_um": 24.96,
-      "devices": 14,
+      "width_um": 5.2,
+      "height_um": 4.32,
+      "devices": 12,
       "gds": "gds/MUX2.gds",
-      "master": "MUX2"
+      "master": "MUX2",
+      "native_master": "MUX2D1",
+      "pin_aliases": {
+        "I0": "A",
+        "I1": "B",
+        "S": "S",
+        "Z": "Y",
+        "VDD": "VDD",
+        "VSS": "VSS"
+      }
     },
     "DFF": {
       "ports": [
@@ -308,11 +419,19 @@
       "outputs": [
         "Q"
       ],
-      "width_um": 57.12,
-      "height_um": 24.96,
-      "devices": 38,
+      "width_um": 7.2,
+      "height_um": 4.32,
+      "devices": 24,
       "gds": "gds/DFF.gds",
-      "master": "DFF"
+      "master": "DFF",
+      "native_master": "DFQD1",
+      "pin_aliases": {
+        "D": "D",
+        "CP": "CLK",
+        "Q": "Q",
+        "VDD": "VDD",
+        "VSS": "VSS"
+      }
     },
     "DFFR": {
       "ports": [
@@ -331,11 +450,20 @@
       "outputs": [
         "Q"
       ],
-      "width_um": 68.64,
-      "height_um": 24.96,
-      "devices": 46,
+      "width_um": 8.4,
+      "height_um": 4.32,
+      "devices": 28,
       "gds": "gds/DFFR.gds",
-      "master": "DFFR"
+      "master": "DFFR",
+      "native_master": "DFCNQD1",
+      "pin_aliases": {
+        "D": "D",
+        "CP": "CLK",
+        "CDN": "RESET_B",
+        "Q": "Q",
+        "VDD": "VDD",
+        "VSS": "VSS"
+      }
     },
     "DLATCH": {
       "ports": [
@@ -352,11 +480,19 @@
       "outputs": [
         "Q"
       ],
-      "width_um": 28.32,
-      "height_um": 24.96,
-      "devices": 18,
+      "width_um": 5.2,
+      "height_um": 4.32,
+      "devices": 14,
       "gds": "gds/DLATCH.gds",
-      "master": "DLATCH"
+      "master": "DLATCH",
+      "native_master": "LHQD1",
+      "pin_aliases": {
+        "D": "D",
+        "E": "GATE",
+        "Q": "Q",
+        "VDD": "VDD",
+        "VSS": "VSS"
+      }
     },
     "TIEHI": {
       "ports": [
@@ -368,11 +504,17 @@
       "outputs": [
         "Y"
       ],
-      "width_um": 5.28,
-      "height_um": 24.96,
+      "width_um": 2.4,
+      "height_um": 4.32,
       "devices": 2,
       "gds": "gds/TIEHI.gds",
-      "master": "TIEHI"
+      "master": "TIEHI",
+      "native_master": "TIEH",
+      "pin_aliases": {
+        "Z": "Y",
+        "VDD": "VDD",
+        "VSS": "VSS"
+      }
     },
     "TIELO": {
       "ports": [
@@ -384,11 +526,17 @@
       "outputs": [
         "Y"
       ],
-      "width_um": 5.28,
-      "height_um": 24.96,
+      "width_um": 2.4,
+      "height_um": 4.32,
       "devices": 2,
       "gds": "gds/TIELO.gds",
-      "master": "TIELO"
+      "master": "TIELO",
+      "native_master": "TIEL",
+      "pin_aliases": {
+        "ZN": "Y",
+        "VDD": "VDD",
+        "VSS": "VSS"
+      }
     },
     "TAP": {
       "ports": [
@@ -397,11 +545,16 @@
       ],
       "inputs": [],
       "outputs": [],
-      "width_um": 2.4,
-      "height_um": 24.96,
+      "width_um": 1.2,
+      "height_um": 4.32,
       "devices": 0,
       "gds": "gds/TAP.gds",
-      "master": "TAP"
+      "master": "TAP",
+      "native_master": "TAPCELL",
+      "pin_aliases": {
+        "VDD": "VDD",
+        "VSS": "VSS"
+      }
     },
     "FILL": {
       "ports": [
@@ -410,11 +563,16 @@
       ],
       "inputs": [],
       "outputs": [],
-      "width_um": 2.4,
-      "height_um": 24.96,
+      "width_um": 0.4,
+      "height_um": 4.32,
       "devices": 0,
       "gds": "gds/FILL.gds",
-      "master": "FILL"
+      "master": "FILL",
+      "native_master": "FILL1",
+      "pin_aliases": {
+        "VDD": "VDD",
+        "VSS": "VSS"
+      }
     }
   }
 }

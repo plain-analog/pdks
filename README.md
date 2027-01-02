@@ -72,10 +72,10 @@ python mock180/verification/run_klayout.py lvs --gds out/ota/layout.gds --top ot
 ## Catalog
 
 The six [OpenPDK](https://github.com/ted-team/openpdk) packs each ship
-eight devices, 17 drawing layers, four metals, a 1 nm DBU, three simulation
+eight devices, 17 drawing layers, four metals, a 1 nm DBU, five simulation
 corners and three layout suites. The node names identify teaching examples.
 The table shows the **Git checkout**. To keep the repository small,
-Git excludes the upstream model files. Clone users can extract a complete
+Git excludes large adapter model overlays. The mock models are included. Clone users can extract a complete
 release in a separate directory or fetch the pinned models into the
 ignored directories on a connected machine.
 
@@ -100,8 +100,13 @@ python -B pdk.py fetch-models ihp_sg13g2
 ### Reference interfaces
 
 - Load `.lib "mock180/frontend/models/models.lib" tt` from the repository root.
-  Sections are tt, ss and ff. Models are nch, pch, nch_lvt, pch_lvt, nch_hvt,
+  Sections are tt, ss, ff, sf and fs. Models are nch, pch, nch_lvt, pch_lvt, nch_hvt,
   pch_hvt, rpoly and mom. Load one pack at a time.
+  All six mocks now use the synthetic OpenPDK BSIM4.8.1 MOS cards.
+  Re-run old bias, gain and noise baselines after migration. The bundled
+  [Spectre library](mock180/frontend/models/spectre/toplevel.scs) includes
+  an additional native Monte Carlo section. See [model and placement
+  changes](docs/OPENPDK_MIGRATION.md) before upgrading a design.
 - [RNL package](mock180/frontend/symbols/symbols.rnl) `pdk-mock180`, version
   0.1, uses symbols such as `$MOCK180_nch`. The [device table](mock180/devices.csv)
   gives exact names, terminal order and callback keys.
@@ -148,12 +153,20 @@ GDS master. Start with [an example row](mock180/stdcells/README.md).
 For circuit simulation include one pack's `cells.sp` and the matching
 device models. For placement load `stdcell` from `cells.lyk`. Select
 one library at a time to avoid collisions between portable names.
-Functional Verilog has no timing annotation.
+Functional Verilog for these portable names has no timing annotation.
+
+The six mocks also ship the full [OpenSTD](https://github.com/ted-team/OpenSTD)
+BWP12T library under [stdcells/native](mock180/stdcells/native). Its 82 native
+cells include the implementations of the 21 portable aliases. For compact
+rows use the native LEF, GDS, CDL, RNL, Laylark, Verilog and three Liberty
+corners together. Standalone portable gates add their own body contacts.
+Native rows require TAPCELL. Existing placements must be revisited.
 
 ~~~sh
 python -B scripts/verify_logic.py
 python -B scripts/verify_logic.py mock180 --pa-verify <path-to-pa-verify>
 python -B scripts/test_pex.py --pa-verify <path-to-pa-verify>
+python -B scripts/test_openstd.py
 ~~~
 
 The first command builds and replays all cell assertions, compares the
@@ -161,7 +174,10 @@ generated masks with the reference GDS, and checks pin and RNL coverage.
 It runs transistor-level truth vectors and per-cell DRC/LVS on teaching
 packs. The second routes physical checks through the installed CLI.
 The third checks MOM leads, resistor nets, MIM plate isolation and all
-21 mock180 standard-cell RC estimates. For adapter simulation,
+21 mock180 standard-cell RC estimates, plus same-layer and interlayer
+coupling on every mock. The last command verifies native masks and pin
+access, DRC and tapped LVS, then exercises portable transistor netlists at
+the three Liberty conditions. For adapter simulation,
 use `python -B scripts/test_adapter_logic.py ID VARIANT_ROOT` with the
 matching open_pdks model installation. To exercise an extracted release, use
 `python -B scripts/test_adapter_logic.py sky130A --unpacked PATH_TO_SKY130A`.

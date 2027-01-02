@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: MIT
+from __future__ import laylark_0_2
+
+load("@pdk/tech.lyk", "Tech")
+load("data.lyk", "CELLS", "LAYERS")
+
+
+def access(key, ld, dt, x0, y0, x1, y1, dx=0):
+    use = "power" if key == "VDD" else ("ground" if key == "VSS" else "signal")
+    area = box((x0 + dx, y0), (x1 + dx, y1))
+    place(pin(key, layer=layer(ld, dt), shape=area, use=use), render_pin=False)
+
+
+@cell(tech=Tech, name="BWP_{part}")
+def native(part: str) -> Structure:
+    w, h, pads, labels = CELLS[part]
+    place(gds_file("cells.gds", root=part, layers=LAYERS))
+    for pad in pads:
+        access(*pad)
+    set_bbox(box((0, 0), (w, h)))
+    assert_count(sel.self_pins(own_only=True), len(pads), name="accesses")
+    for key, _, _, _ in labels:
+        assert_connected(key, expect=1, name="port_" + key)
+    assert_isolated(expect=len(labels), name="distinct_ports")

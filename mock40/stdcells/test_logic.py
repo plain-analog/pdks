@@ -62,7 +62,7 @@ def simulate(folder, vdd, includes):
             key = f"q{len(tests)}"
             lines.append(f".measure tran {key} find v({out}) at={i*5+4}n")
             tests[key] = name, i, value
-    lines += [".tran 40p 80n", ".end"]
+    lines += [".tran 40p 80n 0 10p", ".end"]
     with tempfile.TemporaryDirectory() as td:
         d = Path(td)
         if folder == HERE:

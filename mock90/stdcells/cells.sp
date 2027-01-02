@@ -1,263 +1,205 @@
-* Synthetic CMOS. Dimensions are in micrometres with explicit suffixes.
+* OpenSTD BWP12T, portable pin aliases. See LICENSE.openpdk.
 .subckt INV_X1 A Y VDD VSS
-M0 Y A VSS VSS nch w=0.48u l=0.09u
-M1 Y A VDD VDD pch w=0.96u l=0.09u
+MN0 Y A VSS VSS nch W=1.045u L=0.09u
+MP0 Y A VDD VDD pch W=1.29u L=0.09u
 .ends INV_X1
-
 .subckt INV_X2 A Y VDD VSS
-M0 Y A VSS VSS nch w=0.96u l=0.09u
-M1 Y A VDD VDD pch w=1.92u l=0.09u
+MN0_m0 Y A VSS VSS nch W=1.045u L=0.09u
+MN0_m1 Y A VSS VSS nch W=1.045u L=0.09u
+MP0_m0 Y A VDD VDD pch W=1.29u L=0.09u
+MP0_m1 Y A VDD VDD pch W=1.29u L=0.09u
 .ends INV_X2
-
 .subckt INV_X4 A Y VDD VSS
-M0 Y A VSS VSS nch w=1.92u l=0.09u
-M1 Y A VDD VDD pch w=3.84u l=0.09u
+MN0_m0 Y A VSS VSS nch W=1.045u L=0.09u
+MN0_m1 Y A VSS VSS nch W=1.045u L=0.09u
+MN0_m2 Y A VSS VSS nch W=1.045u L=0.09u
+MN0_m3 Y A VSS VSS nch W=1.045u L=0.09u
+MP0_m0 Y A VDD VDD pch W=1.29u L=0.09u
+MP0_m1 Y A VDD VDD pch W=1.29u L=0.09u
+MP0_m2 Y A VDD VDD pch W=1.29u L=0.09u
+MP0_m3 Y A VDD VDD pch W=1.29u L=0.09u
 .ends INV_X4
-
 .subckt BUF_X1 A Y VDD VSS
-M0 a_b A VSS VSS nch w=0.48u l=0.09u
-M1 a_b A VDD VDD pch w=0.96u l=0.09u
-M2 Y a_b VSS VSS nch w=0.48u l=0.09u
-M3 Y a_b VDD VDD pch w=0.96u l=0.09u
+MN0 n1 A VSS VSS nch W=0.595u L=0.09u
+MP0 n1 A VDD VDD pch W=0.78u L=0.09u
+MN1 Y n1 VSS VSS nch W=1.045u L=0.09u
+MP1 Y n1 VDD VDD pch W=1.29u L=0.09u
 .ends BUF_X1
-
 .subckt BUF_X2 A Y VDD VSS
-M0 a_b A VSS VSS nch w=0.48u l=0.09u
-M1 a_b A VDD VDD pch w=0.96u l=0.09u
-M2 Y a_b VSS VSS nch w=0.96u l=0.09u
-M3 Y a_b VDD VDD pch w=1.92u l=0.09u
+MN0 n1 A VSS VSS nch W=1.045u L=0.09u
+MP0 n1 A VDD VDD pch W=1.29u L=0.09u
+MN1_m0 Y n1 VSS VSS nch W=1.045u L=0.09u
+MN1_m1 Y n1 VSS VSS nch W=1.045u L=0.09u
+MP1_m0 Y n1 VDD VDD pch W=1.29u L=0.09u
+MP1_m1 Y n1 VDD VDD pch W=1.29u L=0.09u
 .ends BUF_X2
-
 .subckt NAND2 A B Y VDD VSS
-M0 Y A n1 VSS nch w=0.48u l=0.09u
-M1 Y A VDD VDD pch w=0.96u l=0.09u
-M2 n1 B VSS VSS nch w=0.48u l=0.09u
-M3 Y B VDD VDD pch w=0.96u l=0.09u
+MN0 nn1 B VSS VSS nch W=1.19u L=0.09u
+MN1 Y A nn1 VSS nch W=1.19u L=0.09u
+MP0 Y B VDD VDD pch W=1.29u L=0.09u
+MP1 Y A VDD VDD pch W=1.29u L=0.09u
 .ends NAND2
-
 .subckt NAND3 A B C Y VDD VSS
-M0 Y A n1 VSS nch w=0.48u l=0.09u
-M1 Y A VDD VDD pch w=0.96u l=0.09u
-M2 n1 B n2 VSS nch w=0.48u l=0.09u
-M3 Y B VDD VDD pch w=0.96u l=0.09u
-M4 n2 C VSS VSS nch w=0.48u l=0.09u
-M5 Y C VDD VDD pch w=0.96u l=0.09u
+MN0 nn1 C VSS VSS nch W=1.315u L=0.09u
+MN1 nn2 B nn1 VSS nch W=1.315u L=0.09u
+MN2 Y A nn2 VSS nch W=1.315u L=0.09u
+MP0 Y C VDD VDD pch W=1.29u L=0.09u
+MP1 Y B VDD VDD pch W=1.29u L=0.09u
+MP2 Y A VDD VDD pch W=1.29u L=0.09u
 .ends NAND3
-
 .subckt NOR2 A B Y VDD VSS
-M0 Y A VSS VSS nch w=0.48u l=0.09u
-M1 Y A n1 VDD pch w=0.96u l=0.09u
-M2 Y B VSS VSS nch w=0.48u l=0.09u
-M3 n1 B VDD VDD pch w=0.96u l=0.09u
+MN0 Y A VSS VSS nch W=1.045u L=0.09u
+MN1 Y B VSS VSS nch W=1.045u L=0.09u
+MP0 np1 B VDD VDD pch W=1.35u L=0.09u
+MP1 Y A np1 VDD pch W=1.35u L=0.09u
 .ends NOR2
-
 .subckt NOR3 A B C Y VDD VSS
-M0 Y A VSS VSS nch w=0.48u l=0.09u
-M1 Y A n1 VDD pch w=0.96u l=0.09u
-M2 Y B VSS VSS nch w=0.48u l=0.09u
-M3 n1 B n2 VDD pch w=0.96u l=0.09u
-M4 Y C VSS VSS nch w=0.48u l=0.09u
-M5 n2 C VDD VDD pch w=0.96u l=0.09u
+MN0 Y A VSS VSS nch W=1.045u L=0.09u
+MN1 Y B VSS VSS nch W=1.045u L=0.09u
+MN2 Y C VSS VSS nch W=1.045u L=0.09u
+MP0 np1 C VDD VDD pch W=1.495u L=0.09u
+MP1 np2 B np1 VDD pch W=1.495u L=0.09u
+MP2 Y A np2 VDD pch W=1.495u L=0.09u
 .ends NOR3
-
 .subckt AND2 A B Y VDD VSS
-M0 mid A n1 VSS nch w=0.48u l=0.09u
-M1 mid A VDD VDD pch w=0.96u l=0.09u
-M2 n1 B VSS VSS nch w=0.48u l=0.09u
-M3 mid B VDD VDD pch w=0.96u l=0.09u
-M4 Y mid VSS VSS nch w=0.48u l=0.09u
-M5 Y mid VDD VDD pch w=0.96u l=0.09u
+MN0 nn1 B VSS VSS nch W=0.8u L=0.09u
+MN1 n_int A nn1 VSS nch W=0.8u L=0.09u
+MP0 n_int B VDD VDD pch W=0.78u L=0.09u
+MP1 n_int A VDD VDD pch W=0.78u L=0.09u
+MN_out Y n_int VSS VSS nch W=1.045u L=0.09u
+MP_out Y n_int VDD VDD pch W=1.29u L=0.09u
 .ends AND2
-
 .subckt OR2 A B Y VDD VSS
-M0 mid A VSS VSS nch w=0.48u l=0.09u
-M1 mid A n1 VDD pch w=0.96u l=0.09u
-M2 mid B VSS VSS nch w=0.48u l=0.09u
-M3 n1 B VDD VDD pch w=0.96u l=0.09u
-M4 Y mid VSS VSS nch w=0.48u l=0.09u
-M5 Y mid VDD VDD pch w=0.96u l=0.09u
+MN0 n_int A VSS VSS nch W=0.595u L=0.09u
+MN1 n_int B VSS VSS nch W=0.595u L=0.09u
+MP0 np1 B VDD VDD pch W=1.07u L=0.09u
+MP1 n_int A np1 VDD pch W=1.07u L=0.09u
+MN_out Y n_int VSS VSS nch W=1.045u L=0.09u
+MP_out Y n_int VDD VDD pch W=1.29u L=0.09u
 .ends OR2
-
 .subckt XOR2 A B Y VDD VSS
-M0 ab A n1 VSS nch w=0.48u l=0.09u
-M1 ab A VDD VDD pch w=0.96u l=0.09u
-M2 n1 B VSS VSS nch w=0.48u l=0.09u
-M3 ab B VDD VDD pch w=0.96u l=0.09u
-M4 left A n2 VSS nch w=0.48u l=0.09u
-M5 left A VDD VDD pch w=0.96u l=0.09u
-M6 n2 ab VSS VSS nch w=0.48u l=0.09u
-M7 left ab VDD VDD pch w=0.96u l=0.09u
-M8 right B n3 VSS nch w=0.48u l=0.09u
-M9 right B VDD VDD pch w=0.96u l=0.09u
-M10 n3 ab VSS VSS nch w=0.48u l=0.09u
-M11 right ab VDD VDD pch w=0.96u l=0.09u
-M12 Y left n4 VSS nch w=0.48u l=0.09u
-M13 Y left VDD VDD pch w=0.96u l=0.09u
-M14 n4 right VSS VSS nch w=0.48u l=0.09u
-M15 Y right VDD VDD pch w=0.96u l=0.09u
+MN_a1 a1n A VSS VSS nch W=0.595u L=0.09u
+MP_a1 a1n A VDD VDD pch W=0.78u L=0.09u
+MN_a2 a2n B VSS VSS nch W=0.8u L=0.09u
+MP_a2 a2n B VDD VDD pch W=1.07u L=0.09u
+MN_a2b a2b a2n VSS VSS nch W=0.595u L=0.09u
+MP_a2b a2b a2n VDD VDD pch W=0.78u L=0.09u
+MN_tg0 n_x a1n a2n VSS nch W=0.8u L=0.09u
+MP_tg0 n_x A a2n VDD pch W=1.07u L=0.09u
+MN_tg1 n_x A a2b VSS nch W=0.8u L=0.09u
+MP_tg1 n_x a1n a2b VDD pch W=1.07u L=0.09u
+MN_out Y n_x VSS VSS nch W=1.045u L=0.09u
+MP_out Y n_x VDD VDD pch W=1.29u L=0.09u
 .ends XOR2
-
 .subckt XNOR2 A B Y VDD VSS
-M0 ab A n1 VSS nch w=0.48u l=0.09u
-M1 ab A VDD VDD pch w=0.96u l=0.09u
-M2 n1 B VSS VSS nch w=0.48u l=0.09u
-M3 ab B VDD VDD pch w=0.96u l=0.09u
-M4 left A n2 VSS nch w=0.48u l=0.09u
-M5 left A VDD VDD pch w=0.96u l=0.09u
-M6 n2 ab VSS VSS nch w=0.48u l=0.09u
-M7 left ab VDD VDD pch w=0.96u l=0.09u
-M8 right B n3 VSS nch w=0.48u l=0.09u
-M9 right B VDD VDD pch w=0.96u l=0.09u
-M10 n3 ab VSS VSS nch w=0.48u l=0.09u
-M11 right ab VDD VDD pch w=0.96u l=0.09u
-M12 xor left n4 VSS nch w=0.48u l=0.09u
-M13 xor left VDD VDD pch w=0.96u l=0.09u
-M14 n4 right VSS VSS nch w=0.48u l=0.09u
-M15 xor right VDD VDD pch w=0.96u l=0.09u
-M16 Y xor VSS VSS nch w=0.48u l=0.09u
-M17 Y xor VDD VDD pch w=0.96u l=0.09u
+MN_a1 a1n A VSS VSS nch W=0.595u L=0.09u
+MP_a1 a1n A VDD VDD pch W=0.78u L=0.09u
+MN_a2 a2n B VSS VSS nch W=0.8u L=0.09u
+MP_a2 a2n B VDD VDD pch W=1.07u L=0.09u
+MN_a2b a2b a2n VSS VSS nch W=0.595u L=0.09u
+MP_a2b a2b a2n VDD VDD pch W=0.78u L=0.09u
+MN_tg0 n_x a1n a2b VSS nch W=0.8u L=0.09u
+MP_tg0 n_x A a2b VDD pch W=1.07u L=0.09u
+MN_tg1 n_x A a2n VSS nch W=0.8u L=0.09u
+MP_tg1 n_x a1n a2n VDD pch W=1.07u L=0.09u
+MN_out Y n_x VSS VSS nch W=1.045u L=0.09u
+MP_out Y n_x VDD VDD pch W=1.29u L=0.09u
 .ends XNOR2
-
 .subckt MUX2 A B S Y VDD VSS
-M0 sn S VSS VSS nch w=0.48u l=0.09u
-M1 sn S VDD VDD pch w=0.96u l=0.09u
-M2 left A n1 VSS nch w=0.48u l=0.09u
-M3 left A VDD VDD pch w=0.96u l=0.09u
-M4 n1 sn VSS VSS nch w=0.48u l=0.09u
-M5 left sn VDD VDD pch w=0.96u l=0.09u
-M6 right B n2 VSS nch w=0.48u l=0.09u
-M7 right B VDD VDD pch w=0.96u l=0.09u
-M8 n2 S VSS VSS nch w=0.48u l=0.09u
-M9 right S VDD VDD pch w=0.96u l=0.09u
-M10 Y left n3 VSS nch w=0.48u l=0.09u
-M11 Y left VDD VDD pch w=0.96u l=0.09u
-M12 n3 right VSS VSS nch w=0.48u l=0.09u
-M13 Y right VDD VDD pch w=0.96u l=0.09u
+MN_s sn S VSS VSS nch W=0.595u L=0.09u
+MP_s sn S VDD VDD pch W=0.78u L=0.09u
+MN_i0 i0n A VSS VSS nch W=0.595u L=0.09u
+MP_i0 i0n A VDD VDD pch W=0.78u L=0.09u
+MN_i1 i1n B VSS VSS nch W=0.595u L=0.09u
+MP_i1 i1n B VDD VDD pch W=0.78u L=0.09u
+MN_tg0 n_m sn i0n VSS nch W=0.8u L=0.09u
+MP_tg0 n_m S i0n VDD pch W=1.07u L=0.09u
+MN_tg1 n_m S i1n VSS nch W=0.8u L=0.09u
+MP_tg1 n_m sn i1n VDD pch W=1.07u L=0.09u
+MN_out Y n_m VSS VSS nch W=1.045u L=0.09u
+MP_out Y n_m VDD VDD pch W=1.29u L=0.09u
 .ends MUX2
-
 .subckt DFF D CLK Q VDD VSS
-M0 ckb CLK VSS VSS nch w=0.48u l=0.09u
-M1 ckb CLK VDD VDD pch w=0.96u l=0.09u
-M2 n1 D VSS VSS nch w=0.48u l=0.09u
-M3 n1 D VDD VDD pch w=0.96u l=0.09u
-M4 n2 D n5 VSS nch w=0.48u l=0.09u
-M5 n2 D VDD VDD pch w=0.96u l=0.09u
-M6 n5 ckb VSS VSS nch w=0.48u l=0.09u
-M7 n2 ckb VDD VDD pch w=0.96u l=0.09u
-M8 n3 n1 n6 VSS nch w=0.48u l=0.09u
-M9 n3 n1 VDD VDD pch w=0.96u l=0.09u
-M10 n6 ckb VSS VSS nch w=0.48u l=0.09u
-M11 n3 ckb VDD VDD pch w=0.96u l=0.09u
-M12 master n2 n7 VSS nch w=0.48u l=0.09u
-M13 master n2 VDD VDD pch w=0.96u l=0.09u
-M14 n7 n4 VSS VSS nch w=0.48u l=0.09u
-M15 master n4 VDD VDD pch w=0.96u l=0.09u
-M16 n4 n3 n8 VSS nch w=0.48u l=0.09u
-M17 n4 n3 VDD VDD pch w=0.96u l=0.09u
-M18 n8 master VSS VSS nch w=0.48u l=0.09u
-M19 n4 master VDD VDD pch w=0.96u l=0.09u
-M20 n9 master VSS VSS nch w=0.48u l=0.09u
-M21 n9 master VDD VDD pch w=0.96u l=0.09u
-M22 n10 master n13 VSS nch w=0.48u l=0.09u
-M23 n10 master VDD VDD pch w=0.96u l=0.09u
-M24 n13 CLK VSS VSS nch w=0.48u l=0.09u
-M25 n10 CLK VDD VDD pch w=0.96u l=0.09u
-M26 n11 n9 n14 VSS nch w=0.48u l=0.09u
-M27 n11 n9 VDD VDD pch w=0.96u l=0.09u
-M28 n14 CLK VSS VSS nch w=0.48u l=0.09u
-M29 n11 CLK VDD VDD pch w=0.96u l=0.09u
-M30 Q n10 n15 VSS nch w=0.48u l=0.09u
-M31 Q n10 VDD VDD pch w=0.96u l=0.09u
-M32 n15 n12 VSS VSS nch w=0.48u l=0.09u
-M33 Q n12 VDD VDD pch w=0.96u l=0.09u
-M34 n12 n11 n16 VSS nch w=0.48u l=0.09u
-M35 n12 n11 VDD VDD pch w=0.96u l=0.09u
-M36 n16 Q VSS VSS nch w=0.48u l=0.09u
-M37 n12 Q VDD VDD pch w=0.96u l=0.09u
+MN_c1 INCPB CLK VSS VSS nch W=0.595u L=0.09u
+MP_c1 INCPB CLK VDD VDD pch W=0.78u L=0.09u
+MN_c2 INCP INCPB VSS VSS nch W=0.595u L=0.09u
+MP_c2 INCP INCPB VDD VDD pch W=0.78u L=0.09u
+MP_m1 pm1 INCP VDD VDD pch W=1.07u L=0.09u
+MP_m2 d0 D pm1 VDD pch W=1.07u L=0.09u
+MN_m1 nm1 INCPB VSS VSS nch W=0.8u L=0.09u
+MN_m2 d0 D nm1 VSS nch W=0.8u L=0.09u
+MN_mi d1 d0 VSS VSS nch W=0.595u L=0.09u
+MP_mi d1 d0 VDD VDD pch W=0.78u L=0.09u
+MP_mf1 pmf d1 VDD VDD pch W=0.51u L=0.09u
+MP_mf2 d0 INCPB pmf VDD pch W=0.51u L=0.09u
+MN_mf1 nmf d1 VSS VSS nch W=0.45u L=0.09u
+MN_mf2 d0 INCP nmf VSS nch W=0.45u L=0.09u
+MP_tg d2 INCPB d1 VDD pch W=1.07u L=0.09u
+MN_tg d2 INCP d1 VSS nch W=0.8u L=0.09u
+MN_si n_slv d2 VSS VSS nch W=0.8u L=0.09u
+MP_si n_slv d2 VDD VDD pch W=1.07u L=0.09u
+MP_sf1 psf n_slv VDD VDD pch W=0.51u L=0.09u
+MP_sf2 d2 INCP psf VDD pch W=0.51u L=0.09u
+MN_sf1 nsf n_slv VSS VSS nch W=0.45u L=0.09u
+MN_sf2 d2 INCPB nsf VSS nch W=0.45u L=0.09u
+MN_out Q n_slv VSS VSS nch W=1.045u L=0.09u
+MP_out Q n_slv VDD VDD pch W=1.29u L=0.09u
 .ends DFF
-
 .subckt DFFR D CLK RESET_B Q VDD VSS
-M0 ckb CLK VSS VSS nch w=0.48u l=0.09u
-M1 ckb CLK VDD VDD pch w=0.96u l=0.09u
-M2 n1 D VSS VSS nch w=0.48u l=0.09u
-M3 n1 D VDD VDD pch w=0.96u l=0.09u
-M4 n2 D n5 VSS nch w=0.48u l=0.09u
-M5 n2 D VDD VDD pch w=0.96u l=0.09u
-M6 n5 ckb n6 VSS nch w=0.48u l=0.09u
-M7 n2 ckb VDD VDD pch w=0.96u l=0.09u
-M8 n6 RESET_B VSS VSS nch w=0.48u l=0.09u
-M9 n2 RESET_B VDD VDD pch w=0.96u l=0.09u
-M10 n3 n1 n7 VSS nch w=0.48u l=0.09u
-M11 n3 n1 VDD VDD pch w=0.96u l=0.09u
-M12 n7 ckb VSS VSS nch w=0.48u l=0.09u
-M13 n3 ckb VDD VDD pch w=0.96u l=0.09u
-M14 master n2 n8 VSS nch w=0.48u l=0.09u
-M15 master n2 VDD VDD pch w=0.96u l=0.09u
-M16 n8 n4 VSS VSS nch w=0.48u l=0.09u
-M17 master n4 VDD VDD pch w=0.96u l=0.09u
-M18 n4 n3 n9 VSS nch w=0.48u l=0.09u
-M19 n4 n3 VDD VDD pch w=0.96u l=0.09u
-M20 n9 master n10 VSS nch w=0.48u l=0.09u
-M21 n4 master VDD VDD pch w=0.96u l=0.09u
-M22 n10 RESET_B VSS VSS nch w=0.48u l=0.09u
-M23 n4 RESET_B VDD VDD pch w=0.96u l=0.09u
-M24 n11 master VSS VSS nch w=0.48u l=0.09u
-M25 n11 master VDD VDD pch w=0.96u l=0.09u
-M26 n12 master n15 VSS nch w=0.48u l=0.09u
-M27 n12 master VDD VDD pch w=0.96u l=0.09u
-M28 n15 CLK n16 VSS nch w=0.48u l=0.09u
-M29 n12 CLK VDD VDD pch w=0.96u l=0.09u
-M30 n16 RESET_B VSS VSS nch w=0.48u l=0.09u
-M31 n12 RESET_B VDD VDD pch w=0.96u l=0.09u
-M32 n13 n11 n17 VSS nch w=0.48u l=0.09u
-M33 n13 n11 VDD VDD pch w=0.96u l=0.09u
-M34 n17 CLK VSS VSS nch w=0.48u l=0.09u
-M35 n13 CLK VDD VDD pch w=0.96u l=0.09u
-M36 Q n12 n18 VSS nch w=0.48u l=0.09u
-M37 Q n12 VDD VDD pch w=0.96u l=0.09u
-M38 n18 n14 VSS VSS nch w=0.48u l=0.09u
-M39 Q n14 VDD VDD pch w=0.96u l=0.09u
-M40 n14 n13 n19 VSS nch w=0.48u l=0.09u
-M41 n14 n13 VDD VDD pch w=0.96u l=0.09u
-M42 n19 Q n20 VSS nch w=0.48u l=0.09u
-M43 n14 Q VDD VDD pch w=0.96u l=0.09u
-M44 n20 RESET_B VSS VSS nch w=0.48u l=0.09u
-M45 n14 RESET_B VDD VDD pch w=0.96u l=0.09u
+MN_c1 INCPB CLK VSS VSS nch W=0.595u L=0.09u
+MP_c1 INCPB CLK VDD VDD pch W=0.78u L=0.09u
+MN_c2 INCP INCPB VSS VSS nch W=0.595u L=0.09u
+MP_c2 INCP INCPB VDD VDD pch W=0.78u L=0.09u
+MP_m1 pm1 INCP VDD VDD pch W=1.07u L=0.09u
+MP_m2 d0 D pm1 VDD pch W=1.07u L=0.09u
+MP_mr d0 RESET_B VDD VDD pch W=1.07u L=0.09u
+MN_m0 nm0 RESET_B VSS VSS nch W=0.8u L=0.09u
+MN_m1 nm1 INCPB nm0 VSS nch W=0.8u L=0.09u
+MN_m2 d0 D nm1 VSS nch W=0.8u L=0.09u
+MN_mi d1 d0 VSS VSS nch W=0.595u L=0.09u
+MP_mi d1 d0 VDD VDD pch W=0.78u L=0.09u
+MP_mf1 pmf d1 VDD VDD pch W=0.51u L=0.09u
+MP_mf2 d0 INCPB pmf VDD pch W=0.51u L=0.09u
+MN_mf1 nmf d1 nm0 VSS nch W=0.45u L=0.09u
+MN_mf2 d0 INCP nmf VSS nch W=0.45u L=0.09u
+MP_tg d2 INCPB d1 VDD pch W=1.07u L=0.09u
+MN_tg d2 INCP d1 VSS nch W=0.8u L=0.09u
+MN_si0 nsi RESET_B VSS VSS nch W=0.8u L=0.09u
+MN_si1 n_slv d2 nsi VSS nch W=0.8u L=0.09u
+MP_si0 n_slv RESET_B VDD VDD pch W=1.07u L=0.09u
+MP_si1 n_slv d2 VDD VDD pch W=1.07u L=0.09u
+MP_sf1 psf n_slv VDD VDD pch W=0.51u L=0.09u
+MP_sf2 d2 INCP psf VDD pch W=0.51u L=0.09u
+MN_sf1 nsf n_slv VSS VSS nch W=0.45u L=0.09u
+MN_sf2 d2 INCPB nsf VSS nch W=0.45u L=0.09u
+MN_out Q n_slv VSS VSS nch W=1.045u L=0.09u
+MP_out Q n_slv VDD VDD pch W=1.29u L=0.09u
 .ends DFFR
-
 .subckt DLATCH D GATE Q VDD VSS
-M0 n1 D VSS VSS nch w=0.48u l=0.09u
-M1 n1 D VDD VDD pch w=0.96u l=0.09u
-M2 n2 D n5 VSS nch w=0.48u l=0.09u
-M3 n2 D VDD VDD pch w=0.96u l=0.09u
-M4 n5 GATE VSS VSS nch w=0.48u l=0.09u
-M5 n2 GATE VDD VDD pch w=0.96u l=0.09u
-M6 n3 n1 n6 VSS nch w=0.48u l=0.09u
-M7 n3 n1 VDD VDD pch w=0.96u l=0.09u
-M8 n6 GATE VSS VSS nch w=0.48u l=0.09u
-M9 n3 GATE VDD VDD pch w=0.96u l=0.09u
-M10 Q n2 n7 VSS nch w=0.48u l=0.09u
-M11 Q n2 VDD VDD pch w=0.96u l=0.09u
-M12 n7 n4 VSS VSS nch w=0.48u l=0.09u
-M13 Q n4 VDD VDD pch w=0.96u l=0.09u
-M14 n4 n3 n8 VSS nch w=0.48u l=0.09u
-M15 n4 n3 VDD VDD pch w=0.96u l=0.09u
-M16 n8 Q VSS VSS nch w=0.48u l=0.09u
-M17 n4 Q VDD VDD pch w=0.96u l=0.09u
+MN_e1 ENB GATE VSS VSS nch W=0.595u L=0.09u
+MP_e1 ENB GATE VDD VDD pch W=0.78u L=0.09u
+MN_e2 EN ENB VSS VSS nch W=0.595u L=0.09u
+MP_e2 EN ENB VDD VDD pch W=0.78u L=0.09u
+MN_tg d0 EN D VSS nch W=0.8u L=0.09u
+MP_tg d0 ENB D VDD pch W=1.07u L=0.09u
+MN_i1 n_slv d0 VSS VSS nch W=0.8u L=0.09u
+MP_i1 n_slv d0 VDD VDD pch W=1.07u L=0.09u
+MP_fb1 pfb n_slv VDD VDD pch W=0.51u L=0.09u
+MP_fb2 d0 EN pfb VDD pch W=0.51u L=0.09u
+MN_fb1 nfb n_slv VSS VSS nch W=0.45u L=0.09u
+MN_fb2 d0 ENB nfb VSS nch W=0.45u L=0.09u
+MN_out Q n_slv VSS VSS nch W=1.045u L=0.09u
+MP_out Q n_slv VDD VDD pch W=1.29u L=0.09u
 .ends DLATCH
-
 .subckt TIEHI Y VDD VSS
-M0 Y VSS VSS VSS nch w=0.48u l=0.09u
-M1 Y VSS VDD VDD pch w=0.96u l=0.09u
+MN0 net_g net_g VSS VSS nch W=1.045u L=0.09u
+MP0 Y net_g VDD VDD pch W=1.29u L=0.09u
 .ends TIEHI
-
 .subckt TIELO Y VDD VSS
-M0 Y VDD VSS VSS nch w=0.48u l=0.09u
-M1 Y VDD VDD VDD pch w=0.96u l=0.09u
+MN0 Y net_g VSS VSS nch W=1.045u L=0.09u
+MP0 net_g net_g VDD VDD pch W=1.29u L=0.09u
 .ends TIELO
-
 .subckt TAP VDD VSS
 .ends TAP
-
 .subckt FILL VDD VSS
 .ends FILL

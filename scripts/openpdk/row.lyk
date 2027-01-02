@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: MIT
+from __future__ import laylark_0_2
+
+load("@pdk/tech.lyk", "Tech")
+load("@logic/native/cells.lyk", "native")
+load("@logic/native/data.lyk", "CELLS")
+
+
+@cell(tech=Tech, name="CHAIN")
+def chain() -> Structure:
+    t = tech()
+    tap = place(native("TAPCELL"), netmap={"VDD": "VDD", "VSS": "VSS"})
+    start = CELLS["TAPCELL"][0]
+    w, _, _, labels = CELLS["INVD1"]
+    # A logical output can have several LEF rectangles. Route to the
+    # original pin marker rather than the center of the first rectangle.
+    xy = {key: (x, y) for key, ld, x, y in labels}
+    nets = ["I", "N1", "N2", "N3", "Z"]
+    half = t.cuts[0][0] / 2 + t.cuts[0][3]
+    for i in range(4):
+        x = start + i * w
+        place(native("INVD1"), x=x, netmap={"I": nets[i], "ZN": nets[i + 1], "VSS": "VSS", "VDD": "VDD"})
+        if i < 3:
+            ax, ay = x + xy["ZN"][0], xy["ZN"][1]
+            bx, by = x + w + xy["I"][0], xy["I"][1]
+            place(t.via(0, 1, 1), x=ax, y=ay)
+            place(t.via(0, 1, 1), x=bx, y=by)
+            place(box((ax - half, ay - half), (bx + half, ay + half)), layer=t.l_m2)
+            place(box((bx - half, by - half), (bx + half, ay + half)), layer=t.l_m2)
+    for key in ("VSS", "VDD"):
+        place(text(tap.pins[key][0].shape.center, key), layer=t.l_m1)
+    place(text((start + xy["I"][0], xy["I"][1]), "I"), layer=t.l_m1)
+    place(text((start + 3 * w + xy["ZN"][0], xy["ZN"][1]), "Z"), layer=t.l_m1)
+    for key in ["I", "N1", "N2", "N3", "Z", "VDD", "VSS"]:
+        assert_connected(key, expect=1, name=key)
+    assert_isolated(expect=7, name="unique_nets")
+
+
+@entry(tech=Tech, dbu=Tech.dbu, grid=Tech.grid)
+def main():
+    place(chain())

@@ -1,6 +1,7 @@
 """Check RC extraction with real PCell masks and an installed pa-verify CLI."""
 import argparse
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -77,6 +78,39 @@ def check_mom(cli, tmp, pack):
             assert actual[metric][name] == reference[metric][name], (pack.name, metric, name)
 
 
+def check_coupling(cli, tmp, pack):
+    """OpenPDK sdk/connectivity.py selftest with an independent via control."""
+    layout = db.Layout()
+    layout.dbu = 0.001
+    cell = layout.create_cell("COUPLE")
+    m1 = cell.shapes(layout.layer(10, 0))
+    for net, y in (("src", 0), ("victim", 2000)):
+        m1.insert(db.Box(0, y, 5000, y+1000))
+        m1.insert(db.Text(net, 500, y+500))
+    m2 = cell.shapes(layout.layer(12, 0))
+    m2.insert(db.Box(4000, 0, 5000, 7000))
+    label = m2.insert(db.Text("cross", 4500, 6500))
+    gds = tmp / "couple.gds"
+    cell.write(str(gds))
+    previous, _ = extract(cli, tmp, pack, gds)
+    assert previous["nets_extracted"] == 3
+    assert math.isclose(previous["total_cap_fF"], 7.55, rel_tol=1e-6)
+
+    label.delete()
+    via = read(pack/"process.json")["rules"]["V1.W"][-1]
+    half = round(via*500)
+    cell.shapes(layout.layer(11, 0)).insert(db.Box(4500-half, 500-half, 4500+half, 500+half))
+    cell.write(str(gds))
+    actual, netlist = extract(cli, tmp, pack, gds)
+    assert actual["nets_extracted"] == 2
+    # 7.1 fF ground, 5 um parallel over a 1 um gap, 1 um^2 crossover.
+    assert math.isclose(actual["total_cap_fF"], 7.1 + .25 + .1, rel_tol=1e-6)
+    assert math.isclose(actual["per_net_cap_fF"]["victim"], 2.5 + .25 + .1, rel_tol=1e-6)
+    for kind, value in (("lat", .25), ("ovl", .1)):
+        line, = (s for s in netlist.splitlines() if s.startswith(f"C_pex_{kind}_"))
+        assert set(line.split()[1:3]) == {"src", "victim"} and line.endswith(f" {value}f"), line
+
+
 def check_mim(cli, tmp, pack, top_layer):
     layout, cap = sample_cell(pack, "passives", "mim_")
     layer = layout.layer(*top_layer)
@@ -129,7 +163,8 @@ if __name__ == "__main__":
         tmp = Path(folder)
         for pack in sorted(ROOT.glob("mock[0-9]*")):
             check_mom(cli, tmp, pack)
-            print(f"{pack.name}: MOM and RC fixture passed")
+            check_coupling(cli, tmp, pack)
+            print(f"{pack.name}: MOM, lateral, crossover and RC fixtures passed")
         for node, layer in (("sky130A", (71, 20)), ("gf180mcuD", (81, 0))):
             check_mim(cli, tmp, ROOT / node, layer)
             print(f"{node}: MIM terminals remain separate")

@@ -1,100 +1,32 @@
+# SPDX-License-Identifier: MIT
 from __future__ import laylark_0_2
 
 load("@pdk/tech.lyk", "Tech")
-load("circuits.lyk", "CELLS", "UNIT", "ROW")
-
-
-def _rect(ly, x0, y0, x1, y1):
-    place(box((x0, y0), (x1, y1)), layer=ly)
-
-
-def _square(ly, x, y, size):
-    r = size / 2
-    _rect(ly, x - r, y - r, x + r, y + r)
-
-
-def _wire(t, x, y0, y1, net):
-    half = UNIT / 2
-    place(box((x - half, min(y0, y1) - half), (x + half, max(y0, y1) + half)), layer=t.l_m1, net=net)
-
-
-def _pin(ly, name, b, use):
-    place(pin(name, layer=ly, shape=b, use=use), render_pin=False)
-    place(text(b.center, name), layer=ly)
-
-
-def _tap(t, x, y, high):
-    land = box((x - UNIT, y - UNIT), (x + UNIT, y + UNIT))
-    place(land, layer=t.l_od)
-    place(land.grow(t.d["imp_enc"]), layer=t.l_np if high else t.l_pp)
-    _square(t.l_ct, x, y, t.d["ct_w"])
-
-
-def _transistor(t, x, pm, width, length):
-    # Source, gate and drain have independent M1 columns. The poly contact
-    # faces the signal channel. No diffusion is shared between devices.
-    u = UNIT
-    pitch = 2 * u
-    lo = ROW - 4 * u - width if pm else 4 * u
-    hi = lo + width
-    y = (hi + lo) / 2
-    active = box((x - pitch - u / 2, lo), (x + pitch + u / 2, hi))
-    place(active, layer=t.l_od)
-    place(active.grow(t.d["imp_enc"]), layer=t.l_pp if pm else t.l_np)
-    cy = lo - pitch if pm else hi + pitch
-    ext = t.d["po_ext_od"]
-    _rect(t.l_po, x - length / 2, min(lo - ext, cy), x + length / 2, max(hi + ext, cy))
-    _square(t.l_po, x, cy, u)
-    for x1, y1 in ((x - pitch, y), (x, cy), (x + pitch, y)):
-        _square(t.l_ct, x1, y1, t.d["ct_w"])
-    return (y, cy, y)
+load("native/data.lyk", "CELLS", "LAYERS")
+load("native/cells.lyk", "access")
+load("circuits.lyk", "BINDINGS")
 
 
 @cell(tech=Tech, name="{part}")
 def stdcell(part: str) -> Structure:
-    t = tech()
-    ports, devices, tracks, width = CELLS[part]
-    u = UNIT
-    pitch = 2 * u
-    _rect(t.l_nw, 0, ROW / 2, width, ROW)
-    for net, y, purpose in (("VSS", u, "ground"), ("VDD", ROW - u, "power")):
-        rail = box((0, y - u), (width, y + u))
-        place(rail, layer=t.l_m1, net=net)
-        _pin(t.l_m1, net, rail, purpose)
-    if part != "FILL":
-        for high in [False, True]:
-            net = "VDD" if high else "VSS"
-            y = ROW - 4 * u if high else 4 * u
-            _tap(t, pitch, y, high)
-            if devices:
-                ty = tracks[net]
-                _wire(t, pitch, ROW - u if high else u, ty, net)
-                place(t.via(0, 1, 1), x=pitch, y=ty)
-            else:
-                _wire(t, pitch, ROW - u if high else u, y, net)
-    # Each terminal gets an M1 drop to exactly one M2 bus. Stagger rows
-    # by three columns so unrelated vertical drops cannot intersect.
-    ends = {net: [] for net in tracks}
-    if devices:
-        for net in ["VSS", "VDD"]:
-            ends[net].append(pitch)
-    for i, item in enumerate(devices):
-        model, d, g, s, w, l = item
-        x = (5 + 3 * i) * pitch
-        ys = _transistor(t, x, model == "pch", w, l)
-        for j, net in enumerate((s, g, d)):
-            col = x + (j - 1) * pitch
-            _wire(t, col, ys[j], tracks[net], net)
-            place(t.via(0, 1, 1), x=col, y=tracks[net])
-            ends[net].append(col)
-    for net, y in tracks.items():
-        a = pitch if net in ports else min(ends[net])
-        b = max(ends[net])
-        place(box((a - u / 2, y - u / 2), (b + u / 2, y + u / 2)), layer=t.l_m2, net=net)
-        if net in ports and net not in ("VDD", "VSS"):
-            _pin(t.l_m2, net, box((a - u / 2, y - u / 2), (a + u / 2, y + u / 2)), "signal")
-        assert_connected(net, expect=1, name="route_" + net)
-    set_bbox(box((0, 0), (width, ROW)))
-    assert_count(sel.self_pins(own_only=True), len(ports), name="terminal_count")
-    assert_count(sel.own(t.l_od) & sel.own(t.l_po), len(devices), name="channels")
-    assert_isolated(name="unique_nets", expect=len(tracks) if devices else 2)
+    master, aliases = BINDINGS[part]
+    w, h, pads, labels = CELLS[master]
+    place(gds_file("native/cells.gds", root=master, layers=LAYERS))
+    for key, ld, dt, x0, y0, x1, y1 in pads:
+        access(aliases[key], ld, dt, x0, y0, x1, y1)
+    for key, ld, x, y in labels:
+        place(text((x, y), aliases[key]), layer=layer(ld, 0))
+
+    count = len(pads)
+    if part not in ("FILL", "TAP"):
+        tw, _, taps, _ = CELLS["TAPCELL"]
+        place(gds_file("native/cells.gds", root="TAPCELL", layers=LAYERS), x=w)
+        for key, ld, dt, x0, y0, x1, y1 in taps:
+            access(key, ld, dt, x0, y0, x1, y1, w)
+        count += len(taps)
+        w += tw
+    set_bbox(box((0, 0), (w, h)))
+    assert_count(sel.self_pins(own_only=True), count, name="accesses")
+    for public_name in aliases.values():
+        assert_connected(public_name, expect=1, name="port_" + public_name)
+    assert_isolated(expect=len(aliases), name="distinct_ports")

@@ -5,10 +5,15 @@ grid. Use the PDK root as the value of `pa-verify pex --pdk`. The default
 substrate is VSS. Capacitance is in fF, distances in micrometres and
 resistance in ohms. The CT entry applies to poly contacts only.
 
-The synthetic generator uses s = sqrt(180 / node_nm). Sheet, cut and area
-terms scale by s from nominal teaching values, lateral terms by sqrt(s).
-Overlap decreases with layer separation. The lateral search extends to
-12 times each layer's spacing rule. These are illustrative values.
+Metal sheet resistances (M1 through M4) are 2, 1, 0.8 and 0.4 ohm/square.
+Ground capacitance densities are 0.5, 0.3, 0.25 and 0.2 fF/um^2, with no
+additional metal fringe. Each intermetal via is 1 ohm. The OpenPDK SDK
+uses 0.05 fF times parallel length / gap within a 5 um search distance
+and 0.1 fF/um^2 of crossover area. The PA stack expresses the lateral
+coefficient at each layer's minimum spacing. Only PO, CT and PO-to-metal
+overlap retain the earlier node-scaled teaching estimates. Edge selection,
+shielding by intervening conductors and resistance reduction depend on
+the extraction engine. Do not assume numerical parity with xRC.
 
 The stack excludes three device regions already represented in the schematic.
 

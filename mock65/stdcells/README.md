@@ -1,30 +1,57 @@
-# CMOS logic row
+# OpenSTD BWP12T for mixed-signal designs
 
-Load `stdcell` from `cells.lyk` using the mounts in [eval-config.json](eval-config.json).
-Place e.g. `place(stdcell("NAND2"))` in a top cell. The example entry builds
-21 independent tops. Row height, VSS at the bottom and VDD at the top are
-common to the entire pack. Each gate has local body taps. Vertical M1 drops
-meet horizontal M2 tracks. This deliberately spacious educational layout
-has no timing characterization.
+Use the 21 portable names in [catalog.json](catalog.json) for individual
+gates or the 82 original masters in [native/catalog.json](native/catalog.json)
+for rows. Both use the same physical library and NMOS/PMOS netlists.
+Cell sizes, drive and pin locations changed from the earlier teaching layout.
+Re-place and re-route existing designs. Preserve old packs to reproduce them.
 
-Use [catalog.json](catalog.json) for per-cell GDS paths and ordered
-`.subckt` pins. Include [cells.sp](cells.sp) with the pack's model library.
-[example.sp](example.sp) uses [symbols.rnl](symbols.rnl). [cells.v](cells.v)
-is functional Verilog with explicit supply pins and no delays.
-DFF and DFFR sample on rising CLK. RESET_B asynchronously clears DFFR
-when low. DLATCH is transparent while GATE is high. MUX2 selects B for S=1.
-TAP and FILL carry only supplies.
+## Standalone gates
 
-Run from this directory in a writable checkout.
+Load `stdcell` from [cells.lyk](cells.lyk) using [eval-config.json](eval-config.json).
+For example, `place(stdcell("INV_X1"))` imports INVD1 and places a physical
+TAPCELL on the right. Each of the 19 logic functions gets its own tap.
+TAP and FILL map to TAPCELL and FILL1. Standalone GDS files in gds/ are
+flat. The wrappers keep the LEF access shapes and add portable label aliases.
+Label the actual external nets at the top of a multi-instance layout.
+
+Use [cells.sp](cells.sp) with the parent pack's BSIM4 library.
+The RNL package in [symbols.rnl](symbols.rnl) and [cells.v](cells.v)
+keep the portable port order including VDD and VSS. DFF and DFFR sample
+on a rising CLK. RESET_B asynchronously clears DFFR when low. DLATCH
+is transparent while GATE is high. MUX2 selects B for S=1.
+
+## Compact rows and timing
+
+Load `native` from [native/cells.lyk](native/cells.lyk) as in
+[native/main.lyk](native/main.lyk). Use `place(native("INVD1"))`.
+The wrapper is BWP_INVD1 and the imported master is INVD1. These cells
+are tapless. Abut TAPCELL in each connected well and substrate row and
+route both supplies. Place by LEF SIZE and SITE. Power rails and wells
+extend beyond the placement boundary. Use the registered LEF rectangles
+rather than assuming a single access or a fixed routing layer.
+
+Use [native/cells.sp](native/cells.sp) for explicit four-terminal MOS
+and [native/symbols.rnl](native/symbols.rnl) for the native RNL package.
+The upstream behavioral [Verilog](native/cells.v) omits power pins.
+Use the native catalog's liberty table with native names. Its FF, TT and
+SS files retain the upstream voltage and temperature conditions. There are
+no SF or FS timing tables. These tables characterize the tapless masters
+in the upstream flow. They do not include extra tap, load or routing
+parasitics introduced by the portable wrapper or guarantee ngspice timing.
+
+Run in this directory with fresh output directories.
 
 ~~~sh
 python test_logic.py
 rnl check example.sp
-laylark build --config eval-config.json --out-dir ../../row-out --check --check-level full --fail-on violation,unchecked
+rnl check native/example.sp
+laylark build --config eval-config.json --out-dir ../../portable-out --check --check-level full --fail-on violation,unchecked
+laylark build --config native/eval-config.json --out-dir ../../native-out --check --check-level full --fail-on violation,unchecked
 pa-verify drc --pdk .. --gds gds/INV_X1.gds --top INV_X1 --json
 pa-verify lvs --pdk .. --gds gds/INV_X1.gds --top INV_X1 --schematic cells.sp --subckt INV_X1 --json
 ~~~
 
-The transient bench checks 19 functions at TT with a 2 fF load. Supply-only
-cells have no logic outputs. The geometric and netlist checks cover all
-21 cells. These checks exercise the teaching rules only.
+The transient smoke test exercises the portable functions at nominal
+conditions. Native DRC and LVS tests use an abutting physical TAPCELL.
+See the repository verification scripts for coverage. Teaching use only.

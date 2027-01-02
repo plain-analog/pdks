@@ -36,14 +36,29 @@
       "entries": [
         "frontend/models/models.lib",
         "frontend/models/smoke.cir",
-        "frontend/models/verify.py"
+        "frontend/models/verify.py",
+        "frontend/models/spectre/toplevel.scs"
       ],
-      "notes": "Synthetic BSIM3v3.3 and geometric R/C. Nominal circuit tests only.",
+      "notes": "OpenPDK BSIM4.8.1 and geometric R/C. Five ngspice sections. Spectre MC supplied separately.",
       "corners": [
         "tt",
         "ss",
-        "ff"
-      ]
+        "ff",
+        "sf",
+        "fs"
+      ],
+      "mos_model": "BSIM4.8.1",
+      "spectre": {
+        "entry": "frontend/models/spectre/toplevel.scs",
+        "sections": [
+          "tt",
+          "ss",
+          "ff",
+          "sf",
+          "fs",
+          "mc"
+        ]
+      }
     },
     "callbacks": {
       "status": "ready",
@@ -124,9 +139,33 @@
         "stdcells/symbols.rnl",
         "stdcells/example.sp",
         "stdcells/cells.lyk",
-        "stdcells/eval-config.json"
+        "stdcells/eval-config.json",
+        "stdcells/native/catalog.json",
+        "stdcells/native/cells.sp",
+        "stdcells/native/cells.v",
+        "stdcells/native/cells.gds",
+        "stdcells/native/cells.lef",
+        "stdcells/native/symbols.rnl",
+        "stdcells/native/example.sp",
+        "stdcells/native/cells.lyk",
+        "stdcells/native/eval-config.json",
+        "stdcells/native/lib/mock180_bwp12t_ff_1p98v_m40c.lib",
+        "stdcells/native/lib/mock180_bwp12t_ss_1p62v_125c.lib",
+        "stdcells/native/lib/mock180_bwp12t_tt_1p80v_25c.lib"
       ],
-      "notes": "21 portable names including two physical cells. See catalog.json for GDS and pin order."
+      "notes": "21 portable aliases over 82 OpenSTD cells. Native rows require TAPCELL.",
+      "native": {
+        "family": "BWP12T",
+        "cell_count": 82,
+        "catalog": "stdcells/native/catalog.json",
+        "laylark_entry": "stdcells/native/cells.lyk",
+        "method": "native",
+        "liberty": {
+          "ff": "stdcells/native/lib/mock180_bwp12t_ff_1p98v_m40c.lib",
+          "ss": "stdcells/native/lib/mock180_bwp12t_ss_1p62v_125c.lib",
+          "tt": "stdcells/native/lib/mock180_bwp12t_tt_1p80v_25c.lib"
+        }
+      }
     }
   },
   "verification": {

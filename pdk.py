@@ -689,6 +689,17 @@ def check_pdk(pdk_dir: Path, run_tools: bool, verify_hashes: bool) -> dict:
                         if view in item:
                             _ensure_inside(logic, item[view])
             result["checks"]["stdcells"] = {"ok": True, "cells": count}
+            native = caps["stdcells"].get("native")
+            if native and not is_stub:
+                library = read_json(_ensure_inside(pdk_dir, native["catalog"]))
+                if library["pdk_id"] != info["id"] or len(library["cells"]) != native["cell_count"]:
+                    raise ValueError("native library inventory mismatch")
+                if any(item["native_master"] not in library["cells"] for item in catalog["cells"].values()):
+                    raise ValueError("unknown native master")
+                if native["liberty"] != {k: (Path(native["catalog"]).parent / v["path"]).as_posix()
+                                         for k, v in library["liberty"].items()}:
+                    raise ValueError("native timing catalog mismatch")
+                result["checks"]["stdcells"]["native_cells"] = len(library["cells"])
     except (KeyError, TypeError, RuntimeError, ValueError, OSError) as exc:
         result["ok"] = False
         result["errors"].append(f"invalid pack data: {exc}")
@@ -738,6 +749,9 @@ def check_pdk(pdk_dir: Path, run_tools: bool, verify_hashes: bool) -> dict:
                 files.append(pdk_dir / "stdcells/symbols.rnl")
         else:
             files = [sym_dir / "symbols.rnl", sym_dir / "example.sp"]
+        if not is_stub and caps.get("stdcells", {}).get("native"):
+            files.extend(pdk_dir / "stdcells" / directory / name
+                         for directory in ("", "native") for name in ("symbols.rnl", "example.sp"))
         ver = info.get("verification", {})
         if placeholder:
             files.extend(_ensure_inside(pdk_dir, c["reference_netlist"]) for c in ver.get("lvs_cases", []))

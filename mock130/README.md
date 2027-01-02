@@ -19,10 +19,17 @@ python verification/run_klayout.py lvs --gds backend/samples/ota.gds --top ota -
 python verification/run_klayout.py --self-test
 ~~~
 
-Set NGSPICE_CLI to use another ngspice executable. The verifier uses a temporary
+Set NGSPICE_CLI to use another ngspice executable. The verifier checks DC, AC, transient response, integrated input and output
+noise (1 kHz to 10 MHz) and passive values. It uses a temporary
 directory for simulator logs. For one corner, run `ngspice -n -b smoke.cir` from
 a writable copy of frontend/models retaining the relative OTA include.
-The model library is `frontend/models/models.lib`, sections tt, ss, ff.
+The ngspice library is `frontend/models/models.lib`, sections tt, ss, ff, sf, fs.
+All six MOS models use OpenPDK BSIM4.8.1 with noise parameters. Recheck
+bias, gain, transient response and noise when migrating older designs.
+The bundled [Spectre library](frontend/models/spectre/toplevel.scs)
+also supplies the upstream mc section for process variation and mismatch.
+The Monte Carlo section uses Spectre statistics and is not an ngspice corner.
+Use the Spectre MOM parameters l_um, nfinger and nlayer from the callback.
 Load only one pack's cards at once. SPICE lengths are in metres with suffixes.
 RNL package `pdk-mock130` version 0.1 uses the same model names. SPICE R/C primitives use positional pins. Bind their symbols explicitly
 with @SET-SYMBOL as in [rc.spi](backend/laylark/app/rc.spi). The OTA input
@@ -41,10 +48,10 @@ Use the included viewer styles. Production mode deliberately rejects these roots
   finger's width with m=nf. NMOS and PMOS accept width per finger instead.
   D/S accesses are on M1 and G on PO. B is a well or substrate access.
   The caller must route multiple fingers. tap(well) provides a body tie.
-- rpoly(w, l) uses um and 100 ohm/square nominal. mom(l, m, botLayer, topLayer)
+- rpoly(w, l) uses um and 100 ohm/square at tt, sf and fs, 110 at ss and 90 at ff. mom(l, m, botLayer, topLayer)
   uses finger length in um, number of fingers and inclusive 1-based metals.
   The geometric SPICE C card uses effective width (m-1) times layer count
-  in um and length l minus finger width in um, at 0.2 fF per square um.
+  in um and length l minus finger width in um, at 0.2 fF per square um at all five corners.
   MOM m is not SPICE multiplicity. The callback returns spice_um for both.
 - via(i, cols, rows) uses 0 for M1-M2, 1 for M2-M3 and 2 for M3-M4.
   The callback bounds w/l at 10000 um and nf/m at 256 as teaching limits.
@@ -52,7 +59,7 @@ Use the included viewer styles. Production mode deliberately rejects these roots
 
 [DRC scope](verification/drc/README.md) and [LVS scope](verification/lvs/README.md)
 describe the checked geometries. See the [nominal RC stack](verification/pex/README.md)
-and [21 standard cells](stdcells/README.md) for mixed-signal examples.
+and [21 portable aliases and 82 native OpenSTD cells](stdcells/README.md) for mixed-signal examples.
 
 ~~~sh
 python stdcells/test_logic.py

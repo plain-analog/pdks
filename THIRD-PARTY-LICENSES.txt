@@ -5,10 +5,17 @@ PlainAnalog scripts, schemas, examples, and original pack code use the MIT
 License (see LICENSE). The six teaching packs mock180, mock130,
 mock90, mock65, mock40 and mock28 adapt ted-team/openpdk under MIT.
 Upstream: https://github.com/ted-team/openpdk
-Revision: ae7bd2d86f2cc6803fd210ce6a4a7c18d21b459b
+Revision: e1d7db8d3f71ae3455d45586e168eb943d18f28f
 Included materials: drawing equations, process dimensions, layer pairs,
-display packets and rule tables. See scripts/openpdk/LICENSE.openpdk
+display packets, rule tables, MOS and passive models, and metal RC data. See scripts/openpdk/LICENSE.openpdk
 and the LICENSE.openpdk and ORIGIN.md in each teaching pack.
+
+OpenSTD BWP12T (MIT, copyright 2026 OpenPDK project contributors)
+Upstream: https://github.com/ted-team/OpenSTD
+Revision: 8a67aa54d3de15eaacd08193fe5b77bceecad835
+Included materials: LEF, GDS, transistor CDL, Verilog, Liberty, derived pin
+tables and portable layouts and netlists. See LICENSE.openpdk in each mock
+pack for the joint upstream copyright and permission notice.
 
 Open foundry PDK adapter packs in this repository incorporate or adapt files
 derived from upstream open-source PDK projects under their respective licenses:
