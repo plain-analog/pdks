@@ -7,13 +7,13 @@ parameter checks and the layout comparison. The mock processes are
 
 ## Offline installation (recommended)
 
-All nine [v0.5.0 release packs](https://github.com/plain-analog/pdks/releases/tag/v0.5.0)
+All nine [v0.6.0 release packs](https://github.com/plain-analog/pdks/releases/tag/v0.6.0)
 are **complete**. Download the `*-complete.tar.gz` asset for your process
 and the release `SHA256SUMS`. Choose the release assets instead of GitHub's
-automatic source archives. The [sky130A](https://github.com/plain-analog/pdks/releases/download/v0.5.0/sky130A-0.5.0-complete.tar.gz)
-and [gf180mcuD](https://github.com/plain-analog/pdks/releases/download/v0.5.0/gf180mcuD-0.5.0-complete.tar.gz)
+automatic source archives. The [sky130A](https://github.com/plain-analog/pdks/releases/download/v0.6.0/sky130A-0.6.0-complete.tar.gz)
+and [gf180mcuD](https://github.com/plain-analog/pdks/releases/download/v0.6.0/gf180mcuD-0.6.0-complete.tar.gz)
 assets include the verified Apache-2.0 SPICE models in `frontend/models/`.
-The [IHP SG13G2](https://github.com/plain-analog/pdks/releases/download/v0.5.0/ihp_sg13g2-0.5.0-complete.tar.gz) complete package includes models
+The [IHP SG13G2](https://github.com/plain-analog/pdks/releases/download/v0.6.0/ihp_sg13g2-0.6.0-complete.tar.gz) complete package includes models
 and the KLayout rule runtime. Simulation also requires four compatible
 OSDI modules. Check the simulator installation before going offline.
 The packs require no network access after extraction.
@@ -29,7 +29,7 @@ to compare the archive with its row in `SHA256SUMS`.
 
 ~~~sh
 sha256sum --ignore-missing -c SHA256SUMS
-tar -xzf sky130A-0.5.0-complete.tar.gz
+tar -xzf sky130A-0.6.0-complete.tar.gz
 python -B pdk.py check ./sky130A --hashes --json
 cd sky130A
 ngspice -b smoke.cir
